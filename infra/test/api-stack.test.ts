@@ -17,7 +17,6 @@ describe('ApiStack', () => {
       appConfigProfileId: 'profile-test',
       userPool: shared.userPool,
       userPoolClient: shared.userPoolClient,
-      tables: shared.tables,
       v1Tables: shared.v1Tables,
     });
     const template = Template.fromStack(stack);
@@ -75,7 +74,6 @@ describe('ApiStack', () => {
       appConfigProfileId: 'profile-test',
       userPool: shared.userPool,
       userPoolClient: shared.userPoolClient,
-      tables: shared.tables,
       v1Tables: shared.v1Tables,
     });
     const template = Template.fromStack(stack);
@@ -107,7 +105,6 @@ describe('ApiStack', () => {
       appConfigProfileId: 'profile-test',
       userPool: shared.userPool,
       userPoolClient: shared.userPoolClient,
-      tables: shared.tables,
       v1Tables: shared.v1Tables,
     });
     const template = Template.fromStack(stack);
@@ -134,31 +131,14 @@ describe('ApiStack', () => {
       appConfigProfileId: 'prof',
       userPool: shared.userPool,
       userPoolClient: shared.userPoolClient,
-      tables: shared.tables,
       v1Tables: shared.v1Tables,
     });
     const t = Template.fromStack(apiStack);
     t.resourceCountIs('AWS::ApiGatewayV2::Authorizer', 1);
     t.hasResourceProperties('AWS::ApiGatewayV2::Authorizer', { AuthorizerType: 'JWT' });
-    t.resourceCountIs('AWS::ApiGatewayV2::Route', 90);
+    t.resourceCountIs('AWS::ApiGatewayV2::Route', 61);
 
     for (const routeKey of [
-      'GET /me',
-      'POST /care-groups',
-      'GET /care-groups/{careGroupId}/members',
-      'POST /care-groups/{careGroupId}/invitations',
-      'DELETE /care-groups/{careGroupId}/invitations/{token}',
-      'GET /invitations/mine',
-      'POST /invitations/{token}/accept',
-      'GET /receivers',
-      'POST /trackers/{trackerId}/events',
-      'GET /tracker-templates',
-      'GET /trackers/{trackerId}/scheduled-items',
-      'POST /trackers/{trackerId}/scheduled-items',
-      'GET /receivers/{receiverId}/scheduled-items',
-      'GET /scheduled-items/{scheduledItemId}',
-      'PUT /scheduled-items/{scheduledItemId}',
-      'DELETE /scheduled-items/{scheduledItemId}',
       'GET /v1/me',
       'POST /v1/teams',
       'GET /v1/me/invitations',
@@ -245,7 +225,6 @@ describe('ApiStack', () => {
       appConfigProfileId: 'prof',
       userPool: shared.userPool,
       userPoolClient: shared.userPoolClient,
-      tables: shared.tables,
       v1Tables: shared.v1Tables,
     });
     const t = Template.fromStack(apiStack);
@@ -303,7 +282,6 @@ describe('ApiStack', () => {
       appConfigProfileId: 'prof',
       userPool: shared.userPool,
       userPoolClient: shared.userPoolClient,
-      tables: shared.tables,
       v1Tables: shared.v1Tables,
     });
     const t = Template.fromStack(apiStack);
@@ -327,7 +305,6 @@ describe('ApiStack', () => {
       appConfigProfileId: 'prof',
       userPool: shared.userPool,
       userPoolClient: shared.userPoolClient,
-      tables: shared.tables,
       v1Tables: shared.v1Tables,
     });
     const t = Template.fromStack(apiStack);
@@ -382,7 +359,6 @@ describe('ApiStack', () => {
       appConfigProfileId: 'prof',
       userPool: shared.userPool,
       userPoolClient: shared.userPoolClient,
-      tables: shared.tables,
       v1Tables: shared.v1Tables,
     });
     const t = Template.fromStack(apiStack);

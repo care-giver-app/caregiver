@@ -87,10 +87,10 @@ awaiting approval · `approved` merged to `main`.
 | `docs/archive/`                           | Historical design records from F1/B1/B3a/C1. Dated records of decisions made — never updated.     |
 | `docs/runbook.md`, `docs/TECH_DEBT.md`    | Operations, and known deferred items.                                                             |
 | `shared/openapi/openapi.yaml`             | **Contract source of truth** (OpenAPI 3). Everything else is generated from it.                   |
-| `shared/go-common/`                       | Go module: `domain` (entities), `store` (DynamoDB repos), `auth`. Pinned **Go 1.23.7**.           |
+| `shared/go-common/`                       | Go module: `v1/domain` (entities), `v1/store` (DynamoDB repos), `flags`. Pinned **Go 1.23.7**.    |
 | `shared/types-go/`                        | Generated Go types (Go 1.24.3). Do not hand-edit `*.gen.go`.                                      |
 | `shared/types-swift/`, `shared/types-ts/` | Generated Swift / TS clients.                                                                     |
-| `api/`                                    | Go Lambda HTTP API. `cmd/lambda/mux.go` wires routes; `internal/{handlers,middleware,httpx}`.     |
+| `api/`                                    | Go Lambda HTTP API. `cmd/lambda/mux.go` wires routes; `internal/v1` holds the handlers.           |
 | `api/features/`                           | Gherkin acceptance scenarios per area, run in-process by `go test` and against dev by `make`.     |
 | `services/`                               | Async/scheduled Lambdas. Empty for now.                                                           |
 | `infra/`                                  | AWS CDK (TypeScript). `lib/{shared,api,observability,billing}-stack.ts`, `bin/app.ts`.            |
@@ -125,29 +125,29 @@ client middleware. A path-gated **macOS CI job** builds + tests on PRs touching 
 **Gotchas:** every `xcodebuild` needs `-skipPackagePluginValidation`; the API base URL is injected
 per-stage from `Config/{Dev,Prod}.xcconfig` → Info.plist (`API_BASE_URL`).
 
-## Domain model as built today
+## Domain model as built
 
-This describes what exists, not what the PRD wants — closing that distance is the work.
+The target model of `docs/adr/0012-target-data-model.md`, served under `/v1` (ADR 0013). The
+pre-cutover API, packages and tables have been removed.
 
-Tenant = **`CareGroup`** (the PRD calls it a **care team**); `care_group_id` scopes every record.
-Tables: `caregiver-{stage}-{user,care-group,membership,invitation,receiver,tracker,event}`
-(multi-table, per `docs/adr/0011-*`). A `User` (keyed by Cognito `sub`) joins groups via
-`Membership(role: admin|caregiver)`; a care group owns **receivers**, each receiver owns
-**trackers**, and an **event** (the PRD calls it an **entry**) is logged against a tracker.
-`care_group_id` is denormalized onto tracker/event rows so authz is a single read. Authz is
-structural: `httpx.RequireMember`/`RequireAdmin` against `auth.AuthContext`. **Admins manage
-Receivers/Trackers; all members log Events.**
+A **team** (`team_id`) is the tenant. A `User` (keyed by Cognito `sub`) joins teams through
+`Membership(role: admin|caregiver)`. A team owns **receivers**; a receiver owns **trackers**, care
+instructions, coverage schedules and assignments; a tracker owns **schedules** and **entries**.
+Tables: `caregiver-{stage}-v1-{entity}` (`infra/lib/shared-stack.ts`, `v1TableSpecs`). Code:
+`shared/go-common/v1/{domain,store,generate}` and `api/internal/v1`. Authz is structural:
+`requireTeamRole` (`api/internal/v1/access.go`) checks the caller's membership in the team taken
+from the row being read or written, never from the request.
 
-- **Identity is JIT-provisioned** (read-first) in `api/internal/middleware/auth.go` from verified JWT
-  claims. **Clients must send the Cognito _ID token_** (it carries `email`/`name`). The pool uses
-  email as the username.
-- **Invites:** admin-role invites require the accepting user's email to match; caregiver invites are
-  token-first (supports Apple "Hide My Email"). No outbound email — invites are discovered in-app.
+- **Identity is JIT-provisioned** in `api/internal/v1/auth.go` from verified JWT claims. **Clients
+  must send the Cognito _ID token_** (it carries `email`/`name`). The pool uses email as the
+  username.
+- **Invites** are discovered in-app (`GET /v1/me/invitations`) or redeemed by code
+  (`POST /v1/invitations/redeem`). No outbound email.
 
 ## Commands
 
 ```bash
-# Go (Docker required for store/handler/middleware tests)
+# Go (Docker required for store/handler tests)
 cd shared/go-common && go test ./...
 cd api && go test ./...
 make -C api smoke-dev                     # the api/features scenarios against api-v2-dev (needs AWS creds)

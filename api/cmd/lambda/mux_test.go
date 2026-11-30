@@ -30,14 +30,6 @@ func TestNewMux_requiresTableEnv(t *testing.T) {
 }
 
 func setTableEnv(t *testing.T) {
-	t.Setenv("USERS_TABLE", "u")
-	t.Setenv("CARE_GROUPS_TABLE", "c")
-	t.Setenv("MEMBERSHIPS_TABLE", "m")
-	t.Setenv("INVITATIONS_TABLE", "i")
-	t.Setenv("RECEIVERS_TABLE", "r")
-	t.Setenv("TRACKERS_TABLE", "tr")
-	t.Setenv("EVENTS_TABLE", "ev")
-	t.Setenv("SCHEDULED_ITEMS_TABLE", "si")
 	t.Setenv("V1_USERS_TABLE", "v1u")
 	t.Setenv("V1_TEAMS_TABLE", "v1t")
 	t.Setenv("V1_MEMBERSHIPS_TABLE", "v1m")

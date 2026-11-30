@@ -30,17 +30,7 @@ export interface ApiStackProps extends cdk.StackProps {
   appConfigProfileId: string;
   userPool: cognito.IUserPool;
   userPoolClient: cognito.IUserPoolClient;
-  tables: {
-    users: dynamodb.ITable;
-    careGroups: dynamodb.ITable;
-    memberships: dynamodb.ITable;
-    invitations: dynamodb.ITable;
-    receivers: dynamodb.ITable;
-    trackers: dynamodb.ITable;
-    events: dynamodb.ITable;
-    scheduledItems: dynamodb.ITable;
-  };
-  /** The ADR 0012 tables the /v1 routes use so far; each area adds its own. */
+  /** The ADR 0012 tables the /v1 routes use. */
   v1Tables: {
     user: dynamodb.ITable;
     team: dynamodb.ITable;
@@ -121,18 +111,6 @@ export class ApiStack extends cdk.Stack {
     this.apiFunction.addEnvironment('APPCONFIG_APPLICATION_ID', props.appConfigApplicationId);
     this.apiFunction.addEnvironment('APPCONFIG_ENVIRONMENT_ID', props.appConfigEnvironmentId);
     this.apiFunction.addEnvironment('APPCONFIG_PROFILE_ID', props.appConfigProfileId);
-
-    for (const table of Object.values(props.tables)) {
-      table.grantReadWriteData(this.apiFunction);
-    }
-    this.apiFunction.addEnvironment('USERS_TABLE', props.tables.users.tableName);
-    this.apiFunction.addEnvironment('CARE_GROUPS_TABLE', props.tables.careGroups.tableName);
-    this.apiFunction.addEnvironment('MEMBERSHIPS_TABLE', props.tables.memberships.tableName);
-    this.apiFunction.addEnvironment('INVITATIONS_TABLE', props.tables.invitations.tableName);
-    this.apiFunction.addEnvironment('RECEIVERS_TABLE', props.tables.receivers.tableName);
-    this.apiFunction.addEnvironment('TRACKERS_TABLE', props.tables.trackers.tableName);
-    this.apiFunction.addEnvironment('EVENTS_TABLE', props.tables.events.tableName);
-    this.apiFunction.addEnvironment('SCHEDULED_ITEMS_TABLE', props.tables.scheduledItems.tableName);
 
     // Granted one by one: callers may pass every v1 table, and the API gets only these.
     const {
@@ -284,38 +262,6 @@ export class ApiStack extends cdk.Stack {
     });
 
     const authedRoutes: Array<{ path: string; methods: apigw.HttpMethod[] }> = [
-      { path: '/me', methods: [apigw.HttpMethod.GET] },
-      { path: '/care-groups', methods: [apigw.HttpMethod.POST] },
-      { path: '/care-groups/{careGroupId}/members', methods: [apigw.HttpMethod.GET] },
-      { path: '/care-groups/{careGroupId}/invitations', methods: [apigw.HttpMethod.POST] },
-      {
-        path: '/care-groups/{careGroupId}/invitations/{token}',
-        methods: [apigw.HttpMethod.DELETE],
-      },
-      { path: '/invitations/mine', methods: [apigw.HttpMethod.GET] },
-      { path: '/invitations/{token}/accept', methods: [apigw.HttpMethod.POST] },
-      { path: '/receivers', methods: [apigw.HttpMethod.GET] },
-      { path: '/care-groups/{careGroupId}/receivers', methods: [apigw.HttpMethod.POST] },
-      { path: '/receivers/{receiverId}', methods: [apigw.HttpMethod.GET] },
-      { path: '/receivers/{receiverId}', methods: [apigw.HttpMethod.PATCH] },
-      { path: '/receivers/{receiverId}', methods: [apigw.HttpMethod.DELETE] },
-      { path: '/receivers/{receiverId}/trackers', methods: [apigw.HttpMethod.GET] },
-      { path: '/receivers/{receiverId}/trackers', methods: [apigw.HttpMethod.POST] },
-      { path: '/trackers/{trackerId}', methods: [apigw.HttpMethod.GET] },
-      { path: '/trackers/{trackerId}', methods: [apigw.HttpMethod.PATCH] },
-      { path: '/trackers/{trackerId}', methods: [apigw.HttpMethod.DELETE] },
-      { path: '/trackers/{trackerId}/events', methods: [apigw.HttpMethod.GET] },
-      { path: '/trackers/{trackerId}/events', methods: [apigw.HttpMethod.POST] },
-      { path: '/trackers/{trackerId}/events/{eventId}', methods: [apigw.HttpMethod.GET] },
-      { path: '/trackers/{trackerId}/events/{eventId}', methods: [apigw.HttpMethod.PATCH] },
-      { path: '/trackers/{trackerId}/events/{eventId}', methods: [apigw.HttpMethod.DELETE] },
-      { path: '/tracker-templates', methods: [apigw.HttpMethod.GET] },
-      { path: '/trackers/{trackerId}/scheduled-items', methods: [apigw.HttpMethod.GET] },
-      { path: '/trackers/{trackerId}/scheduled-items', methods: [apigw.HttpMethod.POST] },
-      { path: '/receivers/{receiverId}/scheduled-items', methods: [apigw.HttpMethod.GET] },
-      { path: '/scheduled-items/{scheduledItemId}', methods: [apigw.HttpMethod.GET] },
-      { path: '/scheduled-items/{scheduledItemId}', methods: [apigw.HttpMethod.PUT] },
-      { path: '/scheduled-items/{scheduledItemId}', methods: [apigw.HttpMethod.DELETE] },
       { path: '/v1/me', methods: [apigw.HttpMethod.GET] },
       { path: '/v1/teams', methods: [apigw.HttpMethod.POST] },
       { path: '/v1/me/invitations', methods: [apigw.HttpMethod.GET] },

@@ -1,7 +1,5 @@
 // Package v1 holds the /v1 HTTP surface: the authenticator and handlers that
-// read and write only the v1 tables (docs/adr/0012-*, 0013-*). It sits beside
-// the old middleware and handlers packages until cutover, and imports nothing
-// from them, so either side can be deleted wholesale.
+// read and write the v1 tables (docs/adr/0012-*, 0013-*).
 package v1
 
 import (
