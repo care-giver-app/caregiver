@@ -1,6 +1,5 @@
 // Package domain holds the v1 entity types (docs/adr/0012-target-data-model.md)
-// and pure helpers. No AWS imports. It sits beside the old domain package until
-// cutover, when the old one is deleted.
+// and pure helpers. No AWS imports.
 package domain
 
 import (

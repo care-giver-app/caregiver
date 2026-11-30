@@ -98,6 +98,7 @@ export class SharedStack extends cdk.Stack {
   public readonly appConfigApplicationId: string;
   public readonly appConfigEnvironmentId: string;
   public readonly appConfigProfileId: string;
+  /** The pre-cutover tables (ADR 0013). Nothing reads them; removed in the next change. */
   public readonly tables: {
     users: dynamodb.Table;
     careGroups: dynamodb.Table;
@@ -108,7 +109,7 @@ export class SharedStack extends cdk.Stack {
     events: dynamodb.Table;
     scheduledItems: dynamodb.Table;
   };
-  /** The ADR 0012 target model, beside the tables above until cutover (ADR 0013). */
+  /** The ADR 0012 target model: every table the API reads and writes. */
   public readonly v1Tables: Record<V1Entity, dynamodb.Table>;
   public readonly userPool: cognito.UserPool;
   public readonly userPoolClient: cognito.UserPoolClient;
@@ -292,6 +293,13 @@ export class SharedStack extends cdk.Stack {
       events,
       scheduledItems,
     };
+    // Nothing reads these tables since the cutover (ADR 0013), but the deployed Api stack still
+    // imports their names and ARNs. Keep the exports until it has deployed without them; the
+    // tables and these lines go together in the next change.
+    for (const table of Object.values(this.tables)) {
+      this.exportValue(table.tableArn);
+      this.exportValue(table.tableName);
+    }
 
     const v1Tables = {} as Record<V1Entity, dynamodb.Table>;
     for (const [entity, spec] of Object.entries(v1TableSpecs) as [V1Entity, V1TableSpec][]) {

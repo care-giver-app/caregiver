@@ -16,7 +16,6 @@ import (
 	v1 "github.com/care-giver-app/caregiver-v2/api/internal/v1"
 	"github.com/care-giver-app/caregiver-v2/shared/go-common/config"
 	"github.com/care-giver-app/caregiver-v2/shared/go-common/flags"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/store"
 	v1store "github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store"
 )
 
@@ -33,56 +32,6 @@ func newMux(cfg config.Config, log *slog.Logger) (http.Handler, error) {
 	flagClient := flags.NewClientFromEnv(appID, envID, profileID)
 	mux.Handle("GET /flags", handlers.NewFlags(flagClient))
 
-	stores, err := newStores(context.Background())
-	if err != nil {
-		return nil, err
-	}
-	authn := middleware.NewAuthenticator(stores)
-	cg := handlers.NewCareGroups(stores)
-	mbr := handlers.NewMembers(stores)
-	inv := handlers.NewInvitations(stores)
-	rcv := handlers.NewReceivers(stores)
-	trk := handlers.NewTrackers(stores)
-	evt := handlers.NewEvents(stores)
-	si := handlers.NewScheduledItems(stores)
-	tpl := handlers.NewTemplates()
-
-	mux.Handle("GET /me", authn.Wrap(handlers.NewMe(stores)))
-	mux.Handle("POST /care-groups", authn.Wrap(http.HandlerFunc(cg.Create)))
-	mux.Handle("GET /care-groups/{careGroupId}/members", authn.Wrap(mbr))
-	mux.Handle("POST /care-groups/{careGroupId}/invitations", authn.Wrap(http.HandlerFunc(cg.CreateInvitation)))
-	mux.Handle("DELETE /care-groups/{careGroupId}/invitations/{token}", authn.Wrap(http.HandlerFunc(cg.RevokeInvitation)))
-	mux.Handle("GET /invitations/mine", authn.Wrap(http.HandlerFunc(inv.Mine)))
-	mux.Handle("POST /invitations/{token}/accept", authn.Wrap(http.HandlerFunc(inv.Accept)))
-
-	mux.Handle("GET /receivers", authn.Wrap(http.HandlerFunc(rcv.List)))
-	mux.Handle("POST /care-groups/{careGroupId}/receivers", authn.Wrap(http.HandlerFunc(rcv.Create)))
-	mux.Handle("GET /receivers/{receiverId}", authn.Wrap(http.HandlerFunc(rcv.Get)))
-	mux.Handle("PATCH /receivers/{receiverId}", authn.Wrap(http.HandlerFunc(rcv.Update)))
-	mux.Handle("DELETE /receivers/{receiverId}", authn.Wrap(http.HandlerFunc(rcv.Archive)))
-
-	mux.Handle("GET /receivers/{receiverId}/trackers", authn.Wrap(http.HandlerFunc(trk.ListByReceiver)))
-	mux.Handle("POST /receivers/{receiverId}/trackers", authn.Wrap(http.HandlerFunc(trk.Create)))
-	mux.Handle("GET /trackers/{trackerId}", authn.Wrap(http.HandlerFunc(trk.Get)))
-	mux.Handle("PATCH /trackers/{trackerId}", authn.Wrap(http.HandlerFunc(trk.Update)))
-	mux.Handle("DELETE /trackers/{trackerId}", authn.Wrap(http.HandlerFunc(trk.Archive)))
-
-	mux.Handle("GET /trackers/{trackerId}/events", authn.Wrap(http.HandlerFunc(evt.List)))
-	mux.Handle("POST /trackers/{trackerId}/events", authn.Wrap(http.HandlerFunc(evt.Create)))
-	mux.Handle("GET /trackers/{trackerId}/events/{eventId}", authn.Wrap(http.HandlerFunc(evt.Get)))
-	mux.Handle("PATCH /trackers/{trackerId}/events/{eventId}", authn.Wrap(http.HandlerFunc(evt.Update)))
-	mux.Handle("DELETE /trackers/{trackerId}/events/{eventId}", authn.Wrap(http.HandlerFunc(evt.Delete)))
-
-	mux.Handle("GET /trackers/{trackerId}/scheduled-items", authn.Wrap(http.HandlerFunc(si.List)))
-	mux.Handle("POST /trackers/{trackerId}/scheduled-items", authn.Wrap(http.HandlerFunc(si.Create)))
-	mux.Handle("GET /receivers/{receiverId}/scheduled-items", authn.Wrap(http.HandlerFunc(si.ListByReceiver)))
-	mux.Handle("GET /scheduled-items/{scheduledItemId}", authn.Wrap(http.HandlerFunc(si.Get)))
-	mux.Handle("PUT /scheduled-items/{scheduledItemId}", authn.Wrap(http.HandlerFunc(si.Update)))
-	mux.Handle("DELETE /scheduled-items/{scheduledItemId}", authn.Wrap(http.HandlerFunc(si.Delete)))
-
-	mux.Handle("GET /tracker-templates", authn.Wrap(http.HandlerFunc(tpl.List)))
-
-	// /v1 — the target model, served beside the routes above until cutover.
 	v1Stores, err := newV1Stores(context.Background())
 	if err != nil {
 		return nil, err
@@ -195,29 +144,6 @@ func newSettings(ctx context.Context) (settings, error) {
 		verifier: v1.NewCognitoVerifier(region, poolID, clientID),
 		feedback: v1.NewSNSFeedbackSender(sns.NewFromConfig(cfg), topic),
 	}, nil
-}
-
-func newStores(ctx context.Context) (*store.Stores, error) {
-	names := store.TableNames{
-		Users:          os.Getenv("USERS_TABLE"),
-		CareGroups:     os.Getenv("CARE_GROUPS_TABLE"),
-		Memberships:    os.Getenv("MEMBERSHIPS_TABLE"),
-		Invitations:    os.Getenv("INVITATIONS_TABLE"),
-		Receivers:      os.Getenv("RECEIVERS_TABLE"),
-		Trackers:       os.Getenv("TRACKERS_TABLE"),
-		Events:         os.Getenv("EVENTS_TABLE"),
-		ScheduledItems: os.Getenv("SCHEDULED_ITEMS_TABLE"),
-	}
-	if names.Users == "" || names.CareGroups == "" || names.Memberships == "" || names.Invitations == "" ||
-		names.Receivers == "" || names.Trackers == "" || names.Events == "" || names.ScheduledItems == "" {
-		return nil, fmt.Errorf("all DynamoDB table env vars must be set")
-	}
-	// DYNAMODB_ENDPOINT is empty in Lambda (default AWS resolution); set for local/dev.
-	client, err := store.NewClient(ctx, os.Getenv("DYNAMODB_ENDPOINT"))
-	if err != nil {
-		return nil, err
-	}
-	return store.New(client, names), nil
 }
 
 func newV1Stores(ctx context.Context) (*v1store.Stores, error) {

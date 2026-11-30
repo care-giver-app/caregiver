@@ -1,7 +1,5 @@
 // Package store holds the DynamoDB repositories for the v1 entities, stored in
-// the caregiver-{stage}-v1-{entity} tables (docs/adr/0013-*). It sits beside the
-// old store package until cutover and imports nothing from it, so the old one
-// can be deleted wholesale.
+// the caregiver-{stage}-v1-{entity} tables (docs/adr/0013-*).
 package store
 
 import (
