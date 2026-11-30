@@ -6,11 +6,6 @@ struct RootView: View {
     @AppStorage("faceIDEnabled") private var faceIDEnabled = false
     @AppStorage(DeviceSignIn.faceIDOfferedKey) private var faceIDOffered = false
     @State private var showOfferFaceID = false
-    @State private var receiverContext = ReceiverContext()
-    @State private var summaries = TrackerSummariesModel()
-    @State private var selectedTab: StrideTab = .home
-    @State private var showQuickLog = false
-    @State private var logVersion = 0
     @State private var v1Path: [V1Route] = []
 
     var body: some View {
@@ -20,10 +15,6 @@ struct RootView: View {
                 StrideLoadingView()
             case .signedOut:
                 authFlow
-            case .onboarding(let me):
-                CreateGroupView(userName: me.userName)
-            case .ready(let me):
-                mainStack(me)
             case .v1NoTeam(let account):
                 NavigationStack {
                     JoinCareTeamView(account: account,
@@ -53,7 +44,6 @@ struct RootView: View {
             switch session.state {
             case .signedOut:
                 auth.reset()
-                summaries.reset()
                 // Never after a deliberate sign out: that is a caregiver saying they want out.
                 if !session.signedOutExplicitly && faceIDEnabled && BiometricAuth.isAvailable
                     && auth.hasStoredCredentials {
@@ -62,8 +52,7 @@ struct RootView: View {
                         if granted { await auth.signInWithBiometrics() }
                     }
                 }
-            // `.v1Ready` lands on Home while flag `v1_api` is on.
-            case .ready, .v1Ready:
+            case .v1Ready:
                 if AuthModel.shouldOfferFaceID(biometryAvailable: BiometricAuth.isAvailable,
                                                enabled: faceIDEnabled,
                                                alreadyOffered: faceIDOffered,
@@ -87,68 +76,6 @@ struct RootView: View {
     static func v1TeamsKey(_ state: Session.State) -> [String]? {
         guard case .v1Ready(let account) = state else { return nil }
         return account.teams.map(\.teamID)
-    }
-
-    private func mainStack(_ me: Me) -> some View {
-        TabView(selection: $selectedTab) {
-            NavigationStack {
-                HomeView(me: me, logVersion: logVersion)
-                    .appRouteDestinations(me: me)
-                    .toolbar(.hidden, for: .tabBar)
-            }
-            .tag(StrideTab.home)
-
-            NavigationStack {
-                InsightsView()
-                    .toolbar(.hidden, for: .tabBar)
-            }
-            .tag(StrideTab.insights)
-
-            NavigationStack {
-                TeamView()
-                    .toolbar(.hidden, for: .tabBar)
-            }
-            .tag(StrideTab.team)
-
-            NavigationStack {
-                SettingsView(me: me)
-                    .appRouteDestinations(me: me)
-                    .toolbar(.hidden, for: .tabBar)
-            }
-            .tag(StrideTab.settings)
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            StrideTabBar(selection: $selectedTab) { showQuickLog = true }
-        }
-        .sheet(isPresented: $showQuickLog) {
-            QuickLogWizardView {
-                logVersion += 1
-                Task {
-                    if let id = receiverContext.activeReceiver?.receiverId {
-                        await summaries.load(receiverID: id, using: session)
-                    }
-                }
-            }
-        }
-        .tint(Theme.Colors.accent)
-        .environment(receiverContext)
-        .environment(summaries)
-        .task { await receiverContext.load(using: session) }
-    }
-
-}
-
-private extension View {
-    /// The app's shared `Route` destinations, applied to any `NavigationStack`
-    /// that needs to push receiver / tracker / event screens.
-    func appRouteDestinations(me: Me) -> some View {
-        navigationDestination(for: Route.self) { route in
-            switch route {
-            case .receiver(let r): ReceiverDetailView(me: me, receiver: r)
-            case .tracker(let t): TrackerDetailView(me: me, tracker: t)
-            case .event(let ref): EventDetailView(tracker: ref.tracker, event: ref.event) {}
-            }
-        }
     }
 }
 

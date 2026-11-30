@@ -307,9 +307,7 @@ final class SignOutActionTests: XCTestCase {
     func testConfirmFromJoinACareTeamLandsSignedOut() async {
         var handlerCalls = 0
         let session = Session(
-            bootstrap: { throw Session.NotSignedIn() },
             bootstrapV1: { Account(name: "Trevor", email: "twilliams0095@gmail.com", teams: []) },
-            fetchFlags: { FeatureFlags(enabled: [FeatureFlags.v1API]) },
             signOutHandler: { handlerCalls += 1 }
         )
         await session.refresh()

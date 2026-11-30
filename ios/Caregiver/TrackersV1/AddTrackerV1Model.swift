@@ -2,8 +2,6 @@ import Foundation
 
 /// Add tracker (PRD "Add tracker"): one sheet in parts. Choose a template or Start from
 /// scratch, adjust what it brought, and Create. Nothing is sent until Create.
-///
-/// Named `AddTrackerV1Model` beside the pre-/v1 `AddTrackerModel` in `Trackers/`.
 @MainActor
 @Observable
 final class AddTrackerV1Model {
