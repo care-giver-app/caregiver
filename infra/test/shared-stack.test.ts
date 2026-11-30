@@ -42,28 +42,6 @@ describe('SharedStack', () => {
     template.resourceCountIs('AWS::AppConfig::Deployment', 1);
   });
 
-  test('shared stack creates the B1+B3a tables with prefixed names', () => {
-    const app = new cdk.App();
-    const stack = new SharedStack(app, 'CaregiverDev-Shared', {
-      env: { account: '123456789012', region: 'us-east-2' },
-      stage: 'dev',
-    });
-    const t = Template.fromStack(stack);
-    t.resourceCountIs('AWS::DynamoDB::Table', 8 + 13);
-    for (const name of [
-      'caregiver-dev-user',
-      'caregiver-dev-care-group',
-      'caregiver-dev-membership',
-      'caregiver-dev-invitation',
-      'caregiver-dev-receiver',
-      'caregiver-dev-tracker',
-      'caregiver-dev-event',
-      'caregiver-dev-scheduled-item',
-    ]) {
-      t.hasResourceProperties('AWS::DynamoDB::Table', { TableName: name });
-    }
-  });
-
   test('shared stack creates the ADR 0012 tables with a v1- prefix', () => {
     const app = new cdk.App();
     const stack = new SharedStack(app, 'CaregiverDev-SharedV1', {
@@ -71,6 +49,7 @@ describe('SharedStack', () => {
       stage: 'dev',
     });
     const t = Template.fromStack(stack);
+    t.resourceCountIs('AWS::DynamoDB::Table', 13);
     for (const entity of [
       'user',
       'device',
@@ -90,18 +69,6 @@ describe('SharedStack', () => {
     }
     t.hasResourceProperties('AWS::DynamoDB::Table', {
       TableName: 'caregiver-dev-v1-invitation',
-      TimeToLiveSpecification: { AttributeName: 'expires_at', Enabled: true },
-    });
-  });
-
-  test('invitation table has a TTL on expires_at', () => {
-    const app = new cdk.App();
-    const stack = new SharedStack(app, 'CaregiverDev-Shared2', {
-      env: { account: '123456789012', region: 'us-east-2' },
-      stage: 'dev',
-    });
-    Template.fromStack(stack).hasResourceProperties('AWS::DynamoDB::Table', {
-      TableName: 'caregiver-dev-invitation',
       TimeToLiveSpecification: { AttributeName: 'expires_at', Enabled: true },
     });
   });
