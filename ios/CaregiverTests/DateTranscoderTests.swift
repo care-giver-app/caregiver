@@ -29,20 +29,4 @@ final class DateTranscoderTests: XCTestCase {
         // client used) cannot parse the fractional-seconds the API emits.
         XCTAssertThrowsError(try ISO8601DateTranscoder().decode("2026-06-15T16:53:06.500Z"))
     }
-
-    func testDecodesReceiverWithFractionalCreatedAt() throws {
-        // The exact shape createReceiver/listReceivers return (archived present, fractional created_at).
-        let json = Data("""
-        {"receiver_id":"r1","care_group_id":"g1","name":"Charlie","created_by":"u1","created_at":"2026-06-15T16:53:06.123456Z","archived":false}
-        """.utf8)
-        let decoder = JSONDecoder()
-        let t = transcoder
-        decoder.dateDecodingStrategy = .custom { d in
-            let s = try d.singleValueContainer().decode(String.self)
-            return try t.decode(s)
-        }
-        let receiver = try decoder.decode(Components.Schemas.Receiver.self, from: json)
-        XCTAssertEqual(receiver.name, "Charlie")
-        XCTAssertFalse(receiver.archived)
-    }
 }

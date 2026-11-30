@@ -5,7 +5,6 @@ import AWSCognitoAuthPlugin
 @main
 struct CaregiverApp: App {
     @State private var session = Session()
-    @State private var members = MembersStore()
 
     init() {
         configureAmplify()
@@ -16,7 +15,6 @@ struct CaregiverApp: App {
         WindowGroup {
             RootView()
                 .environment(session)
-                .environment(members)
         }
     }
 
