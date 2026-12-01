@@ -1,6 +1,6 @@
 # 0001 — Parallel v2 over Evolve-in-Place
 
-- **Status:** Accepted
+- **Status:** Completed (2026-12-01). v2 replaced the original app, and the original app and its AWS resources were deleted.
 - **Date:** 2026-06-06
 - **Deciders:** Trevor Williams
 

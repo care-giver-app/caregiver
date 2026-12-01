@@ -1,5 +1,5 @@
 // Package v1 holds the /v1 HTTP surface: the authenticator and handlers that
-// read and write the v1 tables (docs/adr/0012-*, 0013-*).
+// read and write the v1 tables (docs/decisions/0012-*, 0013-*).
 package v1
 
 import (

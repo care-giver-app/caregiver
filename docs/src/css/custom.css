@@ -1,0 +1,21 @@
+/* Site-wide tweaks on top of the Docusaurus classic theme. */
+:root {
+  --ifm-color-primary: #2f6f73;
+  --ifm-color-primary-dark: #2a6467;
+  --ifm-color-primary-darker: #285e62;
+  --ifm-color-primary-darkest: #214d50;
+  --ifm-color-primary-light: #347a7f;
+  --ifm-color-primary-lighter: #368084;
+  --ifm-color-primary-lightest: #3d9196;
+  --ifm-code-font-size: 95%;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #6fbfc4;
+  --ifm-color-primary-dark: #57b4ba;
+  --ifm-color-primary-darker: #4cafb5;
+  --ifm-color-primary-darkest: #3d9196;
+  --ifm-color-primary-light: #87cace;
+  --ifm-color-primary-lighter: #92cfd3;
+  --ifm-color-primary-lightest: #b3dee1;
+}

@@ -4,6 +4,8 @@
 - **Date:** 2026-06-06
 - **Deciders:** Trevor Williams
 
+> **Note (2026-12-01):** the web client has not been started. caretosher.com serves static pages (privacy, terms, support) from S3 and CloudFront through `WebStack`.
+
 ## Context and Problem Statement
 
 We need a backend language, web framework, and iOS framework for the v2 build. Choices weight cold-start performance (Lambda), solo-dev velocity, and transferable skills for Trevor's day job.

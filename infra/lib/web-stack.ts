@@ -108,6 +108,27 @@ function handler(event) {
       new route53.AaaaRecord(this, `${id}Aaaa`, { zone, recordName: name, target });
     });
 
+    // Verifies caretosher.com for the care-giver-app GitHub org, so no other GitHub account can serve
+    // GitHub Pages on a caretosher.com name (the docs site is docs.caretosher.com). The value comes
+    // from the org's Pages settings; it is public by design. Prod only: the zone is shared.
+    if (props.stage === 'prod') {
+      new route53.TxtRecord(this, 'GitHubPagesVerification', {
+        zone,
+        recordName: `_github-pages-challenge-care-giver-app.${rootDomain}`,
+        values: ['42afd5e208191ee8b8087b5cc656fc'],
+      });
+    }
+
+    // The docs site (docs/, ADR 0014) is published to GitHub Pages; the repo's Pages settings name
+    // docs.caretosher.com as its custom domain. Prod only: there is one docs site.
+    if (props.stage === 'prod') {
+      new route53.CnameRecord(this, 'DocsCname', {
+        zone,
+        recordName: `docs.${rootDomain}`,
+        domainName: 'care-giver-app.github.io',
+      });
+    }
+
     new cdk.CfnOutput(this, 'SiteUrl', { value: `https://${siteDomain}` });
   }
 }
