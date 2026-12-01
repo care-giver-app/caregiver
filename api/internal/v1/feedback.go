@@ -11,7 +11,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/sns"
 
-	"github.com/care-giver-app/caregiver-v2/api/internal/httpx"
+	"github.com/care-giver-app/caregiver/api/internal/httpx"
 )
 
 // FeedbackMessage is one piece of feedback, ready to send.

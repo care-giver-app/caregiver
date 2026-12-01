@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/domain"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/domain"
 )
 
 // ReleaseRoster frees a caregiver's place on a team's roster, once they have

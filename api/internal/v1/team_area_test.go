@@ -12,10 +12,10 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/domain"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/generate"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store/dynamotest"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/domain"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/generate"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/store"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/store/dynamotest"
 )
 
 // teamNow is noon in Chicago.

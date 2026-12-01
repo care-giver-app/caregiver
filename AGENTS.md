@@ -1,4 +1,4 @@
-# AGENTS.md — Caregiver v2
+# AGENTS.md — CareToSher
 
 Orientation for working in this repo, for people and coding agents alike (Claude Code reads it
 through `CLAUDE.md`). **Read "How we work" before doing anything else** — it governs
@@ -107,7 +107,7 @@ awaiting approval · `approved` merged to `main`.
 | `web/`                                    | `web/site/`: static pages for caretosher.com (privacy, terms, support), served by `WebStack`.     |
 |                                           | The web client is not started; when it is, it must keep those three URLs.                         |
 
-Go module paths are all `github.com/care-giver-app/caregiver-v2/...`. `api` has a `replace` for
+Go module paths are all `github.com/care-giver-app/caregiver/...`. `api` has a `replace` for
 `go-common`.
 
 ## Conventions & gotchas (the things that bite)

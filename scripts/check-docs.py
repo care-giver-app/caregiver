@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-BLOB = re.compile(r"https://github\.com/care-giver-app/caregiver-v2/(?:blob|tree)/main/([^\s)#?\"'>]+)")
+BLOB = re.compile(r"https://github\.com/care-giver-app/caregiver/(?:blob|tree)/main/([^\s)#?\"'>]+)")
 ACCOUNT_ID = re.compile(r"(?<![\w.-])\d{12}(?![\w-])")
 EMAIL = re.compile(r"[\w.+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}(?![\w-]|\.\w)")
 ALLOWED_EMAIL = re.compile(r"^(support|noreply)@caretosher\.com$", re.I)

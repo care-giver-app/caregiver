@@ -12,8 +12,8 @@ import (
 	"github.com/aws/aws-lambda-go/lambda"
 	"github.com/awslabs/aws-lambda-go-api-proxy/httpadapter"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/config"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/logger"
+	"github.com/care-giver-app/caregiver/shared/go-common/config"
+	"github.com/care-giver-app/caregiver/shared/go-common/logger"
 )
 
 func main() {

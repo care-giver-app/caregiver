@@ -1,8 +1,8 @@
-module github.com/care-giver-app/caregiver-v2/api
+module github.com/care-giver-app/caregiver/api
 
 go 1.23.7
 
-replace github.com/care-giver-app/caregiver-v2/shared/go-common => ../shared/go-common
+replace github.com/care-giver-app/caregiver/shared/go-common => ../shared/go-common
 
 require (
 	github.com/aws/aws-lambda-go v1.54.0
@@ -11,7 +11,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/cognitoidentityprovider v1.59.0
 	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.56.0
 	github.com/awslabs/aws-lambda-go-api-proxy v0.16.2
-	github.com/care-giver-app/caregiver-v2/shared/go-common v0.0.0-00010101000000-000000000000
+	github.com/care-giver-app/caregiver/shared/go-common v0.0.0-00010101000000-000000000000
 	github.com/cucumber/godog v0.15.1
 	github.com/google/uuid v1.6.0
 )

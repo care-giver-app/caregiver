@@ -22,7 +22,7 @@ aws logs tail /aws/lambda/caregiver-prod-api --follow --format short
 ## What is in a line
 
 Every line carries `service` and `env`. The API adds per-request fields
-([logging middleware](https://github.com/care-giver-app/caregiver-v2/blob/main/api/internal/middleware/logging.go)):
+([logging middleware](https://github.com/care-giver-app/caregiver/blob/main/api/internal/middleware/logging.go)):
 
 | Field                            | Meaning                                                                                  |
 | -------------------------------- | ---------------------------------------------------------------------------------------- |

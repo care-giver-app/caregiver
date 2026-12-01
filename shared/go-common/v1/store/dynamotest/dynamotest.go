@@ -10,8 +10,8 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/internal/dynamolocal"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store"
+	"github.com/care-giver-app/caregiver/shared/go-common/internal/dynamolocal"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/store"
 )
 
 // Start launches DynamoDB Local, creates the v1 tables (with GSIs), and

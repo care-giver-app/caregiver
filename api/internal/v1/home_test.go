@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/domain"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/domain"
 )
 
 // newHomeFixture is the tracker fixture with Home's reads on its mux, at

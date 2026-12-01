@@ -1,4 +1,4 @@
-# Caregiver v2
+# CareToSher
 
 Greenfield rewrite of the Caregiver tracking app. Multi-tenant, custom event types, real-time updates across iOS and web.
 

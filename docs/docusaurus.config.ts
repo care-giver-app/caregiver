@@ -2,7 +2,7 @@ import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import { themes as prismThemes } from 'prism-react-renderer';
 
-const repo = 'https://github.com/care-giver-app/caregiver-v2';
+const repo = 'https://github.com/care-giver-app/caregiver';
 
 const config: Config = {
   title: 'CareToSher',
@@ -10,7 +10,7 @@ const config: Config = {
   url: 'https://docs.caretosher.com',
   baseUrl: '/',
   organizationName: 'care-giver-app',
-  projectName: 'caregiver-v2',
+  projectName: 'caregiver',
   trailingSlash: false,
   onBrokenLinks: 'throw',
   i18n: { defaultLocale: 'en', locales: ['en'] },

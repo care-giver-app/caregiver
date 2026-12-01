@@ -10,9 +10,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/care-giver-app/caregiver-v2/api/internal/httpx"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/domain"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store"
+	"github.com/care-giver-app/caregiver/api/internal/httpx"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/domain"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/store"
 )
 
 // Teams serves POST /v1/teams and the routes about one care team: its roster,

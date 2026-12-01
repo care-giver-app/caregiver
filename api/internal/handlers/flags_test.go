@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/logger"
+	"github.com/care-giver-app/caregiver/shared/go-common/logger"
 )
 
 type fakeFlagSource struct {

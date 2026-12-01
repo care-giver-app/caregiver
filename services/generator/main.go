@@ -17,9 +17,9 @@ import (
 
 	"github.com/aws/aws-lambda-go/lambda"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/config"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/logger"
-	v1store "github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store"
+	"github.com/care-giver-app/caregiver/shared/go-common/config"
+	"github.com/care-giver-app/caregiver/shared/go-common/logger"
+	v1store "github.com/care-giver-app/caregiver/shared/go-common/v1/store"
 )
 
 func main() {

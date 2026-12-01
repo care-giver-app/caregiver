@@ -10,7 +10,7 @@ import (
 
 	"github.com/cucumber/godog"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/domain"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/domain"
 )
 
 // teamWorld is what a scenario last saw of the Team area: a care team's
