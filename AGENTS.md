@@ -164,7 +164,7 @@ make -C api smoke-dev                     # the api/features scenarios against a
 cd shared/types-go && make codegen
 
 # Docs site
-pnpm --filter @caregiver/docs start                           # live preview at localhost:3000/caregiver-v2/
+pnpm --filter @caregiver/docs start                           # live preview at localhost:3000
 pnpm --filter @caregiver/docs build && python3 scripts/check-docs.py
 
 # Infra

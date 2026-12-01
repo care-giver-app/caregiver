@@ -119,6 +119,16 @@ function handler(event) {
       });
     }
 
+    // The docs site (docs/, ADR 0014) is published to GitHub Pages; the repo's Pages settings name
+    // docs.caretosher.com as its custom domain. Prod only: there is one docs site.
+    if (props.stage === 'prod') {
+      new route53.CnameRecord(this, 'DocsCname', {
+        zone,
+        recordName: `docs.${rootDomain}`,
+        domainName: 'care-giver-app.github.io',
+      });
+    }
+
     new cdk.CfnOutput(this, 'SiteUrl', { value: `https://${siteDomain}` });
   }
 }

@@ -4,19 +4,19 @@ Greenfield rewrite of the Caregiver tracking app. Multi-tenant, custom event typ
 
 ## Layout
 
-| Directory                     | Purpose                                                       |
-| ----------------------------- | ------------------------------------------------------------- |
-| `api/`                        | Synchronous HTTP API (Go Lambda)                              |
-| `services/`                   | Async/scheduled Lambda services (one per directory)           |
-| `shared/openapi/`             | OpenAPI 3 contract — source of truth                          |
-| `shared/go-common/`           | Shared Go libraries                                           |
-| `shared/types-{go,ts,swift}/` | Generated clients from OpenAPI                                |
-| `web/`                        | Next.js + React web client                                    |
-| `ios/`                        | SwiftUI iOS client                                            |
-| `infra/`                      | AWS CDK in TypeScript                                         |
-| `docs/PRD.md`                 | **The product** — the only document describing it             |
-| `docs/`                       | The docs site: https://care-giver-app.github.io/caregiver-v2/ |
-| `docs/decisions/`             | Architecture decision records (MADR)                          |
+| Directory                     | Purpose                                             |
+| ----------------------------- | --------------------------------------------------- |
+| `api/`                        | Synchronous HTTP API (Go Lambda)                    |
+| `services/`                   | Async/scheduled Lambda services (one per directory) |
+| `shared/openapi/`             | OpenAPI 3 contract — source of truth                |
+| `shared/go-common/`           | Shared Go libraries                                 |
+| `shared/types-{go,ts,swift}/` | Generated clients from OpenAPI                      |
+| `web/`                        | Next.js + React web client                          |
+| `ios/`                        | SwiftUI iOS client                                  |
+| `infra/`                      | AWS CDK in TypeScript                               |
+| `docs/PRD.md`                 | **The product** — the only document describing it   |
+| `docs/`                       | The docs site: https://docs.caretosher.com          |
+| `docs/decisions/`             | Architecture decision records (MADR)                |
 
 ## Quickstart
 

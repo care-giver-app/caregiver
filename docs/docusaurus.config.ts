@@ -7,8 +7,8 @@ const repo = 'https://github.com/care-giver-app/caregiver-v2';
 const config: Config = {
   title: 'CareToSher',
   tagline: 'How the app works, and what it should do',
-  url: 'https://care-giver-app.github.io',
-  baseUrl: '/caregiver-v2/',
+  url: 'https://docs.caretosher.com',
+  baseUrl: '/',
   organizationName: 'care-giver-app',
   projectName: 'caregiver-v2',
   trailingSlash: false,
