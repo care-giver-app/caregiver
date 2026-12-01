@@ -10,9 +10,31 @@ servers:
     description: prod
 security:
   - bearerAuth: []
+tags:
+  - name: Account
+    description: The signed-in caregiver — who they are, their email, closing the account, feedback.
+  - name: Care teams
+    description: Care teams the caregiver belongs to, their members and roles.
+  - name: Invitations
+    description: Inviting someone to a care team and joining one.
+  - name: Care receivers
+    description: The people a care team looks after, and what the team keeps about them.
+  - name: Trackers
+    description: What a care team tracks for a care receiver, and the templates to start from.
+  - name: Schedules
+    description: When a tracker expects entries.
+  - name: Entries
+    description: Logged, skipped and scheduled entries on a tracker.
+  - name: Home
+    description: What Home reads — what needs attention, what is coming up, the timeline, journal notes.
+  - name: Coverage
+    description: Who is on duty for a care receiver, by assignment and coverage schedule.
+  - name: Service
+    description: Health and feature flags.
 paths:
   /health:
     get:
+      tags: [Service]
       operationId: getHealth
       summary: Health check
       description: Returns service health and build metadata.
@@ -26,6 +48,7 @@ paths:
                 $ref: '#/components/schemas/Health'
   /flags:
     get:
+      tags: [Service]
       operationId: getFlags
       summary: Return evaluated feature flags
       responses:
@@ -37,6 +60,7 @@ paths:
                 $ref: '#/components/schemas/Flags'
   /v1/me:
     get:
+      tags: [Account]
       operationId: getMyAccount
       summary: The signed-in caregiver and the care teams they belong to
       description: >
@@ -51,6 +75,7 @@ paths:
               schema: { $ref: '#/components/schemas/MyAccount' }
         '401': { $ref: '#/components/responses/Unauthorized' }
     patch:
+      tags: [Account]
       operationId: changeMyAccount
       summary: Change name, and email notifications on or off
       description: >
@@ -74,6 +99,7 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
   /v1/me/email:
     post:
+      tags: [Account]
       operationId: startEmailChange
       summary: Change email — Send code
       description: >
@@ -95,6 +121,7 @@ paths:
         '429': { $ref: '#/components/responses/TooManyAttempts' }
   /v1/me/close:
     post:
+      tags: [Account]
       operationId: closeMyAccount
       summary: Close this account? — Close account
       description: >
@@ -124,6 +151,7 @@ paths:
         '429': { $ref: '#/components/responses/TooManyAttempts' }
   /v1/feedback:
     post:
+      tags: [Account]
       operationId: sendFeedback
       summary: Send feedback
       description: >
@@ -147,6 +175,7 @@ paths:
         '429': { $ref: '#/components/responses/TooManyAttempts' }
   /v1/teams:
     post:
+      tags: ['Care teams']
       operationId: createTeam
       summary: Create a care team; the caller becomes its first admin
       requestBody:
@@ -164,6 +193,7 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
   /v1/me/invitations:
     get:
+      tags: [Invitations]
       operationId: listInvitationsForMe
       summary: Pending invitations addressed to the caller's verified email
       description: >
@@ -181,6 +211,7 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
   /v1/invitations/redeem:
     post:
+      tags: [Invitations]
       operationId: redeemInvitation
       summary: Join a care team as a caregiver, by invite code
       description: >
@@ -205,6 +236,7 @@ paths:
         '410': { $ref: '#/components/responses/InvitationNotValid' }
   /v1/teams/{teamId}/receivers:
     get:
+      tags: ['Care receivers']
       operationId: listTeamReceivers
       summary: The care team's care receivers, oldest first
       description: >
@@ -232,6 +264,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     post:
+      tags: ['Care receivers']
       operationId: addCareReceiver
       summary: Add care receiver — Add receiver (admin only)
       description: >
@@ -256,6 +289,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/receivers/{receiverId}/trackers:
     get:
+      tags: [Trackers]
       operationId: listReceiverTrackers
       summary: Every tracker of one care receiver, active and paused
       description: >
@@ -276,6 +310,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     post:
+      tags: [Trackers]
       operationId: addTracker
       summary: Create a tracker for an active care receiver (admin only)
       description: >
@@ -300,6 +335,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/trackers/{trackerId}:
     get:
+      tags: [Trackers]
       operationId: getTrackerDetail
       summary: One tracker, with what is wrong with it right now
       parameters:
@@ -314,6 +350,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     put:
+      tags: [Trackers]
       operationId: editTracker
       summary: Edit tracker's Save (admin only)
       description: >
@@ -346,6 +383,7 @@ paths:
         '409': { $ref: '#/components/responses/SchedulesOrGap' }
   /v1/trackers/{trackerId}/pause:
     post:
+      tags: [Trackers]
       operationId: pauseTracker
       summary: Pause a tracker (admin only)
       description: >
@@ -366,6 +404,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/trackers/{trackerId}/resume:
     post:
+      tags: [Trackers]
       operationId: resumeTracker
       summary: Resume a paused tracker (admin only)
       description: >
@@ -385,6 +424,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/trackers/{trackerId}/entries:
     get:
+      tags: [Entries]
       operationId: listTrackerEntries
       summary: A tracker's entries, newest first
       description: >
@@ -414,6 +454,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     post:
+      tags: [Entries]
       operationId: addEntry
       summary: Quick log's step for a picked tracker — log ad hoc, or plan
       description: >
@@ -443,6 +484,7 @@ paths:
         '409': { $ref: '#/components/responses/EntryNotInState' }
   /v1/trackers/{trackerId}/schedules:
     get:
+      tags: [Schedules]
       operationId: listTrackerSchedules
       summary: A tracker's schedules, readable by anyone on the team
       description: Removed schedules are not listed.
@@ -460,6 +502,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     post:
+      tags: [Schedules]
       operationId: addSchedule
       summary: A schedule's Save, for a new schedule (admin only)
       description: >
@@ -488,6 +531,7 @@ paths:
         '409': { $ref: '#/components/responses/SchedulesOrGap' }
   /v1/schedules/{scheduleId}:
     put:
+      tags: [Schedules]
       operationId: changeSchedule
       summary: A schedule's Save, for an existing schedule (admin only)
       description: >
@@ -512,6 +556,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     delete:
+      tags: [Schedules]
       operationId: removeSchedule
       summary: Remove this schedule? — Remove (admin only)
       description: >
@@ -529,6 +574,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/receivers/{receiverId}/attention:
     get:
+      tags: [Home]
       operationId: listNeedsAttention
       summary: What needs attention for one care receiver, most important first
       description: >
@@ -561,6 +607,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/receivers/{receiverId}/coming-up:
     get:
+      tags: [Home]
       operationId: listComingUp
       summary: Each tracker's next scheduled entry, soonest first
       description: >
@@ -591,6 +638,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/receivers/{receiverId}/timeline:
     get:
+      tags: [Home]
       operationId: getDayTimeline
       summary: One day of one care receiver, in time order
       description: >
@@ -616,6 +664,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/receivers/{receiverId}/waiting:
     get:
+      tags: [Home]
       operationId: listWaitingEntries
       summary: The occurrences Quick log's picker leads with
       description: >
@@ -638,6 +687,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/receivers/{receiverId}/journal-notes:
     post:
+      tags: [Home]
       operationId: addJournalNote
       summary: Write a journal note about this care receiver's day
       description: >
@@ -662,6 +712,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/journal-notes/{noteId}:
     get:
+      tags: [Home]
       operationId: getJournalNote
       summary: One journal note
       parameters:
@@ -676,6 +727,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     put:
+      tags: [Home]
       operationId: changeJournalNote
       summary: Edit journal note — Save
       description: >
@@ -699,6 +751,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     delete:
+      tags: [Home]
       operationId: deleteJournalNote
       summary: Delete this note? — Delete
       description: Any member may delete any note. It is gone.
@@ -711,6 +764,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/entries/{entryId}:
     get:
+      tags: [Entries]
       operationId: getEntry
       summary: Entry detail — one entry, in whatever state it is in
       parameters:
@@ -725,6 +779,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     put:
+      tags: [Entries]
       operationId: changeEntry
       summary: Edit entry — Save, on a logged or skipped entry
       description: >
@@ -751,6 +806,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/EntryNotInState' }
     delete:
+      tags: [Entries]
       operationId: deleteEntry
       summary: Delete this entry? — Delete, on a logged or skipped entry
       description: >
@@ -773,6 +829,7 @@ paths:
         '409': { $ref: '#/components/responses/EntryNotInState' }
   /v1/entries/{entryId}/log:
     post:
+      tags: [Entries]
       operationId: logEntry
       summary: Log it — record a scheduled or unrecorded entry
       description: >
@@ -799,6 +856,7 @@ paths:
         '409': { $ref: '#/components/responses/EntryNotInState' }
   /v1/entries/{entryId}/skip:
     post:
+      tags: [Entries]
       operationId: skipEntry
       summary: Skip — settle a scheduled or unrecorded entry as not happening
       description: >
@@ -825,6 +883,7 @@ paths:
         '409': { $ref: '#/components/responses/EntryNotInState' }
   /v1/tracker-templates:
     get:
+      tags: [Trackers]
       operationId: listTemplates
       summary: The tracker template catalogue
       description: >
@@ -841,6 +900,7 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
   /v1/teams/{teamId}:
     get:
+      tags: ['Care teams']
       operationId: getTeam
       summary: One care team — its name and who is on it
       description: >
@@ -861,6 +921,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/teams/{teamId}/close:
     post:
+      tags: ['Care teams']
       operationId: closeTeam
       summary: Close this care team? — Close team
       description: >
@@ -878,6 +939,7 @@ paths:
         '409': { $ref: '#/components/responses/NotLastCaregiver' }
   /v1/teams/{teamId}/invitations:
     get:
+      tags: [Invitations]
       operationId: listTeamInvitations
       summary: The care team's pending invitations, each with its code (admin only)
       description: >
@@ -898,6 +960,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     post:
+      tags: [Invitations]
       operationId: inviteCaregiver
       summary: Invite a caregiver — Create invitation (admin only)
       description: >
@@ -924,6 +987,7 @@ paths:
         '409': { $ref: '#/components/responses/InviteeAlreadyMember' }
   /v1/teams/{teamId}/members/{userId}:
     put:
+      tags: ['Care teams']
       operationId: changeRole
       summary: A caregiver — Make admin or Make caregiver (admin only)
       parameters:
@@ -946,6 +1010,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/LastAdmin' }
     delete:
+      tags: ['Care teams']
       operationId: removeMember
       summary: Remove from this care team (admin), or Leave (yourself)
       description: >
@@ -965,6 +1030,7 @@ paths:
         '409': { $ref: '#/components/responses/LastAdmin' }
   /v1/teams/{teamId}/my-notifications:
     get:
+      tags: ['Care teams']
       operationId: getMyTeamNotifications
       summary: Team notification settings — which kinds this team sends you
       description: >
@@ -983,6 +1049,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     put:
+      tags: ['Care teams']
       operationId: changeMyTeamNotifications
       summary: Team notification settings — turn a kind on or off
       description: Affects only the caller; nobody else on the team.
@@ -1005,6 +1072,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/receivers/{receiverId}:
     get:
+      tags: ['Care receivers']
       operationId: getCareReceiver
       summary: Care receiver — everything about the person that is not an entry
       description: >
@@ -1022,6 +1090,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     put:
+      tags: ['Care receivers']
       operationId: changeCareReceiver
       summary: Edit care receiver — Save (admin only)
       description: >
@@ -1048,6 +1117,7 @@ paths:
         '409': { $ref: '#/components/responses/ReceiverArchived' }
   /v1/receivers/{receiverId}/archive:
     post:
+      tags: ['Care receivers']
       operationId: archiveCareReceiver
       summary: Archive this care receiver? — Archive (admin only)
       description: >
@@ -1065,6 +1135,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/receivers/{receiverId}/restore:
     post:
+      tags: ['Care receivers']
       operationId: restoreCareReceiver
       summary: Care receiver — Restore (admin only)
       description: >
@@ -1080,6 +1151,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/receivers/{receiverId}/care-instructions:
     put:
+      tags: ['Care receivers']
       operationId: changeCareInstructions
       summary: Edit care instructions — Save (admin only)
       description: >
@@ -1106,6 +1178,7 @@ paths:
         '409': { $ref: '#/components/responses/ReceiverArchived' }
   /v1/receivers/{receiverId}/emergency-contacts:
     put:
+      tags: ['Care receivers']
       operationId: changeEmergencyContacts
       summary: Emergency contacts — Save (admin only)
       description: >
@@ -1133,6 +1206,7 @@ paths:
         '409': { $ref: '#/components/responses/ReceiverArchived' }
   /v1/receivers/{receiverId}/on-duty:
     get:
+      tags: [Coverage]
       operationId: listOnDuty
       summary: Who is on duty for this care receiver right now
       description: >
@@ -1155,6 +1229,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/receivers/{receiverId}/assignments:
     get:
+      tags: [Coverage]
       operationId: listAssignmentsAhead
       summary: The assignments ahead, soonest first
       description: >
@@ -1175,6 +1250,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     post:
+      tags: [Coverage]
       operationId: addAssignment
       summary: An assignment — Save, for a new one (admin only)
       description: >
@@ -1201,6 +1277,7 @@ paths:
         '409': { $ref: '#/components/responses/ReceiverArchived' }
   /v1/assignments/{assignmentId}:
     put:
+      tags: [Coverage]
       operationId: changeAssignment
       summary: An assignment — Save or Hand to someone else (admin only)
       description: >
@@ -1227,6 +1304,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/AssignmentEndedOrArchived' }
     delete:
+      tags: [Coverage]
       operationId: removeAssignment
       summary: An assignment — Remove (admin only)
       description: >
@@ -1243,6 +1321,7 @@ paths:
         '409': { $ref: '#/components/responses/AssignmentEndedOrArchived' }
   /v1/receivers/{receiverId}/coverage-schedules:
     get:
+      tags: [Coverage]
       operationId: listCoverageSchedules
       summary: The coverage schedules behind the assignments
       description: Rules not removed, ended or not. Any member may read them.
@@ -1260,6 +1339,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     post:
+      tags: [Coverage]
       operationId: addCoverageSchedule
       summary: A coverage schedule — Save, for a new one (admin only)
       description: Starts today in the receiver's time zone, and makes its assignments ahead.
@@ -1283,6 +1363,7 @@ paths:
         '409': { $ref: '#/components/responses/ReceiverArchived' }
   /v1/coverage-schedules/{coverageScheduleId}:
     put:
+      tags: [Coverage]
       operationId: changeCoverageSchedule
       summary: A coverage schedule — Save, for an existing one (admin only)
       description: >
@@ -1309,6 +1390,7 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/ReceiverArchived' }
     delete:
+      tags: [Coverage]
       operationId: removeCoverageSchedule
       summary: Remove this coverage schedule? — Remove (admin only)
       description: >
@@ -1330,7 +1412,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-      description: Cognito-issued JWT access token, validated by the API Gateway JWT authorizer.
+      description: The Cognito ID token (not the access token), validated by the API Gateway JWT authorizer. The API reads the caller's email and name from it.
   schemas:
     Health:
       type: object
