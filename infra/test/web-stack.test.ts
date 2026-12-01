@@ -35,7 +35,20 @@ describe('WebStack', () => {
       DomainName: domain,
       SubjectAlternativeNames: [`www.${domain}`],
     });
-    t.resourceCountIs('AWS::Route53::RecordSet', 4); // A + AAAA for the domain and www
+    // A + AAAA for the domain and www; prod also verifies the domain for GitHub Pages.
+    t.resourceCountIs('AWS::Route53::RecordSet', stage === 'prod' ? 5 : 4);
+  });
+
+  test('prod verifies caretosher.com for the GitHub org; dev does not', () => {
+    synth('prod').hasResourceProperties('AWS::Route53::RecordSet', {
+      Name: '_github-pages-challenge-care-giver-app.caretosher.com.',
+      Type: 'TXT',
+      ResourceRecords: ['"42afd5e208191ee8b8087b5cc656fc"'],
+    });
+    const dev = synth('dev').findResources('AWS::Route53::RecordSet', {
+      Properties: { Type: 'TXT' },
+    });
+    expect(Object.keys(dev)).toHaveLength(0);
   });
 
   test('the bucket is private and only CloudFront reads it', () => {
