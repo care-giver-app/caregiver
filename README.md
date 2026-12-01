@@ -15,7 +15,7 @@ Greenfield rewrite of the Caregiver tracking app. Multi-tenant, custom event typ
 | `ios/`                        | SwiftUI iOS client                                  |
 | `infra/`                      | AWS CDK in TypeScript                               |
 | `docs/PRD.md`                 | **The product** — the only document describing it   |
-| `docs/adr/`                   | Architecture decision records (MADR)                |
+| `docs/decisions/`             | Architecture decision records (MADR)                |
 
 ## Quickstart
 
@@ -40,4 +40,4 @@ pnpm exec lefthook install
 
 ## Architecture
 
-The decisions behind the architecture are in `docs/adr/`; `CLAUDE.md` maps the repo.
+The decisions behind the architecture are in `docs/decisions/`; `CLAUDE.md` maps the repo.

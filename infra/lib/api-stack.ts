@@ -358,7 +358,7 @@ export class ApiStack extends cdk.Stack {
 
   /**
    * The daily occurrence generator: tops up every live schedule's scheduled
-   * entries through the horizon (docs/adr/0012-*, "The generator"). Built the
+   * entries through the horizon (docs/decisions/0012-*, "The generator"). Built the
    * same way as the API function, and invocable by hand by its fixed name.
    */
   private generator(props: ApiStackProps): lambda.Function {

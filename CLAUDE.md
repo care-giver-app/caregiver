@@ -75,7 +75,7 @@ awaiting approval · `approved` merged to `main`.
 | Settings   | approved       | approved | approved  | approved |
 | Insights   | deferred       | deferred | deferred  | —        |
 
-**Data model pass:** approved — `docs/adr/0012-target-data-model.md` (gates every Endpoints cell above)
+**Data model pass:** approved — `docs/decisions/0012-target-data-model.md` (gates every Endpoints cell above)
 
 ## Layout & modules
 
@@ -83,7 +83,7 @@ awaiting approval · `approved` merged to `main`.
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | `docs/PRD.md`                             | **The product.** The only document describing what is being built.                                |
 | `docs/PRDWorkspace.md`                    | Staging area for raw ideas, cleared as they merge into the PRD.                                   |
-| `docs/adr/`                               | Architecture decision records. Still live.                                                        |
+| `docs/decisions/`                         | Architecture decision records. Still live.                                                        |
 | `docs/runbook.md`, `docs/TECH_DEBT.md`    | Operations, and known deferred items.                                                             |
 | `shared/openapi/openapi.yaml`             | **Contract source of truth** (OpenAPI 3). Everything else is generated from it.                   |
 | `shared/go-common/`                       | Go module: `v1/domain` (entities), `v1/store` (DynamoDB repos), `flags`. Pinned **Go 1.23.7**.    |
@@ -126,7 +126,7 @@ per-stage from `Config/{Dev,Prod}.xcconfig` → Info.plist (`API_BASE_URL`).
 
 ## Domain model as built
 
-The target model of `docs/adr/0012-target-data-model.md`, served under `/v1` (ADR 0013). The
+The target model of `docs/decisions/0012-target-data-model.md`, served under `/v1` (ADR 0013). The
 pre-cutover API, packages and tables have been removed.
 
 A **team** (`team_id`) is the tenant. A `User` (keyed by Cognito `sub`) joins teams through

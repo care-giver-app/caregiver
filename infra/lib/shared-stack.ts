@@ -32,7 +32,7 @@ interface V1TableSpec {
   indexes?: { name: string; pk: string; sk?: string }[];
 }
 
-// Keys and indexes per docs/adr/0012-target-data-model.md.
+// Keys and indexes per docs/decisions/0012-target-data-model.md.
 const v1TableSpecs: Record<V1Entity, V1TableSpec> = {
   user: { pk: 'user_id', indexes: [{ name: 'email-index', pk: 'email' }] },
   device: { pk: 'user_id', sk: 'device_id' },

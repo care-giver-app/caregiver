@@ -90,13 +90,13 @@ Every new endpoint touches **three places**: the OpenAPI spec, the Go mux, and t
    ```
 
 2. Add it to `infra/lib/appconfig-content.ts` with `enabled: false`.
-3. Write an ADR at `docs/adr/NNNN-feat-my-thing.md` describing the flag, default, and retirement criteria.
+3. Write an ADR at `docs/decisions/NNNN-feat-my-thing.md` describing the flag, default, and retirement criteria.
 4. Add code that reads the flag via `flags.Client.Get(ctx)` and checks `flags["feat_my_thing"].(map[string]any)["enabled"]`.
 5. After deploy, toggle the flag in the AWS AppConfig console.
 
 ## Adding an ADR
 
-1. Copy `docs/adr/_template.md` to `docs/adr/NNNN-kebab-title.md` with the next number.
+1. Copy `docs/decisions/_template.md` to `docs/decisions/NNNN-kebab-title.md` with the next number.
 2. Fill in context, options, decision, consequences.
 3. Commit with `docs: ADR-NNNN <title>`.
 
@@ -151,4 +151,4 @@ aws ce get-cost-and-usage \
 
 ## Links
 
-- ADRs: [`docs/adr/`](adr/)
+- ADRs: [`docs/decisions/`](decisions/)
