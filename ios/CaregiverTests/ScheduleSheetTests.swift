@@ -1,7 +1,7 @@
 import XCTest
 @testable import Caregiver
 
-/// A schedule and Remove this schedule? on `/v1` (PRD "A schedule", "Remove this
+/// A schedule and Remove this schedule? (PRD "A schedule", "Remove this
 /// schedule?"), against closure-stubbed services.
 @MainActor
 final class ScheduleSheetTests: XCTestCase {
@@ -250,7 +250,7 @@ final class ScheduleSheetTests: XCTestCase {
             await listed.record(id)
             return []
         }
-        let edit = EditTrackerV1Model(profile: TrackersFixtures.weight, receiver: eleanor, service: service)
+        let edit = EditTrackerModel(profile: TrackersFixtures.weight, receiver: eleanor, service: service)
         await edit.loadSchedules()
         let new = ScheduleSheetModel(editing: edit, target: .new)
         XCTAssertTrue(new.replacesGap)
@@ -260,7 +260,7 @@ final class ScheduleSheetTests: XCTestCase {
         let existing = ScheduleSheetModel(editing: edit, target: .existing(TrackersFixtures.medicationSchedules[0]))
         XCTAssertFalse(existing.replacesGap, "only a new schedule replaces the gap")
 
-        let withSchedules = EditTrackerV1Model(profile: TrackersFixtures.medication, receiver: eleanor,
+        let withSchedules = EditTrackerModel(profile: TrackersFixtures.medication, receiver: eleanor,
                                                service: TrackersFixtures.service())
         await withSchedules.loadSchedules()
         XCTAssertFalse(ScheduleSheetModel(editing: withSchedules, target: .new).replacesGap)
@@ -270,7 +270,7 @@ final class ScheduleSheetTests: XCTestCase {
         var service = TrackersFixtures.service()
         service.listSchedules = { _ in [] }
         // A saved gap switched off but not saved: the server still has it.
-        let switchedOff = EditTrackerV1Model(profile: TrackersFixtures.weight, receiver: eleanor, service: service)
+        let switchedOff = EditTrackerModel(profile: TrackersFixtures.weight, receiver: eleanor, service: service)
         await switchedOff.loadSchedules()
         switchedOff.gapOn = false
         XCTAssertTrue(ScheduleSheetModel(editing: switchedOff, target: .new).replacesGap)
@@ -281,7 +281,7 @@ final class ScheduleSheetTests: XCTestCase {
         let noGap = TrackerProfile(id: w.id, name: w.name, icon: w.icon, color: w.color, status: w.status,
                                    pausedAt: nil, fields: w.fields, gapHours: nil, scheduleCount: 0,
                                    lastLoggedAt: nil, attention: [])
-        let switchedOn = EditTrackerV1Model(profile: noGap, receiver: eleanor, service: service)
+        let switchedOn = EditTrackerModel(profile: noGap, receiver: eleanor, service: service)
         await switchedOn.loadSchedules()
         switchedOn.gapOn = true
         switchedOn.gapAmount = "2"
@@ -293,7 +293,7 @@ final class ScheduleSheetTests: XCTestCase {
     func testEditTrackerTurnsTheGapOffOnlyAfterASaveThatReplacedIt() async {
         var service = TrackersFixtures.service()
         service.listSchedules = { _ in [] }
-        let edit = EditTrackerV1Model(profile: TrackersFixtures.weight, receiver: eleanor, service: service)
+        let edit = EditTrackerModel(profile: TrackersFixtures.weight, receiver: eleanor, service: service)
         await edit.loadSchedules()
         XCTAssertFalse(edit.schedulesChanged)
         let item = TrackersFixtures.medicationSchedules[0]
@@ -310,7 +310,7 @@ final class ScheduleSheetTests: XCTestCase {
     }
 
     func testARemovedScheduleCountsAsAChange() async {
-        let edit = EditTrackerV1Model(profile: TrackersFixtures.medication, receiver: eleanor,
+        let edit = EditTrackerModel(profile: TrackersFixtures.medication, receiver: eleanor,
                                       service: TrackersFixtures.service())
         await edit.scheduleWritten(.removed)
         XCTAssertTrue(edit.schedulesChanged)
@@ -318,10 +318,10 @@ final class ScheduleSheetTests: XCTestCase {
     }
 
     func testCopySaysWhatGoesAndWhatStays() {
-        let remove = RemoveScheduleV1Sheet.explanation
+        let remove = RemoveScheduleSheet.explanation
         XCTAssertTrue(remove.contains("every occurrence of it still waiting"))
         XCTAssertTrue(remove.contains("logged, skipped, or unrecorded"))
-        let pause = PauseTrackerV1Sheet.explanation
+        let pause = PauseTrackerSheet.explanation
         for part in ["Nothing new can be logged", "schedules stop", "thresholds stop alerting",
                      "Home and the logging picker", "occurrences already waiting go", "Every entry ever logged"] {
             XCTAssertTrue(pause.contains(part), part)

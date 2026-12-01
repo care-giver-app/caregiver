@@ -307,11 +307,11 @@ final class SignOutActionTests: XCTestCase {
     func testConfirmFromJoinACareTeamLandsSignedOut() async {
         var handlerCalls = 0
         let session = Session(
-            bootstrapV1: { Account(name: "Trevor", email: "twilliams0095@gmail.com", teams: []) },
+            bootstrap: { Account(name: "Trevor", email: "twilliams0095@gmail.com", teams: []) },
             signOutHandler: { handlerCalls += 1 }
         )
         await session.refresh()
-        XCTAssertEqual(session.state, .v1NoTeam(Account(name: "Trevor", email: "twilliams0095@gmail.com", teams: [])))
+        XCTAssertEqual(session.state, .noTeam(Account(name: "Trevor", email: "twilliams0095@gmail.com", teams: [])))
         let action = SignOutAction(forgetDeviceSignIn: {}, signOut: { await session.signOut() })
         await action()
         XCTAssertEqual(handlerCalls, 1)

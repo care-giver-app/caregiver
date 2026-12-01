@@ -9,16 +9,16 @@ final class Session {
         case checking
         case signedOut
         /// Signed in, on no care team → Join a care team.
-        case v1NoTeam(Account)
+        case noTeam(Account)
         /// Signed in, on at least one care team.
-        case v1Ready(Account)
+        case ready(Account)
     }
 
     private(set) var state: State = .checking
     private(set) var signedOutExplicitly = false
 
     let client: Client?
-    private let bootstrapV1: () async throws -> Account
+    private let bootstrap: () async throws -> Account
     private let signOutHandler: () async -> Void
 
     /// The configured client; only call from feature screens (always present at runtime).
@@ -26,10 +26,10 @@ final class Session {
 
     /// Testable initializer.
     init(client: Client? = nil,
-         bootstrapV1: @escaping () async throws -> Account,
+         bootstrap: @escaping () async throws -> Account,
          signOutHandler: @escaping () async -> Void) {
         self.client = client
-        self.bootstrapV1 = bootstrapV1
+        self.bootstrap = bootstrap
         self.signOutHandler = signOutHandler
     }
 
@@ -38,7 +38,7 @@ final class Session {
         let client = APIClient.make(tokenProvider: CognitoTokenProvider())
         self.init(
             client: client,
-            bootstrapV1: {
+            bootstrap: {
                 let authSession = try await Amplify.Auth.fetchAuthSession()
                 guard authSession.isSignedIn else { throw NotSignedIn() }
                 let response = try await client.getMyAccount()
@@ -61,9 +61,9 @@ final class Session {
     func refresh() async {
         state = .checking
         do {
-            let account = try await bootstrapV1()
+            let account = try await bootstrap()
             signedOutExplicitly = false
-            state = account.teams.isEmpty ? .v1NoTeam(account) : .v1Ready(account)
+            state = account.teams.isEmpty ? .noTeam(account) : .ready(account)
         } catch {
             state = .signedOut
         }

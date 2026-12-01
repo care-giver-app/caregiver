@@ -422,24 +422,24 @@ final class HomeModelTests: XCTestCase {
 
     func testEachKindOfAttentionLeadsWhereThePRDSays() {
         let r = Fixed.eleanor
-        XCTAssertEqual(HomeV1View.route(for: Fixed.unrecorded, receiver: r), .entry(id: "e1", receiver: r))
+        XCTAssertEqual(HomeView.route(for: Fixed.unrecorded, receiver: r), .entry(id: "e1", receiver: r))
         let high = AttentionItem(tracker: Fixed.medication, attention: .outOfRange(
             entryID: "e2", fieldID: "sys", fieldLabel: "Systolic", unit: "mmHg", value: 152,
             range: ValueRangeInfo(low: 90, high: 140)))
-        XCTAssertEqual(HomeV1View.route(for: high, receiver: r), .entry(id: "e2", receiver: r))
-        XCTAssertEqual(HomeV1View.route(for: Fixed.gap, receiver: r), .tracker(id: "meals", receiver: r))
+        XCTAssertEqual(HomeView.route(for: high, receiver: r), .entry(id: "e2", receiver: r))
+        XCTAssertEqual(HomeView.route(for: Fixed.gap, receiver: r), .tracker(id: "meals", receiver: r))
     }
 
     func testTimelineItemsLeadToTheirEntryOrNote() {
         let r = Fixed.eleanor
-        XCTAssertEqual(HomeV1View.route(for: Fixed.logged, receiver: r), .entry(id: "logged", receiver: r))
-        XCTAssertEqual(HomeV1View.route(for: .note(HomeFixtures.afternoonNote), receiver: r),
+        XCTAssertEqual(HomeView.route(for: Fixed.logged, receiver: r), .entry(id: "logged", receiver: r))
+        XCTAssertEqual(HomeView.route(for: .note(HomeFixtures.afternoonNote), receiver: r),
                        .journalNote(id: "note-yesterday", receiver: r))
     }
 
     func testTrackersOpensOnActiveUnlessHomeChoseNeedsAttention() {
         let r = Fixed.eleanor
-        XCTAssertEqual(V1Route.trackers(r), .trackers(r, filter: .active))
+        XCTAssertEqual(Route.trackers(r), .trackers(r, filter: .active))
         let opened = TrackersListModel(receiver: r, service: TrackersFixtures.service(), filter: .needsAttention)
         XCTAssertEqual(opened.filter, .needsAttention)
         XCTAssertEqual(TrackersListModel(receiver: r, service: TrackersFixtures.service()).filter, .active)
@@ -447,8 +447,8 @@ final class HomeModelTests: XCTestCase {
 
     func testPoppingToTrackersStillFindsAFilteredList() {
         let r = Fixed.eleanor
-        let path: [V1Route] = [.trackers(r, filter: .needsAttention), .tracker(id: "t", receiver: r)]
-        XCTAssertEqual(V1Route.poppedToTrackers(path), [.trackers(r, filter: .needsAttention)])
+        let path: [Route] = [.trackers(r, filter: .needsAttention), .tracker(id: "t", receiver: r)]
+        XCTAssertEqual(Route.poppedToTrackers(path), [.trackers(r, filter: .needsAttention)])
     }
 }
 
