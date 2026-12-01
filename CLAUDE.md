@@ -84,7 +84,6 @@ awaiting approval · `approved` merged to `main`.
 | `docs/PRD.md`                             | **The product.** The only document describing what is being built.                                |
 | `docs/PRDWorkspace.md`                    | Staging area for raw ideas, cleared as they merge into the PRD.                                   |
 | `docs/adr/`                               | Architecture decision records. Still live.                                                        |
-| `docs/archive/`                           | Historical design records from F1/B1/B3a/C1. Dated records of decisions made — never updated.     |
 | `docs/runbook.md`, `docs/TECH_DEBT.md`    | Operations, and known deferred items.                                                             |
 | `shared/openapi/openapi.yaml`             | **Contract source of truth** (OpenAPI 3). Everything else is generated from it.                   |
 | `shared/go-common/`                       | Go module: `v1/domain` (entities), `v1/store` (DynamoDB repos), `flags`. Pinned **Go 1.23.7**.    |

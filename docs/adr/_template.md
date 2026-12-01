@@ -30,5 +30,5 @@ We chose Option X because...
 
 ## Related
 
-- Spec: `docs/archive/...` (historical only — the PRD is the product)
+- PRD: `docs/PRD.md` — the section this decision serves
 - ADRs: ...
