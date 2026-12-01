@@ -266,8 +266,8 @@ jobs:
               - 'scripts/test_check_docs.py'
               - 'pnpm-lock.yaml'
               - '.github/workflows/ci-pr.yml'
+      # Always runs: a PR that moves a code file the docs link to must fail here, not later.
       - name: Check docs links and private data
-        if: steps.changes.outputs.docs == 'true'
         run: |
           python3 -m unittest scripts/test_check_docs.py
           python3 scripts/check-docs.py
