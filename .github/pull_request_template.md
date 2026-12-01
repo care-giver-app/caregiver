@@ -10,10 +10,9 @@ _Concrete bullet list of what this PR adds, modifies, or removes._
 
 ## Context
 
-_Link to the plan task, spec section, ADR, or issue this implements. At minimum, link to the plan task._
+_Link to the PRD section, ADR, or issue this implements._
 
-- Plan: `docs/plans/...` — Task N
-- Spec: `docs/specs/...` _(if applicable)_
+- PRD: `docs/PRD.md` — section name
 - ADR: `docs/adr/...` _(if applicable)_
 
 ## Verification

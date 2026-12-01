@@ -30,7 +30,3 @@ Parallel v2. The app is small, traffic is low (single family), and Trevor does n
 
 - Two deployments to monitor during the transition.
 - Existing data will need a future migration story (deferred to a B4-style spec).
-
-## Related
-
-- Spec: `docs/archive/2026-06-06-f1-engineering-practices-baseline-design.md` §2

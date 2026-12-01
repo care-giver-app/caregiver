@@ -275,6 +275,4 @@ become `range {low, high}`. What prod holds makes the rest cheap:
 ## Related
 
 - PRD: `docs/PRD.md` — _Definitions_ and open questions 1, 3, 4
-- Historical: `docs/archive/2026-06-11-b1-data-model-identity-design.md`,
-  `docs/archive/2026-06-12-b3a-core-care-domain-design.md`
 - ADRs: 0011 (table prefixing)

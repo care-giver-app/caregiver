@@ -16,7 +16,6 @@ Greenfield rewrite of the Caregiver tracking app. Multi-tenant, custom event typ
 | `infra/`                      | AWS CDK in TypeScript                               |
 | `docs/PRD.md`                 | **The product** — the only document describing it   |
 | `docs/adr/`                   | Architecture decision records (MADR)                |
-| `docs/archive/`               | Historical design records — never updated           |
 
 ## Quickstart
 
@@ -41,4 +40,4 @@ pnpm exec lefthook install
 
 ## Architecture
 
-See `docs/archive/2026-06-06-f1-engineering-practices-baseline-design.md` (historical).
+The decisions behind the architecture are in `docs/adr/`; `CLAUDE.md` maps the repo.
