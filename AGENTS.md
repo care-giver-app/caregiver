@@ -93,7 +93,7 @@ awaiting approval · `approved` merged to `main`.
 | `docs/architecture/`, `docs/api/`         | How each piece works; the API reference is drawn from the contract at build time.                 |
 | `docs/support/`                           | Prod support: alarms, logs, errors, deploy and rollback.                                          |
 | `docs/decisions/`                         | Architecture decision records. Still live; new ones copy `_template.md`.                          |
-| `docs/runbook.md`, `docs/TECH_DEBT.md`    | Operations, and known deferred items.                                                             |
+| `docs/TECH_DEBT.md`                       | Known deferred items.                                                                             |
 | `shared/openapi/openapi.yaml`             | **Contract source of truth** (OpenAPI 3). Everything else is generated from it.                   |
 | `shared/go-common/`                       | Go module: `v1/domain` (entities), `v1/store` (DynamoDB repos), `flags`. Pinned **Go 1.23.7**.    |
 | `shared/types-go/`                        | Generated Go types (Go 1.24.3). Do not hand-edit `*.gen.go`.                                      |

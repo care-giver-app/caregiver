@@ -81,7 +81,7 @@ wraps the whole router. For every request it:
   (the matched pattern, like `GET /v1/trackers/{trackerId}`).
 
 Logs are JSON, so CloudWatch Logs Insights can filter on any of these fields. See
-[Logs](../support/index.md) for useful queries.
+[Logs](../support/logs.md) for useful queries.
 
 ## 4. Authentication: who is calling
 
