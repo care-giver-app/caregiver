@@ -6,7 +6,7 @@ struct RootView: View {
     @AppStorage("faceIDEnabled") private var faceIDEnabled = false
     @AppStorage(DeviceSignIn.faceIDOfferedKey) private var faceIDOffered = false
     @State private var showOfferFaceID = false
-    @State private var v1Path: [V1Route] = []
+    @State private var routePath: [Route] = []
 
     var body: some View {
         Group {
@@ -15,7 +15,7 @@ struct RootView: View {
                 StrideLoadingView()
             case .signedOut:
                 authFlow
-            case .v1NoTeam(let account):
+            case .noTeam(let account):
                 NavigationStack {
                     JoinCareTeamView(account: account,
                                      service: .live(session.api),
@@ -23,19 +23,19 @@ struct RootView: View {
                                      onSignOut: { await session.signOut() })
                 }
                 .tint(Theme.Colors.accent)
-            case .v1Ready(let account):
-                V1TabShell(account: account, trackers: .live(session.api), home: .live(session.api),
+            case .ready(let account):
+                TabShell(account: account, trackers: .live(session.api), home: .live(session.api),
                            team: .live(session.api),
                            settings: .live(session.api,
                                            anonymousClient: APIClient.make(tokenProvider: NoTokenProvider())),
-                           onSignOut: { v1Path = []; await session.signOut() }, path: $v1Path)
+                           onSignOut: { routePath = []; await session.signOut() }, path: $routePath)
                     // A change of teams chooses the active care receiver afresh, and the
                     // screens pushed for the old one go with it.
-                    .id(Self.v1TeamsKey(session.state))
+                    .id(Self.teamsKey(session.state))
             }
         }
         // The path outlives the rebuilt shell, so it is emptied when the teams change.
-        .onChange(of: Self.v1TeamsKey(session.state)) { v1Path = [] }
+        .onChange(of: Self.teamsKey(session.state)) { routePath = [] }
         .task {
             auth.onSignedIn = { await session.refresh() }
             await session.refresh()
@@ -52,7 +52,7 @@ struct RootView: View {
                         if granted { await auth.signInWithBiometrics() }
                     }
                 }
-            case .v1Ready:
+            case .ready:
                 if AuthModel.shouldOfferFaceID(biometryAvailable: BiometricAuth.isAvailable,
                                                enabled: faceIDEnabled,
                                                alreadyOffered: faceIDOffered,
@@ -72,9 +72,9 @@ struct RootView: View {
         }
     }
 
-    /// What rebuilds the v1 shell: the teams the caregiver is on, nil outside it.
-    static func v1TeamsKey(_ state: Session.State) -> [String]? {
-        guard case .v1Ready(let account) = state else { return nil }
+    /// What rebuilds the tab shell: the teams the caregiver is on, nil outside it.
+    static func teamsKey(_ state: Session.State) -> [String]? {
+        guard case .ready(let account) = state else { return nil }
         return account.teams.map(\.teamID)
     }
 }

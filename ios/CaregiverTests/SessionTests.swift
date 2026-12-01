@@ -10,7 +10,7 @@ final class SessionTests: XCTestCase {
     ])
 
     private func session(account: Account?) -> Session {
-        Session(bootstrapV1: {
+        Session(bootstrap: {
             guard let account else { throw Session.NotSignedIn() }
             return account
         }, signOutHandler: {})
@@ -19,13 +19,13 @@ final class SessionTests: XCTestCase {
     func testNoTeamGoesToJoinACareTeam() async {
         let s = session(account: noTeam)
         await s.refresh()
-        XCTAssertEqual(s.state, .v1NoTeam(noTeam))
+        XCTAssertEqual(s.state, .noTeam(noTeam))
     }
 
-    func testATeamGoesToV1Ready() async {
+    func testATeamGoesToReady() async {
         let s = session(account: onTeam)
         await s.refresh()
-        XCTAssertEqual(s.state, .v1Ready(onTeam))
+        XCTAssertEqual(s.state, .ready(onTeam))
     }
 
     func testBootstrapFailureGoesToSignedOut() async {
@@ -34,7 +34,7 @@ final class SessionTests: XCTestCase {
         XCTAssertEqual(s.state, .signedOut)
     }
 
-    func testSignOutFromV1Ready() async {
+    func testSignOutFromReady() async {
         let s = session(account: onTeam)
         await s.refresh()
         await s.signOut()
