@@ -98,17 +98,6 @@ export class SharedStack extends cdk.Stack {
   public readonly appConfigApplicationId: string;
   public readonly appConfigEnvironmentId: string;
   public readonly appConfigProfileId: string;
-  /** The pre-cutover tables (ADR 0013). Nothing reads them; removed in the next change. */
-  public readonly tables: {
-    users: dynamodb.Table;
-    careGroups: dynamodb.Table;
-    memberships: dynamodb.Table;
-    invitations: dynamodb.Table;
-    receivers: dynamodb.Table;
-    trackers: dynamodb.Table;
-    events: dynamodb.Table;
-    scheduledItems: dynamodb.Table;
-  };
   /** The ADR 0012 target model: every table the API reads and writes. */
   public readonly v1Tables: Record<V1Entity, dynamodb.Table>;
   public readonly userPool: cognito.UserPool;
@@ -189,117 +178,6 @@ export class SharedStack extends cdk.Stack {
       },
     };
     const s = dynamodb.AttributeType.STRING;
-
-    const users = new dynamodb.Table(this, 'UsersTable', {
-      ...tableBase,
-      tableName: `caregiver-${props.stage}-user`,
-      partitionKey: { name: 'user_id', type: s },
-    });
-    users.addGlobalSecondaryIndex({
-      indexName: 'email-index',
-      partitionKey: { name: 'email', type: s },
-    });
-
-    const careGroups = new dynamodb.Table(this, 'CareGroupsTable', {
-      ...tableBase,
-      tableName: `caregiver-${props.stage}-care-group`,
-      partitionKey: { name: 'care_group_id', type: s },
-    });
-
-    const memberships = new dynamodb.Table(this, 'MembershipsTable', {
-      ...tableBase,
-      tableName: `caregiver-${props.stage}-membership`,
-      partitionKey: { name: 'user_id', type: s },
-      sortKey: { name: 'care_group_id', type: s },
-    });
-    memberships.addGlobalSecondaryIndex({
-      indexName: 'group-index',
-      partitionKey: { name: 'care_group_id', type: s },
-      sortKey: { name: 'user_id', type: s },
-    });
-
-    const invitations = new dynamodb.Table(this, 'InvitationsTable', {
-      ...tableBase,
-      tableName: `caregiver-${props.stage}-invitation`,
-      partitionKey: { name: 'token', type: s },
-      timeToLiveAttribute: 'expires_at',
-    });
-    invitations.addGlobalSecondaryIndex({
-      indexName: 'group-index',
-      partitionKey: { name: 'care_group_id', type: s },
-    });
-    invitations.addGlobalSecondaryIndex({
-      indexName: 'email-index',
-      partitionKey: { name: 'email', type: s },
-    });
-
-    const receivers = new dynamodb.Table(this, 'ReceiversTable', {
-      ...tableBase,
-      tableName: `caregiver-${props.stage}-receiver`,
-      partitionKey: { name: 'receiver_id', type: s },
-    });
-    receivers.addGlobalSecondaryIndex({
-      indexName: 'group-index',
-      partitionKey: { name: 'care_group_id', type: s },
-      sortKey: { name: 'created_at', type: s },
-    });
-
-    const trackers = new dynamodb.Table(this, 'TrackersTable', {
-      ...tableBase,
-      tableName: `caregiver-${props.stage}-tracker`,
-      partitionKey: { name: 'tracker_id', type: s },
-    });
-    trackers.addGlobalSecondaryIndex({
-      indexName: 'receiver-index',
-      partitionKey: { name: 'receiver_id', type: s },
-      sortKey: { name: 'created_at', type: s },
-    });
-
-    const events = new dynamodb.Table(this, 'EventsTable', {
-      ...tableBase,
-      tableName: `caregiver-${props.stage}-event`,
-      partitionKey: { name: 'tracker_id', type: s },
-      sortKey: { name: 'event_id', type: s },
-    });
-    events.addGlobalSecondaryIndex({
-      indexName: 'time-index',
-      partitionKey: { name: 'tracker_id', type: s },
-      sortKey: { name: 'occurred_at', type: s },
-    });
-
-    const scheduledItems = new dynamodb.Table(this, 'ScheduledItemsTable', {
-      ...tableBase,
-      tableName: `caregiver-${props.stage}-scheduled-item`,
-      partitionKey: { name: 'scheduled_item_id', type: s },
-    });
-    scheduledItems.addGlobalSecondaryIndex({
-      indexName: 'tracker-index',
-      partitionKey: { name: 'tracker_id', type: s },
-      sortKey: { name: 'scheduled_for', type: s },
-    });
-    scheduledItems.addGlobalSecondaryIndex({
-      indexName: 'receiver-index',
-      partitionKey: { name: 'receiver_id', type: s },
-      sortKey: { name: 'scheduled_for', type: s },
-    });
-
-    this.tables = {
-      users,
-      careGroups,
-      memberships,
-      invitations,
-      receivers,
-      trackers,
-      events,
-      scheduledItems,
-    };
-    // Nothing reads these tables since the cutover (ADR 0013), but the deployed Api stack still
-    // imports their names and ARNs. Keep the exports until it has deployed without them; the
-    // tables and these lines go together in the next change.
-    for (const table of Object.values(this.tables)) {
-      this.exportValue(table.tableArn);
-      this.exportValue(table.tableName);
-    }
 
     const v1Tables = {} as Record<V1Entity, dynamodb.Table>;
     for (const [entity, spec] of Object.entries(v1TableSpecs) as [V1Entity, V1TableSpec][]) {

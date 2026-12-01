@@ -28,12 +28,6 @@ The following were deferred (family-scale-safe today):
   whole repo on **Go 1.24** (CI already uses 1.24; `shared/types-go` is already `go 1.24.3`), which
   lets `go-common` use current testcontainers without the pins.
 
-## Operational
-
-- A few **orphaned care-group rows** remain in the **dev** DynamoDB tables from the B1 deploy smoke
-  (the Cognito test users were deleted; their care groups/memberships were not). Dev-only test data —
-  safe to ignore or sweep.
-
 ## Found during the screen-catalogue pass (2026-09-03)
 
 - **`CLAUDE.md` may be wrong about the iOS toolchain.** It says Xcode 26+ and an iPhone 17
