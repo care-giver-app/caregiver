@@ -8,7 +8,7 @@ sidebar_position: 3
 Every AWS resource is defined in **AWS CDK** (TypeScript) in
 [`infra/`](https://github.com/care-giver-app/caregiver-v2/tree/main/infra) ([ADR 0008](../decisions/0008-aws-cdk-typescript.md)). A few things were made by hand
 and live outside the code: the GitHub deploy role, the `caretosher.com` hosted zone, and the email
-subscriptions on the two alarm topics ([Support](../support/index.md)).
+subscriptions on the two alarm topics ([Alarms](../support/alarms.md)).
 
 ## Stacks
 

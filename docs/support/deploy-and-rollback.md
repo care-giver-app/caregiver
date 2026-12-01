@@ -52,4 +52,4 @@ Cases that need more than a revert:
 - The **Caregiver-Prod-Overview** dashboard shows no new errors.
 - See what's deployed:
   `aws cloudformation list-stacks --region us-east-2 --stack-status-filter CREATE_COMPLETE UPDATE_COMPLETE`
-  (the `Billing` stack is in `us-east-1`).
+  (the `Web` and `Billing` stacks are in `us-east-1`; run it again with `--region us-east-1`).

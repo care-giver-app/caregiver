@@ -12,7 +12,8 @@ publish to an SNS topic, `caregiver-{stage}-alarms`. Each topic has one confirme
 subscription. The subscription was added by hand, not in CDK, so it would have to be re-added if a
 topic were ever recreated.
 
-An alarm emails once when it enters **ALARM**, and again when it returns to **OK**.
+An alarm emails once, when it enters **ALARM**. Nothing is sent when it returns to **OK**, so check
+the CloudWatch console to see whether it has cleared.
 
 ## caregiver-{stage}-api-errors
 
