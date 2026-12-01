@@ -10,7 +10,7 @@ of a decision, written when it was made. A record whose decision has played out 
 **Completed** rather than deleted.
 
 To record a new decision, copy
-[`_template.md`](https://github.com/care-giver-app/caregiver-v2/blob/main/docs/decisions/_template.md)
+[`_template.md`](https://github.com/care-giver-app/caregiver/blob/main/docs/decisions/_template.md)
 to the next number.
 
 | ADR                                                       | Decision                                                                         | Status    |

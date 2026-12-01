@@ -9,7 +9,7 @@ sidebar_position: 5
 
 1. Branch from `main`: `git checkout main && git pull && git checkout -b feat/<short-name>`.
 2. Make the change, and update the page on this site that describes it
-   ([`AGENTS.md`](https://github.com/care-giver-app/caregiver-v2/blob/main/AGENTS.md), "Docs move with the code").
+   ([`AGENTS.md`](https://github.com/care-giver-app/caregiver/blob/main/AGENTS.md), "Docs move with the code").
 3. Run the checks for what you touched:
 
    ```bash
@@ -27,18 +27,18 @@ sidebar_position: 5
 
 ## Adding a feature flag
 
-1. Add it to [`infra/lib/appconfig-schema.json`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/lib/appconfig-schema.json)
+1. Add it to [`infra/lib/appconfig-schema.json`](https://github.com/care-giver-app/caregiver/blob/main/infra/lib/appconfig-schema.json)
    (an object with a boolean `enabled`).
-2. Add it to [`infra/lib/appconfig-content.ts`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/lib/appconfig-content.ts) with
+2. Add it to [`infra/lib/appconfig-content.ts`](https://github.com/care-giver-app/caregiver/blob/main/infra/lib/appconfig-content.ts) with
    `enabled: false`.
 3. Read it in Go through the flags client
-   ([`shared/go-common/flags`](https://github.com/care-giver-app/caregiver-v2/tree/main/shared/go-common/flags)),
+   ([`shared/go-common/flags`](https://github.com/care-giver-app/caregiver/tree/main/shared/go-common/flags)),
    or in the app through `GET /flags`.
 4. After the deploy, change it in the AWS AppConfig console. Note when it can be removed.
 
 ## Recording a decision
 
-Copy [`docs/decisions/_template.md`](https://github.com/care-giver-app/caregiver-v2/blob/main/docs/decisions/_template.md) to the next number, fill it
+Copy [`docs/decisions/_template.md`](https://github.com/care-giver-app/caregiver/blob/main/docs/decisions/_template.md) to the next number, fill it
 in, and add a row to the [Decisions](../decisions/index.md) index.
 
 ## Useful commands

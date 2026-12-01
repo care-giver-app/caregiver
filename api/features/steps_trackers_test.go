@@ -17,7 +17,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
 	"github.com/cucumber/godog"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/domain"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/domain"
 )
 
 // receiverZone is every seeded receiver's time zone. Dates sent to the API

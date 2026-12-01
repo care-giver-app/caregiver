@@ -40,7 +40,7 @@ sequenceDiagram
 
 ## 1. API Gateway checks the token
 
-[`infra/lib/api-stack.ts`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/lib/api-stack.ts)
+[`infra/lib/api-stack.ts`](https://github.com/care-giver-app/caregiver/blob/main/infra/lib/api-stack.ts)
 defines an HTTP API with a **Cognito JWT authorizer**. Every `/v1` route is listed in the
 `authedRoutes` array there, and API Gateway refuses a request with a missing or invalid token before
 the Lambda runs. A path that is not listed returns `404` from API Gateway, even if the Go code
@@ -55,11 +55,11 @@ Two exceptions:
 
 ## 2. The Lambda starts and hands the request to Go's router
 
-[`api/cmd/lambda/main.go`](https://github.com/care-giver-app/caregiver-v2/blob/main/api/cmd/lambda/main.go)
+[`api/cmd/lambda/main.go`](https://github.com/care-giver-app/caregiver/blob/main/api/cmd/lambda/main.go)
 reads configuration from environment variables, builds the router once per cold start, then turns
 each API Gateway event into an ordinary `http.Request` (using `aws-lambda-go-api-proxy`).
 
-[`api/cmd/lambda/mux.go`](https://github.com/care-giver-app/caregiver-v2/blob/main/api/cmd/lambda/mux.go)
+[`api/cmd/lambda/mux.go`](https://github.com/care-giver-app/caregiver/blob/main/api/cmd/lambda/mux.go)
 is the routing table. Each line pairs a method and path with a handler:
 
 ```go
@@ -71,7 +71,7 @@ DynamoDB table, using table names from `V1_*_TABLE` environment variables that t
 
 ## 3. Logging wraps everything
 
-[`api/internal/middleware/logging.go`](https://github.com/care-giver-app/caregiver-v2/blob/main/api/internal/middleware/logging.go)
+[`api/internal/middleware/logging.go`](https://github.com/care-giver-app/caregiver/blob/main/api/internal/middleware/logging.go)
 wraps the whole router. For every request it:
 
 - creates a logger tagged with `request_id`, `method` and `path`, and puts it on the request's
@@ -86,7 +86,7 @@ Logs are JSON, so CloudWatch Logs Insights can filter on any of these fields. Se
 ## 4. Authentication: who is calling
 
 `Authenticator.Wrap` in
-[`api/internal/v1/auth.go`](https://github.com/care-giver-app/caregiver-v2/blob/main/api/internal/v1/auth.go)
+[`api/internal/v1/auth.go`](https://github.com/care-giver-app/caregiver/blob/main/api/internal/v1/auth.go)
 runs before every `/v1` handler. It:
 
 1. reads the claims API Gateway already verified: `sub` (the Cognito user ID), `email` and `name`;
@@ -100,7 +100,7 @@ runs before every `/v1` handler. It:
 ## 5. The handler: what may this caller do
 
 Handlers live in
-[`api/internal/v1/`](https://github.com/care-giver-app/caregiver-v2/tree/main/api/internal/v1), one
+[`api/internal/v1/`](https://github.com/care-giver-app/caregiver/tree/main/api/internal/v1), one
 file per area (`trackers.go`, `home.go`, `teams.go`, `coverage.go` and so on). Here is the whole
 handler for our request:
 
@@ -121,28 +121,28 @@ func (h *Trackers) Get(w http.ResponseWriter, r *http.Request) {
 Every handler follows this pattern:
 
 - **Load** the record, plus its receiver and team. The `load…` helpers in
-  [`access.go`](https://github.com/care-giver-app/caregiver-v2/blob/main/api/internal/v1/access.go)
+  [`access.go`](https://github.com/care-giver-app/caregiver/blob/main/api/internal/v1/access.go)
   answer `404` when the record is missing, archived, or its team is closed.
 - **Check membership.** `requireTeamRole` answers `403` unless the caller belongs to the team the
   _record_ belongs to. Pass `true` to require the team's admin. The team always comes from the
   record, never from the request, so a caller cannot reach another team's data by changing an ID.
 - **Do the work** and write the response with
-  [`httpx`](https://github.com/care-giver-app/caregiver-v2/blob/main/api/internal/httpx/httpx.go):
+  [`httpx`](https://github.com/care-giver-app/caregiver/blob/main/api/internal/httpx/httpx.go):
   `WriteJSON` for success, `WriteError` for a `4xx` with a message, and `ServerError` for a `500`.
   `ServerError` logs the real error but sends the app only a generic message.
 
 ## 6. Stores and DynamoDB
 
 The stores in
-[`shared/go-common/v1/store/`](https://github.com/care-giver-app/caregiver-v2/tree/main/shared/go-common/v1/store)
+[`shared/go-common/v1/store/`](https://github.com/care-giver-app/caregiver/tree/main/shared/go-common/v1/store)
 are the only code that talks to DynamoDB. There is one file per entity, each with methods like
 `Get`, `Create`, or `ListByReceiver`. The entities themselves (plain Go structs, plus rules such as
 "is this reading out of range") are in
-[`shared/go-common/v1/domain/`](https://github.com/care-giver-app/caregiver-v2/tree/main/shared/go-common/v1/domain).
+[`shared/go-common/v1/domain/`](https://github.com/care-giver-app/caregiver/tree/main/shared/go-common/v1/domain).
 Both live in `shared/` because the [generator](./generator.md) uses them too.
 
 Each entity has its own table, named `caregiver-{stage}-v1-{entity}`, defined in `v1TableSpecs` in
-[`infra/lib/shared-stack.ts`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/lib/shared-stack.ts).
+[`infra/lib/shared-stack.ts`](https://github.com/care-giver-app/caregiver/blob/main/infra/lib/shared-stack.ts).
 The model behind them is [ADR 0012](../decisions/0012-target-data-model.md).
 
 | Table               | Key                    | Holds                                                              |
@@ -167,7 +167,7 @@ beside each table in `v1TableSpecs`.
 ## Adding an endpoint
 
 1. **Contract.** Add the path and its schemas to
-   [`shared/openapi/openapi.yaml`](https://github.com/care-giver-app/caregiver-v2/blob/main/shared/openapi/openapi.yaml),
+   [`shared/openapi/openapi.yaml`](https://github.com/care-giver-app/caregiver/blob/main/shared/openapi/openapi.yaml),
    with a `tags` entry so it lands in the right group of the reference. On commit, a hook regenerates
    the Go, TypeScript and Swift clients ([Contract and codegen](./contract.md)).
 2. **Handler.** Write the handler and its test in `api/internal/v1/`, following the load → check
@@ -176,7 +176,7 @@ beside each table in `v1TableSpecs`.
 4. **API Gateway.** Add the path to `authedRoutes` in `infra/lib/api-stack.ts`, and update the route
    count in `infra/test/api-stack.test.ts`. Without this step the route `404`s in AWS.
 5. **Scenario.** If a caregiver can see the behavior, add a Gherkin scenario under
-   [`api/features/`](https://github.com/care-giver-app/caregiver-v2/tree/main/api/features).
+   [`api/features/`](https://github.com/care-giver-app/caregiver/tree/main/api/features).
 
 ## Tests
 

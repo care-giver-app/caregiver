@@ -17,12 +17,12 @@ flowchart LR
     Review --> Pages[docs-pages: publish this site]
 ```
 
-- **Pull request** ([`ci-pr.yml`](https://github.com/care-giver-app/caregiver-v2/blob/main/.github/workflows/ci-pr.yml)): lint and Prettier, Go tests,
+- **Pull request** ([`ci-pr.yml`](https://github.com/care-giver-app/caregiver/blob/main/.github/workflows/ci-pr.yml)): lint and Prettier, Go tests,
   infra tests, an iOS build and test (only when `ios/` changed), the docs build, a `cdk diff`
   comment, then a deploy of every stack to **dev**. Open PRs overwrite each other's dev deploy.
-- **Merge to `main`** ([`cd-main.yml`](https://github.com/care-giver-app/caregiver-v2/blob/main/.github/workflows/cd-main.yml)): runs the tests again,
+- **Merge to `main`** ([`cd-main.yml`](https://github.com/care-giver-app/caregiver/blob/main/.github/workflows/cd-main.yml)): runs the tests again,
   then `cdk deploy --all --context stage=prod`. **There is no approval step**: merging is shipping.
-- **This site** ([`docs-pages.yml`](https://github.com/care-giver-app/caregiver-v2/blob/main/.github/workflows/docs-pages.yml)): rebuilt and published
+- **This site** ([`docs-pages.yml`](https://github.com/care-giver-app/caregiver/blob/main/.github/workflows/docs-pages.yml)): rebuilt and published
   to GitHub Pages when a merge touches `docs/` or the contract.
 - **The iOS app** is not deployed by CI. It ships through TestFlight from a local archive.
 

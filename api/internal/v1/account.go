@@ -8,9 +8,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/care-giver-app/caregiver-v2/api/internal/httpx"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/domain"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store"
+	"github.com/care-giver-app/caregiver/api/internal/httpx"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/domain"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/store"
 )
 
 // Account serves the caller's own account from Settings: name and email

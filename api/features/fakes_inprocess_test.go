@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sync"
 
-	v1 "github.com/care-giver-app/caregiver-v2/api/internal/v1"
+	v1 "github.com/care-giver-app/caregiver/api/internal/v1"
 )
 
 // fakeIdentity stands in for the Cognito user pool in-process: each person's

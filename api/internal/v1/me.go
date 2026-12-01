@@ -4,9 +4,9 @@ import (
 	"net/http"
 	"sort"
 
-	"github.com/care-giver-app/caregiver-v2/api/internal/httpx"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/domain"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store"
+	"github.com/care-giver-app/caregiver/api/internal/httpx"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/domain"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/store"
 )
 
 // Me serves GET /v1/me.

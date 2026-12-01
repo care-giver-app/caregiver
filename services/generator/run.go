@@ -6,9 +6,9 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/domain"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/generate"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/domain"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/generate"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/store"
 )
 
 // Summary is what one run did, across every live schedule and every live

@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/logger"
+	"github.com/care-giver-app/caregiver/shared/go-common/logger"
 )
 
 func WriteJSON(w http.ResponseWriter, status int, v any) {

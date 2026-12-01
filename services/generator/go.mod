@@ -1,14 +1,14 @@
-module github.com/care-giver-app/caregiver-v2/services/generator
+module github.com/care-giver-app/caregiver/services/generator
 
 go 1.23.7
 
-replace github.com/care-giver-app/caregiver-v2/shared/go-common => ../../shared/go-common
+replace github.com/care-giver-app/caregiver/shared/go-common => ../../shared/go-common
 
 require (
 	github.com/aws/aws-lambda-go v1.54.0
 	github.com/aws/aws-sdk-go-v2 v1.41.2
 	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.56.0
-	github.com/care-giver-app/caregiver-v2/shared/go-common v0.0.0-00010101000000-000000000000
+	github.com/care-giver-app/caregiver/shared/go-common v0.0.0-00010101000000-000000000000
 )
 
 require (

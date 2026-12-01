@@ -9,7 +9,7 @@ import (
 	"github.com/awslabs/aws-lambda-go-api-proxy/core"
 	"github.com/google/uuid"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/logger"
+	"github.com/care-giver-app/caregiver/shared/go-common/logger"
 )
 
 // statusRecorder captures the response status code and byte count so the access

@@ -6,8 +6,8 @@ sidebar_position: 1
 # Alarms
 
 Alarms are defined in
-[`infra/lib/observability-stack.ts`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/lib/observability-stack.ts) (one set per stage) and
-[`infra/lib/billing-stack.ts`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/lib/billing-stack.ts) (prod only). Each stage's alarms
+[`infra/lib/observability-stack.ts`](https://github.com/care-giver-app/caregiver/blob/main/infra/lib/observability-stack.ts) (one set per stage) and
+[`infra/lib/billing-stack.ts`](https://github.com/care-giver-app/caregiver/blob/main/infra/lib/billing-stack.ts) (prod only). Each stage's alarms
 publish to an SNS topic, `caregiver-{stage}-alarms`. Each topic has one confirmed email
 subscription. The subscription was added by hand, not in CDK, so it would have to be re-added if a
 topic were ever recreated.

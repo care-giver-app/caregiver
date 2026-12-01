@@ -5,8 +5,8 @@ sidebar_position: 5
 
 # Generator
 
-[`services/generator/`](https://github.com/care-giver-app/caregiver-v2/tree/main/services/generator) is a second Go Lambda. It runs **once a day at
-09:00 UTC** (an EventBridge rule in [`api-stack.ts`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/lib/api-stack.ts)), and can also be
+[`services/generator/`](https://github.com/care-giver-app/caregiver/tree/main/services/generator) is a second Go Lambda. It runs **once a day at
+09:00 UTC** (an EventBridge rule in [`api-stack.ts`](https://github.com/care-giver-app/caregiver/blob/main/infra/lib/api-stack.ts)), and can also be
 invoked by hand.
 
 ## Why it exists
@@ -32,9 +32,9 @@ away, so new schedules don't wait for the next daily run.
 
 ## Where the code is
 
-- [`services/generator/main.go`](https://github.com/care-giver-app/caregiver-v2/blob/main/services/generator/main.go): the Lambda entry; it returns a
+- [`services/generator/main.go`](https://github.com/care-giver-app/caregiver/blob/main/services/generator/main.go): the Lambda entry; it returns a
   summary of what it wrote.
-- [`shared/go-common/v1/generate/`](https://github.com/care-giver-app/caregiver-v2/tree/main/shared/go-common/v1/generate): the logic, shared with the
+- [`shared/go-common/v1/generate/`](https://github.com/care-giver-app/caregiver/tree/main/shared/go-common/v1/generate): the logic, shared with the
   API: expanding a rule into occurrences, the 14-day horizon, coverage.
 
 If it fails, the generator errors alarm fires. See [Support](../support/index.md).

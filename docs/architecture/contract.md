@@ -5,7 +5,7 @@ sidebar_position: 4
 
 # Contract and codegen
 
-[`shared/openapi/openapi.yaml`](https://github.com/care-giver-app/caregiver-v2/blob/main/shared/openapi/openapi.yaml) is the API contract
+[`shared/openapi/openapi.yaml`](https://github.com/care-giver-app/caregiver/blob/main/shared/openapi/openapi.yaml) is the API contract
 ([ADR 0003](../decisions/0003-openapi-3-contract-source.md)): every path, request, response and
 model. It is the source of truth. Clients are generated from it, and the
 [API reference](/api/reference) on this site is drawn from it.

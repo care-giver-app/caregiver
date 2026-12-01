@@ -1,6 +1,6 @@
 # Caregiver iOS
 
-Native SwiftUI client (iOS 17+) for Caregiver v2. Generated from `project.yml` via **XcodeGen** —
+Native SwiftUI client (iOS 17+) for CareToSher. Generated from `project.yml` via **XcodeGen** —
 the `.xcodeproj` is gitignored, so you regenerate it locally rather than pulling it from git.
 
 ## Prerequisites
@@ -15,7 +15,7 @@ the `.xcodeproj` is gitignored, so you regenerate it locally rather than pulling
 
 ## First-time setup
 
-From the repo root (`caregiver-v2/`), after cloning:
+From the repo root (`caregiver/`), after cloning:
 
 ```bash
 cd ios

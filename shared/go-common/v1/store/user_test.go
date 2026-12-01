@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/domain"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store/dynamotest"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/domain"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/store"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/store/dynamotest"
 )
 
 func TestUserStore_CreateIfAbsent_isIdempotent(t *testing.T) {

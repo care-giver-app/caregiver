@@ -11,7 +11,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/domain"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/domain"
 )
 
 // ScheduleStore reads and writes tracker schedules. A new schedule is written by

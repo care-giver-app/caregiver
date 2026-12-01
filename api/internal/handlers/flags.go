@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/care-giver-app/caregiver-v2/api/internal/httpx"
+	"github.com/care-giver-app/caregiver/api/internal/httpx"
 )
 
 type FlagSource interface {

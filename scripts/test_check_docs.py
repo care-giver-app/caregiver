@@ -8,7 +8,7 @@ _spec = importlib.util.spec_from_file_location("check_docs", Path(__file__).with
 check_docs = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(check_docs)
 
-BLOB = "https://github.com/care-giver-app/caregiver-v2/blob/main/"
+BLOB = "https://github.com/care-giver-app/caregiver/blob/main/"
 
 
 class CheckDocsTests(unittest.TestCase):

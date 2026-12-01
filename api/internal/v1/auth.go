@@ -11,10 +11,10 @@ import (
 
 	"github.com/awslabs/aws-lambda-go-api-proxy/core"
 
-	"github.com/care-giver-app/caregiver-v2/api/internal/httpx"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/logger"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/domain"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store"
+	"github.com/care-giver-app/caregiver/api/internal/httpx"
+	"github.com/care-giver-app/caregiver/shared/go-common/logger"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/domain"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/store"
 )
 
 type claims struct {

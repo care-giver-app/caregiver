@@ -9,11 +9,11 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/care-giver-app/caregiver-v2/api/internal/httpx"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/logger"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/domain"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/generate"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store"
+	"github.com/care-giver-app/caregiver/api/internal/httpx"
+	"github.com/care-giver-app/caregiver/shared/go-common/logger"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/domain"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/generate"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/store"
 )
 
 // msgAssignmentEnded is the AssignmentEnded 409.

@@ -1,4 +1,4 @@
-module github.com/care-giver-app/caregiver-v2/shared/types-go
+module github.com/care-giver-app/caregiver/shared/types-go
 
 go 1.24.3
 

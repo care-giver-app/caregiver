@@ -6,22 +6,22 @@ sidebar_position: 3
 # Infrastructure
 
 Every AWS resource is defined in **AWS CDK** (TypeScript) in
-[`infra/`](https://github.com/care-giver-app/caregiver-v2/tree/main/infra) ([ADR 0008](../decisions/0008-aws-cdk-typescript.md)). A few things were made by hand
+[`infra/`](https://github.com/care-giver-app/caregiver/tree/main/infra) ([ADR 0008](../decisions/0008-aws-cdk-typescript.md)). A few things were made by hand
 and live outside the code: the GitHub deploy role, the `caretosher.com` hosted zone, and the email
 subscriptions on the two alarm topics ([Alarms](../support/alarms.md)).
 
 ## Stacks
 
-[`infra/bin/app.ts`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/bin/app.ts) creates one set of stacks per stage, named
+[`infra/bin/app.ts`](https://github.com/care-giver-app/caregiver/blob/main/infra/bin/app.ts) creates one set of stacks per stage, named
 `CaregiverDev-…` or `CaregiverProd-…`:
 
-| Stack                            | File                                                                                                                  | What it owns                                                                                                                                                                                          |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Shared`                         | [`shared-stack.ts`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/lib/shared-stack.ts)               | The 13 DynamoDB tables (`v1TableSpecs`), the Cognito user pool and app client, AppConfig flags, the alarm SNS topic.                                                                                  |
-| `Api`                            | [`api-stack.ts`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/lib/api-stack.ts)                     | The API Lambda and its `live` alias, the HTTP API with its routes and JWT authorizer, the `api-v2(-dev).caretosher.com` domain, the feedback topic, and the generator Lambda with its daily schedule. |
-| `Observability`                  | [`observability-stack.ts`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/lib/observability-stack.ts) | The alarms and the dashboard. See [Support](../support/index.md).                                                                                                                                     |
-| `Web` (us-east-1)                | [`web-stack.ts`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/lib/web-stack.ts)                     | The S3 bucket, CloudFront distribution and certificate for caretosher.com.                                                                                                                            |
-| `Billing` (prod only, us-east-1) | [`billing-stack.ts`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/lib/billing-stack.ts)             | A CloudWatch spend alarm and an overall monthly budget.                                                                                                                                               |
+| Stack                            | File                                                                                                               | What it owns                                                                                                                                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Shared`                         | [`shared-stack.ts`](https://github.com/care-giver-app/caregiver/blob/main/infra/lib/shared-stack.ts)               | The 13 DynamoDB tables (`v1TableSpecs`), the Cognito user pool and app client, AppConfig flags, the alarm SNS topic.                                                                                  |
+| `Api`                            | [`api-stack.ts`](https://github.com/care-giver-app/caregiver/blob/main/infra/lib/api-stack.ts)                     | The API Lambda and its `live` alias, the HTTP API with its routes and JWT authorizer, the `api-v2(-dev).caretosher.com` domain, the feedback topic, and the generator Lambda with its daily schedule. |
+| `Observability`                  | [`observability-stack.ts`](https://github.com/care-giver-app/caregiver/blob/main/infra/lib/observability-stack.ts) | The alarms and the dashboard. See [Support](../support/index.md).                                                                                                                                     |
+| `Web` (us-east-1)                | [`web-stack.ts`](https://github.com/care-giver-app/caregiver/blob/main/infra/lib/web-stack.ts)                     | The S3 bucket, CloudFront distribution and certificate for caretosher.com.                                                                                                                            |
+| `Billing` (prod only, us-east-1) | [`billing-stack.ts`](https://github.com/care-giver-app/caregiver/blob/main/infra/lib/billing-stack.ts)             | A CloudWatch spend alarm and an overall monthly budget.                                                                                                                                               |
 
 `Web` is in us-east-1 because CloudFront only takes certificates from there, and `Billing` because
 AWS publishes billing metrics only there. Everything else is in us-east-2.

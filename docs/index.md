@@ -24,7 +24,7 @@ way. It describes the shape of the code and points into it; it does not document
 ## The product spec
 
 What the app should do still lives in
-[`docs/PRD.md`](https://github.com/care-giver-app/caregiver-v2/blob/main/docs/PRD.md). It moves into
+[`docs/PRD.md`](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md). It moves into
 this site one area at a time ([ADR 0014](./decisions/0014-docs-site-replaces-prd.md)).
 
 ## Keeping it current

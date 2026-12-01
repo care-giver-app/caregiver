@@ -11,12 +11,12 @@ import (
 	cip "github.com/aws/aws-sdk-go-v2/service/cognitoidentityprovider"
 	"github.com/aws/aws-sdk-go-v2/service/sns"
 
-	"github.com/care-giver-app/caregiver-v2/api/internal/handlers"
-	"github.com/care-giver-app/caregiver-v2/api/internal/middleware"
-	v1 "github.com/care-giver-app/caregiver-v2/api/internal/v1"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/config"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/flags"
-	v1store "github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store"
+	"github.com/care-giver-app/caregiver/api/internal/handlers"
+	"github.com/care-giver-app/caregiver/api/internal/middleware"
+	v1 "github.com/care-giver-app/caregiver/api/internal/v1"
+	"github.com/care-giver-app/caregiver/shared/go-common/config"
+	"github.com/care-giver-app/caregiver/shared/go-common/flags"
+	v1store "github.com/care-giver-app/caregiver/shared/go-common/v1/store"
 )
 
 func newMux(cfg config.Config, log *slog.Logger) (http.Handler, error) {

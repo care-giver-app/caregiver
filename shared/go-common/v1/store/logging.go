@@ -7,7 +7,7 @@ import (
 	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
 	"github.com/aws/smithy-go/middleware"
 
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/logger"
+	"github.com/care-giver-app/caregiver/shared/go-common/logger"
 )
 
 // logOps registers a Finalize middleware that logs every DynamoDB API call at

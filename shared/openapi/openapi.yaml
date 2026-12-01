@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Caregiver API
   version: 0.1.0
-  description: Caregiver v2 API contract — source of truth.
+  description: CareToSher API contract — source of truth.
 servers:
   - url: https://api.dev.example.com
     description: dev

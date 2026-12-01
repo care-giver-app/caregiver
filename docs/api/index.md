@@ -10,7 +10,7 @@ API Gateway, and stores everything in DynamoDB.
 
 **[Open the reference →](/api/reference)**: every endpoint with its request, response and errors,
 and every model. It is drawn from the contract,
-[`shared/openapi/openapi.yaml`](https://github.com/care-giver-app/caregiver-v2/blob/main/shared/openapi/openapi.yaml),
+[`shared/openapi/openapi.yaml`](https://github.com/care-giver-app/caregiver/blob/main/shared/openapi/openapi.yaml),
 each time this site is built, so it always matches the code that was merged.
 
 To see how a request travels through the code, read [How a request works](../architecture/api.md).
@@ -88,6 +88,6 @@ The reference groups endpoints like this:
 
 `GET /flags` returns the flags from AWS AppConfig
 ([ADR 0005](../decisions/0005-appconfig-feature-flags.md)), set in
-[`infra/lib/appconfig-content.ts`](https://github.com/care-giver-app/caregiver-v2/blob/main/infra/lib/appconfig-content.ts).
+[`infra/lib/appconfig-content.ts`](https://github.com/care-giver-app/caregiver/blob/main/infra/lib/appconfig-content.ts).
 Today there are two: `v1_api`, which is on in every stage and stays on so older TestFlight builds
 keep working, and `flags_demo`, which does nothing.

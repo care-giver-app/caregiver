@@ -45,7 +45,7 @@ The following were deferred (family-scale-safe today):
 
 - **One admin role for every CI run, dev and prod alike** — `CaregiverGitHubDeploy` (defined outside
   this repo) has `AdministratorAccess`, and its trust policy accepts any ref of
-  `care-giver-app/caregiver-v2`. PR deploys to dev, the dev smoke tests, and `cd-main`'s prod deploy
+  `care-giver-app/caregiver`. PR deploys to dev, the dev smoke tests, and `cd-main`'s prod deploy
   all assume it, so code on any PR branch runs with credentials that can change prod. _Fix:_ split
   into a dev role (trusted for `pull_request`) and a prod role trusted only for `ref:refs/heads/main`,
   each scoped to the CDK bootstrap roles it needs; give the smoke step its own dev-only role (Cognito

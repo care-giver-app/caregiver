@@ -11,8 +11,8 @@ import (
 	"github.com/awslabs/aws-lambda-go-api-proxy/httpadapter"
 	"github.com/google/uuid"
 
-	v1 "github.com/care-giver-app/caregiver-v2/api/internal/v1"
-	"github.com/care-giver-app/caregiver-v2/shared/go-common/v1/store/dynamotest"
+	v1 "github.com/care-giver-app/caregiver/api/internal/v1"
+	"github.com/care-giver-app/caregiver/shared/go-common/v1/store/dynamotest"
 )
 
 // inProcess runs the real /v1 handlers against DynamoDB Local, behind the same
