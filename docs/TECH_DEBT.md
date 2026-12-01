@@ -19,7 +19,7 @@ The following were deferred (family-scale-safe today):
 - **Clients must send the Cognito _ID token_, not the access token.** The authenticator (`api/internal/v1/auth.go`) reads
   `email` and `name` from the JWT claims (needed for invite matching and `/me`), and Cognito **access
   tokens do not carry those** — only the **ID token** does. The HTTP API JWT authorizer accepts it
-  (`aud` = the app client id). The iOS client (C1) and the runbook should state this explicitly.
+  (`aud` = the app client id). The contract's `bearerAuth` and the docs site's API overview (`docs/api/index.md`) both say so, and the iOS `AuthMiddleware` sends it.
 - **Cognito pool uses email as the username.** `signInAliases: { email: true }` ⇒
   `UsernameAttributes: [email]`, so `admin-create-user` etc. must pass the email as `--username`.
 - **Repo Go-version pinning.** `shared/go-common` is pinned to `go 1.23.7`, held there by pinning

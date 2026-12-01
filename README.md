@@ -20,7 +20,7 @@ Greenfield rewrite of the Caregiver tracking app. Multi-tenant, custom event typ
 
 ## Quickstart
 
-See [`docs/runbook.md`](docs/runbook.md) for the day-to-day dev loop and operational guides.
+See the docs site's [Support](https://care-giver-app.github.io/caregiver-v2/support) section for the day-to-day dev loop and operational guides.
 See [`docs/PRD.md`](docs/PRD.md) for what the product is, and `AGENTS.md` for how work moves
 through its approval gates.
 
