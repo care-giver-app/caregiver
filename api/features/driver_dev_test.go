@@ -44,7 +44,7 @@ func newDevDriver(t *testing.T) *devDriver {
 	}
 	base := os.Getenv("DEV_API_BASE")
 	if base == "" {
-		base = "https://api-v2-dev.caretosher.com"
+		base = "https://api-dev.caretosher.com"
 	}
 	cfg, err := awsconfig.LoadDefaultConfig(context.Background(), awsconfig.WithRegion(devRegion))
 	if err != nil {

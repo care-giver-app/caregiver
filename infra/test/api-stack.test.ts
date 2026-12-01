@@ -61,7 +61,7 @@ describe('ApiStack', () => {
     template.hasResourceProperties('AWS::ApiGatewayV2::Route', { RouteKey: 'GET /flags' });
   });
 
-  test('wires a v2-specific custom domain with a DNS-validated cert and alias record', () => {
+  test('dev answers on api-dev and, for old builds, api-v2-dev', () => {
     const app = new cdk.App();
     const env = { account: '123456789012', region: 'us-east-2' };
     const shared = new SharedStack(app, 'CaregiverDev-Shared', { env, stage: 'dev' });
@@ -77,22 +77,20 @@ describe('ApiStack', () => {
       v1Tables: shared.v1Tables,
     });
     const template = Template.fromStack(stack);
-    // Dev uses api-v2-dev (NOT v1's api-dev), with a DNS-validated regional cert.
-    template.hasResourceProperties('AWS::CertificateManager::Certificate', {
-      DomainName: 'api-v2-dev.caretosher.com',
-      ValidationMethod: 'DNS',
-    });
-    template.hasResourceProperties('AWS::ApiGatewayV2::DomainName', {
-      DomainName: 'api-v2-dev.caretosher.com',
-    });
-    template.resourceCountIs('AWS::ApiGatewayV2::ApiMapping', 1);
-    template.hasResourceProperties('AWS::Route53::RecordSet', {
-      Name: 'api-v2-dev.caretosher.com.',
-      Type: 'A',
-    });
+    // Dev answers on api-dev and, until old app builds are gone, on api-v2-dev. Each name has
+    // its own DNS-validated regional cert, custom domain, API mapping and alias record.
+    for (const name of ['api-dev.caretosher.com', 'api-v2-dev.caretosher.com']) {
+      template.hasResourceProperties('AWS::CertificateManager::Certificate', {
+        DomainName: name,
+        ValidationMethod: 'DNS',
+      });
+      template.hasResourceProperties('AWS::ApiGatewayV2::DomainName', { DomainName: name });
+      template.hasResourceProperties('AWS::Route53::RecordSet', { Name: `${name}.`, Type: 'A' });
+    }
+    template.resourceCountIs('AWS::ApiGatewayV2::ApiMapping', 2);
   });
 
-  test('prod uses api-v2 (the canonical name is reserved for the v1 cutover)', () => {
+  test('prod answers on api and, for old builds, api-v2', () => {
     const app = new cdk.App();
     const env = { account: '123456789012', region: 'us-east-2' };
     const shared = new SharedStack(app, 'CaregiverProd-Shared', { env, stage: 'prod' });
@@ -108,9 +106,11 @@ describe('ApiStack', () => {
       v1Tables: shared.v1Tables,
     });
     const template = Template.fromStack(stack);
-    template.hasResourceProperties('AWS::ApiGatewayV2::DomainName', {
-      DomainName: 'api-v2.caretosher.com',
-    });
+    for (const name of ['api.caretosher.com', 'api-v2.caretosher.com']) {
+      template.hasResourceProperties('AWS::ApiGatewayV2::DomainName', { DomainName: name });
+      template.hasResourceProperties('AWS::Route53::RecordSet', { Name: `${name}.`, Type: 'A' });
+    }
+    template.resourceCountIs('AWS::ApiGatewayV2::ApiMapping', 2);
     template.hasResourceProperties('AWS::Lambda::Function', {
       Environment: {
         Variables: Match.objectLike({ LOG_LEVEL: 'info' }),

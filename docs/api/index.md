@@ -17,12 +17,16 @@ To see how a request travels through the code, read [How a request works](../arc
 
 ## Base URLs
 
-| Stage | URL                                 | Deployed by                        |
-| ----- | ----------------------------------- | ---------------------------------- |
-| Prod  | `https://api-v2.caretosher.com`     | every merge to `main`              |
-| Dev   | `https://api-v2-dev.caretosher.com` | every push to an open pull request |
+| Stage | URL                              | Deployed by                        |
+| ----- | -------------------------------- | ---------------------------------- |
+| Prod  | `https://api.caretosher.com`     | every merge to `main`              |
+| Dev   | `https://api-dev.caretosher.com` | every push to an open pull request |
 
-Every app endpoint lives under **`/v1`**, for example `GET https://api-v2.caretosher.com/v1/me`.
+The API also still answers on `api-v2.caretosher.com` and `api-v2-dev.caretosher.com`, the names
+it used while the original app owned `api` and `api-dev`. App builds released before the switch call
+those names; they will be removed once no supported build does.
+
+Every app endpoint lives under **`/v1`**, for example `GET https://api.caretosher.com/v1/me`.
 `/health` and `/flags` sit outside it. (The contract's own `servers` list still holds placeholder
 hosts; the app reads its base URL from `ios/Config/{Dev,Prod}.xcconfig`.)
 

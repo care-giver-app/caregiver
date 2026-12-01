@@ -72,3 +72,11 @@ The following were deferred (family-scale-safe today):
   plus the same call after a password change from Settings (which also keeps the changing device
   signed in, per the PRD). _Trigger:_ the Settings build, which owns Change password, or sooner if a
   caregiver needs to lock out a lost device.
+
+## Legacy API hostnames (2026-12-01)
+
+- **The API still answers on `api-v2.caretosher.com` and `api-v2-dev.caretosher.com`.** App builds
+  from before the switch to `api(-dev).caretosher.com` call them. _Fix:_ delete the legacy
+  `customDomain(...)` call and its default mapping in `infra/lib/api-stack.ts` (the primary name
+  becomes the default mapping), plus the legacy names in the infra test and `docs/api/index.md`.
+  _Trigger:_ no TestFlight or App Store build older than the switch is still supported.

@@ -17,7 +17,7 @@ What to do when something is wrong in production, and how changes get there.
 
 ## The first five minutes
 
-1. **Is the API up?** `curl https://api-v2.caretosher.com/health` should answer `200` with
+1. **Is the API up?** `curl https://api.caretosher.com/health` should answer `200` with
    `"status":"ok"`. (Its `version` field reads `0.0.0-dev` even in prod; the deploy does not set it.)
 2. **What changed?** Look at the latest `cd-main` run in GitHub Actions. Most incidents follow a
    merge.

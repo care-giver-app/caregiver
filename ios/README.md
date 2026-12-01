@@ -72,7 +72,7 @@ xcodebuild test -scheme Caregiver -destination "platform=iOS Simulator,id=$UDID"
 ## Running against prod on your own device
 
 A **Release** build _is_ the prod app: `project.yml` maps `Release → Config/Prod.xcconfig`
-(`https://api-v2.caretosher.com`), and the app's single `#if DEBUG` in `CaregiverApp.swift` selects
+(`https://api.caretosher.com`), and the app's single `#if DEBUG` in `CaregiverApp.swift` selects
 `amplifyconfiguration-prod.json` in non-DEBUG builds. There is no separate prod scheme to switch to.
 
 ```bash
