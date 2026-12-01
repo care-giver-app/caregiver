@@ -55,12 +55,12 @@ from the record itself, never from anything in the request. A caregiver who is n
 Every error has the same shape:
 
 ```json
-{ "message": "tracker not found" }
+{ "message": "not found" }
 ```
 
 | Status | Meaning                                                                        |
 | ------ | ------------------------------------------------------------------------------ |
-| `400`  | The request body or a parameter is invalid; `message` says what.               |
+| `400`  | The request body or a parameter is invalid (usually `invalid body`).           |
 | `401`  | Not signed in, the token is bad, or the account is closed.                     |
 | `403`  | Signed in, but not on this record's care team, or not its admin.               |
 | `404`  | The record does not exist, or it is archived, or its care team is closed.      |

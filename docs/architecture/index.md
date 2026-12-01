@@ -23,6 +23,8 @@ flowchart LR
         AC[AppConfig<br/>feature flags]
         SNS[SNS<br/>feedback, alarms]
         CW[CloudWatch<br/>logs, alarms]
+    end
+    subgraph East1["AWS (us-east-1)"]
         Web[S3 + CloudFront<br/>caretosher.com]
     end
     App -- sign in --> Cognito

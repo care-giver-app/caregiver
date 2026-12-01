@@ -150,7 +150,7 @@ The model behind them is [ADR 0012](../decisions/0012-target-data-model.md).
 | `user`              | `user_id`              | A caregiver: name, email, notification setting, open or closed.    |
 | `device`            | `user_id`, `device_id` | A caregiver's phones, for push notifications. Nothing uses it yet. |
 | `team`              | `team_id`              | A care team.                                                       |
-| `membership`        | `user_id`              | Who is on which team, and whether they are admin or caregiver.     |
+| `membership`        | `user_id`, `team_id`   | Who is on which team, and whether they are admin or caregiver.     |
 | `invitation`        | `code`                 | A pending invitation; expires on its own (DynamoDB TTL).           |
 | `receiver`          | `receiver_id`          | A care receiver and their team.                                    |
 | `care-instructions` | `receiver_id`          | A receiver's care instructions and emergency contacts.             |
