@@ -249,3 +249,37 @@ jobs:
             git diff
             exit 1
           fi
+
+  docs:
+    name: Docs site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: changes
+        with:
+          filters: |
+            docs:
+              - 'docs/**'
+              - 'shared/openapi/**'
+              - 'scripts/check-docs.py'
+              - 'scripts/test_check_docs.py'
+              - 'pnpm-lock.yaml'
+              - '.github/workflows/ci-pr.yml'
+      - name: Check docs links and private data
+        if: steps.changes.outputs.docs == 'true'
+        run: |
+          python3 -m unittest scripts/test_check_docs.py
+          python3 scripts/check-docs.py
+      - uses: pnpm/action-setup@v4
+        if: steps.changes.outputs.docs == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.changes.outputs.docs == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Build the site
+        if: steps.changes.outputs.docs == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @caregiver/docs build
