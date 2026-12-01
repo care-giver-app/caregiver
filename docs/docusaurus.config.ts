@@ -22,6 +22,7 @@ const config: Config = {
     hooks: { onBrokenMarkdownLinks: 'throw' },
   },
   themes: ['@docusaurus/theme-mermaid'],
+  plugins: ['./src/plugins/server-debug-stub.js'],
 
   presets: [
     [
@@ -48,6 +49,14 @@ const config: Config = {
         blog: false,
         theme: { customCss: './src/css/custom.css' },
       } satisfies Preset.Options,
+    ],
+    [
+      'redocusaurus',
+      {
+        // The API reference, drawn from the contract on every build, so it cannot drift.
+        specs: [{ id: 'api', spec: '../shared/openapi/openapi.yaml', route: '/api/reference' }],
+        theme: { primaryColor: '#2f6f73' },
+      },
     ],
   ],
 
