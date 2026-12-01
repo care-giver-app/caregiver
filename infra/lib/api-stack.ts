@@ -190,44 +190,63 @@ export class ApiStack extends cdk.Stack {
       }),
     );
 
-    // Custom domain. v2 runs in parallel with v1 (which owns api/api-dev.caretosher.com),
-    // so v2 uses its own hostnames: api-v2-dev (dev) / api-v2 (prod). The hosted zone is
-    // in this same account, so the DNS-validated cert + alias record are fully automated.
-    // The ACM cert is regional (this stack is us-east-2) — HTTP API custom domains use a
-    // cert in the API's own region, not us-east-1.
+    // Custom domains. The API answers on api(-dev).caretosher.com. It also answers on the
+    // api-v2(-dev) names it used while the original app owned api/api-dev, because installed app
+    // builds call them until they update; remove the legacy names once no supported build does.
+    // Each name has its own DNS-validated cert (regional: HTTP API custom domains take a cert in
+    // the API's own region, us-east-2), custom domain, API mapping and alias record. The legacy
+    // constructs keep their original IDs so CloudFormation leaves them in place.
     const rootDomain = 'caretosher.com';
-    const apiDomainName =
+    const apiDomainName = props.stage === 'prod' ? `api.${rootDomain}` : `api-dev.${rootDomain}`;
+    const legacyApiDomainName =
       props.stage === 'prod' ? `api-v2.${rootDomain}` : `api-v2-dev.${rootDomain}`;
 
     const hostedZone = route53.HostedZone.fromLookup(this, 'HostedZone', {
       domainName: rootDomain,
     });
 
-    const certificate = new acm.Certificate(this, 'ApiCertificate', {
-      domainName: apiDomainName,
-      validation: acm.CertificateValidation.fromDns(hostedZone),
-    });
+    // A custom domain with its own DNS-validated cert and alias record.
+    const customDomain = (name: string, certId: string, domainId: string, recordId: string) => {
+      const domainName = new apigw.DomainName(this, domainId, {
+        domainName: name,
+        certificate: new acm.Certificate(this, certId, {
+          domainName: name,
+          validation: acm.CertificateValidation.fromDns(hostedZone),
+        }),
+      });
+      new route53.ARecord(this, recordId, {
+        zone: hostedZone,
+        recordName: name,
+        target: route53.RecordTarget.fromAlias(
+          new route53Targets.ApiGatewayv2DomainProperties(
+            domainName.regionalDomainName,
+            domainName.regionalHostedZoneId,
+          ),
+        ),
+      });
+      return domainName;
+    };
 
-    const apiDomain = new apigw.DomainName(this, 'ApiDomainName', {
-      domainName: apiDomainName,
-      certificate,
-    });
-
+    // The legacy name stays the HTTP API's default mapping, as it always was, so its mapping keeps
+    // its logical ID: a new ID would make CloudFormation create a second mapping for the same
+    // domain before deleting the first, which API Gateway refuses.
+    const legacyDomain = customDomain(
+      legacyApiDomainName,
+      'ApiCertificate',
+      'ApiDomainName',
+      'ApiAliasRecord',
+    );
     const httpApi = new apigw.HttpApi(this, 'HttpApi', {
       apiName: resourceName,
-      defaultDomainMapping: { domainName: apiDomain },
+      defaultDomainMapping: { domainName: legacyDomain },
     });
-
-    new route53.ARecord(this, 'ApiAliasRecord', {
-      zone: hostedZone,
-      recordName: apiDomainName,
-      target: route53.RecordTarget.fromAlias(
-        new route53Targets.ApiGatewayv2DomainProperties(
-          apiDomain.regionalDomainName,
-          apiDomain.regionalHostedZoneId,
-        ),
-      ),
-    });
+    const primaryDomain = customDomain(
+      apiDomainName,
+      'PrimaryCertificate',
+      'PrimaryDomainName',
+      'PrimaryAliasRecord',
+    );
+    new apigw.ApiMapping(this, 'PrimaryApiMapping', { api: httpApi, domainName: primaryDomain });
 
     // API Gateway invokes the `live` alias, not the function. A Lambda's resource policy is
     // capped at 20 KB, and one statement per route outgrew it; an alias has a policy of its

@@ -158,7 +158,7 @@ from the row being read or written, never from the request.
 # Go (Docker required for store/handler tests)
 cd shared/go-common && go test ./...
 cd api && go test ./...
-make -C api smoke-dev                     # the api/features scenarios against api-v2-dev (needs AWS creds)
+make -C api smoke-dev                     # the api/features scenarios against api-dev (needs AWS creds)
 
 # Regenerate types after a contract change
 cd shared/types-go && make codegen

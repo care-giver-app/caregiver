@@ -48,7 +48,7 @@ Cases that need more than a revert:
 
 ## Checking a deploy
 
-- `curl https://api-v2.caretosher.com/health` answers `200`.
+- `curl https://api.caretosher.com/health` answers `200`.
 - The **Caregiver-Prod-Overview** dashboard shows no new errors.
 - See what's deployed:
   `aws cloudformation list-stacks --region us-east-2 --stack-status-filter CREATE_COMPLETE UPDATE_COMPLETE`
