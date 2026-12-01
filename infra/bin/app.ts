@@ -71,7 +71,7 @@ for (const child of app.node.children) {
     if (!STACK_NAME_PATTERN.test(child.stackName)) {
       throw new Error(
         `Stack "${child.stackName}" does not match required pattern ${STACK_NAME_PATTERN}. ` +
-          `See docs/adr/0011-v1-v2-coexistence-in-shared-aws-account.md for context.`,
+          `See docs/decisions/0011-v1-v2-coexistence-in-shared-aws-account.md for context.`,
       );
     }
   }

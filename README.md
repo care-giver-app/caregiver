@@ -15,12 +15,13 @@ Greenfield rewrite of the Caregiver tracking app. Multi-tenant, custom event typ
 | `ios/`                        | SwiftUI iOS client                                  |
 | `infra/`                      | AWS CDK in TypeScript                               |
 | `docs/PRD.md`                 | **The product** — the only document describing it   |
-| `docs/adr/`                   | Architecture decision records (MADR)                |
+| `docs/`                       | The docs site: https://docs.caretosher.com          |
+| `docs/decisions/`             | Architecture decision records (MADR)                |
 
 ## Quickstart
 
 See [`docs/runbook.md`](docs/runbook.md) for the day-to-day dev loop and operational guides.
-See [`docs/PRD.md`](docs/PRD.md) for what the product is, and `CLAUDE.md` for how work moves
+See [`docs/PRD.md`](docs/PRD.md) for what the product is, and `AGENTS.md` for how work moves
 through its approval gates.
 
 ### Prerequisites
@@ -40,4 +41,4 @@ pnpm exec lefthook install
 
 ## Architecture
 
-The decisions behind the architecture are in `docs/adr/`; `CLAUDE.md` maps the repo.
+The decisions behind the architecture are in `docs/decisions/`; `AGENTS.md` maps the repo.

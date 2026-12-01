@@ -1,4 +1,4 @@
-// Command generator is the daily occurrence generator (docs/adr/0012-*, "The
+// Command generator is the daily occurrence generator (docs/decisions/0012-*, "The
 // generator"). EventBridge invokes it once a day; for every live schedule it
 // tops up the scheduled entries, and for every live coverage schedule the
 // assignments, through generate.Horizon. It can also be

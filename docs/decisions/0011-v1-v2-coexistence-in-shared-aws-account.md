@@ -1,12 +1,12 @@
 # 0011 — v1/v2 Coexistence in Shared AWS Account
 
-- **Status:** Accepted
+- **Status:** Completed (2026-12-01). The original app and all its AWS resources were deleted, so nothing shares the account any more. The table-prefix rule below still holds.
 - **Date:** 2026-06-06
 - **Deciders:** Trevor Williams
 
 ## Context and Problem Statement
 
-Caregiver v1 (SAM-deployed) and v2 (CDK-deployed) share AWS account 658340567265 in us-east-2 until v1 is retired. v2's GitHub Actions deploy role (`CaregiverGitHubDeploy`) has `AdministratorAccess`, meaning a misconfigured CDK app or a typo in a stack name could in theory overwrite v1 stacks or resources. We need a cheap, durable guardrail.
+Caregiver v1 (SAM-deployed) and v2 (CDK-deployed) share one AWS account in us-east-2 until v1 is retired. v2's GitHub Actions deploy role (`CaregiverGitHubDeploy`) has `AdministratorAccess`, meaning a misconfigured CDK app or a typo in a stack name could in theory overwrite v1 stacks or resources. We need a cheap, durable guardrail.
 
 ## Considered Options
 

@@ -64,3 +64,4 @@ docs/plans/
 
 # Personal working scratch — requirements captured in ios/specs/*, not tracked.
 /WORKING.md
+__pycache__/

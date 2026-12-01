@@ -1,0 +1,73 @@
+import type { Config } from '@docusaurus/types';
+import type * as Preset from '@docusaurus/preset-classic';
+import { themes as prismThemes } from 'prism-react-renderer';
+
+const repo = 'https://github.com/care-giver-app/caregiver-v2';
+
+const config: Config = {
+  title: 'CareToSher',
+  tagline: 'How the app works, and what it should do',
+  url: 'https://docs.caretosher.com',
+  baseUrl: '/',
+  organizationName: 'care-giver-app',
+  projectName: 'caregiver-v2',
+  trailingSlash: false,
+  onBrokenLinks: 'throw',
+  i18n: { defaultLocale: 'en', locales: ['en'] },
+
+  markdown: {
+    // .md files are plain Markdown, so text like `{` or `<` in a decision record can't break MDX.
+    format: 'detect',
+    mermaid: true,
+    hooks: { onBrokenMarkdownLinks: 'throw' },
+  },
+  themes: ['@docusaurus/theme-mermaid'],
+
+  presets: [
+    [
+      'classic',
+      {
+        docs: {
+          // The site is built straight from docs/. The PRD and its workspace stay out of it until
+          // they move in (ADR 0014).
+          path: '.',
+          routeBasePath: '/',
+          include: [
+            'index.md',
+            'architecture/**/*.{md,mdx}',
+            'api/**/*.{md,mdx}',
+            'support/**/*.{md,mdx}',
+            'decisions/**/*.{md,mdx}',
+          ],
+          exclude: ['decisions/_template.md', '**/node_modules/**'],
+          // Keep ADR numbers in their URLs (/decisions/0014-...).
+          numberPrefixParser: false,
+          sidebarPath: './sidebars.ts',
+          editUrl: `${repo}/edit/main/docs/`,
+        },
+        blog: false,
+        theme: { customCss: './src/css/custom.css' },
+      } satisfies Preset.Options,
+    ],
+  ],
+
+  themeConfig: {
+    navbar: {
+      title: 'CareToSher',
+      items: [
+        { type: 'docSidebar', sidebarId: 'architecture', label: 'Architecture', position: 'left' },
+        { type: 'docSidebar', sidebarId: 'api', label: 'API', position: 'left' },
+        { type: 'docSidebar', sidebarId: 'support', label: 'Support', position: 'left' },
+        { type: 'docSidebar', sidebarId: 'decisions', label: 'Decisions', position: 'left' },
+        { href: repo, label: 'GitHub', position: 'right' },
+      ],
+    },
+    prism: {
+      theme: prismThemes.github,
+      darkTheme: prismThemes.dracula,
+      additionalLanguages: ['go', 'swift', 'bash', 'yaml'],
+    },
+  } satisfies Preset.ThemeConfig,
+};
+
+export default config;

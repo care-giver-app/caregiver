@@ -1,6 +1,6 @@
 # 0013 — New API Beside the Old Until Cutover
 
-- **Status:** Accepted
+- **Status:** Completed (2026-12-01). The cutover is done: the old API, packages and tables are gone, and `/v1` is the only API.
 - **Date:** 2026-10-28
 - **Deciders:** Trevor Williams
 

@@ -10,3 +10,4 @@ shared/types-go/
 shared/types-swift/
 *.go
 *.swift
+.docusaurus/

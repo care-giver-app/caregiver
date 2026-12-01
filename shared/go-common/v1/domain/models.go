@@ -1,4 +1,4 @@
-// Package domain holds the v1 entity types (docs/adr/0012-target-data-model.md)
+// Package domain holds the v1 entity types (docs/decisions/0012-target-data-model.md)
 // and pure helpers. No AWS imports.
 package domain
 

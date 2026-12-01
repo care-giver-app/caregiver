@@ -4,6 +4,8 @@
 - **Date:** 2026-06-06
 - **Deciders:** Trevor Williams
 
+> **Note (2026-12-01):** the web client has not been started. caretosher.com serves static pages (privacy, terms, support) from S3 and CloudFront through `WebStack`.
+
 ## Context and Problem Statement
 
 Next.js can be hosted on Vercel (smooth DX) or AWS (more setup, single cloud, single bill). The "minimize cost" and "AWS-native" goals point one direction; the "fastest DX" goal points the other.

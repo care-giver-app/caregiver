@@ -35,8 +35,21 @@ describe('WebStack', () => {
       DomainName: domain,
       SubjectAlternativeNames: [`www.${domain}`],
     });
-    // A + AAAA for the domain and www; prod also verifies the domain for GitHub Pages.
-    t.resourceCountIs('AWS::Route53::RecordSet', stage === 'prod' ? 5 : 4);
+    // A + AAAA for the domain and www; prod also verifies the domain for GitHub Pages and points
+    // docs at it.
+    t.resourceCountIs('AWS::Route53::RecordSet', stage === 'prod' ? 6 : 4);
+  });
+
+  test('prod points docs.caretosher.com at GitHub Pages; dev does not', () => {
+    synth('prod').hasResourceProperties('AWS::Route53::RecordSet', {
+      Name: 'docs.caretosher.com.',
+      Type: 'CNAME',
+      ResourceRecords: ['care-giver-app.github.io'],
+    });
+    const dev = synth('dev').findResources('AWS::Route53::RecordSet', {
+      Properties: { Type: 'CNAME' },
+    });
+    expect(Object.keys(dev)).toHaveLength(0);
   });
 
   test('prod verifies caretosher.com for the GitHub org; dev does not', () => {

@@ -13,7 +13,7 @@ _Concrete bullet list of what this PR adds, modifies, or removes._
 _Link to the PRD section, ADR, or issue this implements._
 
 - PRD: `docs/PRD.md` — section name
-- ADR: `docs/adr/...` _(if applicable)_
+- ADR: `docs/decisions/...` _(if applicable)_
 
 ## Verification
 
@@ -23,6 +23,7 @@ _What you actually did to verify this works. Check the boxes you've completed._
 - [ ] Local tests: `<command>`
 - [ ] Manual smoke (if applicable): `<what>`
 - [ ] `cdk diff` reviewed (if infra)
+- [ ] Docs site updated to match (or no page describes this)
 
 ## Rollback
 

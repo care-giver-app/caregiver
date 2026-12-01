@@ -1,5 +1,5 @@
 // Package generate materializes a tracker schedule's occurrences as scheduled
-// entries (docs/adr/0012-*, "The generator"). Expand and Entries are pure;
+// entries (docs/decisions/0012-*, "The generator"). Expand and Entries are pure;
 // Generate writes what they produce through the stores. The schedule endpoints
 // call it when a schedule is added, changed, or its tracker resumed, and the
 // daily job calls it for every live schedule.

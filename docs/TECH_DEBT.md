@@ -30,7 +30,7 @@ The following were deferred (family-scale-safe today):
 
 ## Found during the screen-catalogue pass (2026-09-03)
 
-- **`CLAUDE.md` may be wrong about the iOS toolchain.** It says Xcode 26+ and an iPhone 17
+- **`AGENTS.md` may be wrong about the iOS toolchain.** It says Xcode 26+ and an iPhone 17
   simulator; the CI job builds with **Xcode 16.4** against an **iPhone 16 Pro**. Local dev and CI may
   legitimately differ — `ios/README.md` says CI resolves the simulator name dynamically — but one of
   the two is stale and nobody has checked which.
