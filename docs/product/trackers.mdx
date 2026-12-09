@@ -1,0 +1,296 @@
+---
+title: Trackers
+sidebar_position: 4
+description: The list of a care receiver's trackers, one tracker's record, and how admins create and change them.
+---
+
+import Screens from '@site/src/components/Screens';
+
+# Trackers
+
+This area covers everything about the things a team keeps track of: the list of a care receiver's
+trackers, the record one tracker holds, and the controls that change what it collects.
+
+Home reaches this area two ways. "All trackers" in the receiver header opens the list. A gap alert
+in Home's needs-attention section opens the tracker that has gone quiet.
+
+Words like _tracker_, _field_ and _threshold_ have the meanings on [Definitions](./definitions.md).
+
+## The list
+
+The Trackers list shows every tracker that belongs to the active care receiver. It answers what the
+team is keeping track of for this person. Like everything reached from Home, it is about the active
+care receiver, and switching receivers reloads it.
+
+### Three filters
+
+A row of filters chooses one of three views: active trackers, trackers that need attention, and
+paused trackers. The list opens on active every time, because that is what a caregiver is being
+asked to log today. It does not remember a filter from last time. If it did, a caregiver could
+decide that trackers had gone missing.
+
+Every filter shows its count. The counts make the row read as filters and not as a heading. They
+also let the active view report the other two without showing them. A caregiver sees that two
+trackers need attention and one is paused before choosing to look at either.
+
+Needs attention is where Home's "See all" leads. Home shows at most three of the trackers that need
+attention, one item for each. A paused tracker is never among them, because its thresholds have
+stopped.
+
+### Paused trackers
+
+Paused trackers have their own filter instead of a labeled group at the bottom of the list. A paused
+tracker is still part of the record, and removing it from the app would leave the team wondering
+where it went. But nobody is being asked to log it today. A group at the bottom would say that, but
+everyone would scroll past it every time they looked for anything else. A filter says the same thing
+more cheaply. Its count shows on the active list, so the team can see that a tracker has been set
+aside without going to look, and anyone who wants it knows where to find it.
+
+### Order
+
+In every view, trackers are in alphabetical order, and they stay there. Home is what brings problems
+forward. The Trackers list is where a caregiver comes looking for one particular tracker. If the list
+rearranged itself around today's problems, the tracker they reached for would have moved.
+
+### What a row shows
+
+Each row shows the tracker's color, its name, and how long it has been since anything was logged
+against it. If nothing has ever been logged, the row says so. That is a different fact, and it is
+the one a gap counts from.
+
+A row does not show a reading. Every tracker collects its own kind of data: two numbers for blood
+pressure, a choice for mood, nothing at all for a shower. To show 128/82 on a row, someone would have
+to write a rule for blood pressure: which fields to show, in what order, and how to join them. Every
+other tracker would get a worse answer or none, because the app lets a team track anything and
+cannot know the shape of what they chose. The reading is on Tracker detail, where every field can be
+named. The row shows the two things that mean the same for every tracker: how long it has been, and
+whether something is wrong.
+
+A row that needs attention says only that. The cause (a value outside its range, a gap that ran out,
+care that went unrecorded) is on the tracker itself, where there is room to explain what happened.
+The list exists to say which rows to open. A caregiver told that two of seven trackers need
+attention will open those two. A label like "gap run past" only adds a term they have to learn.
+
+A paused tracker's row says when it was paused instead. How long since it was last logged stopped
+meaning anything once the team stopped collecting it.
+
+### Adding trackers
+
+Admins add trackers, and every caregiver can read the list. Creating a tracker opens the new tracker
+instead of going back to the list, because the next thing anyone wants after creating a tracker is
+to see it.
+
+A receiver with no trackers is offered the first one instead of an empty screen. Deciding what to
+keep track of is what a team does straight after adding someone to care for.
+
+## Creating a tracker
+
+### Start from a template
+
+A tracker starts from a template. The template already knows that weight is a number in pounds, and
+that a shower is watched by a gap instead of a schedule. An admin who has just added their mother to
+a care team should not have to work that out before the app is any use to them.
+
+Choosing a template does not create the tracker. It fills in a second step where everything the
+template brought can be changed: the name, the color, the fields it captures, and their thresholds.
+Both steps are in one sheet, not two screens, because choosing and adjusting are one decision. An
+admin who realizes while adjusting that they chose the wrong template is still where they chose it.
+
+A tracker no template describes is built from scratch, in the same second step, with nothing filled
+in.
+
+### Removing a field before the tracker exists
+
+The second step can also remove a field the template brought. This is the only place in the app where
+a field can be removed. Once a tracker exists, a field is never deleted, because that would delete
+real readings. A tracker that has not been created yet has no readings. So if a team never fills in
+the doctor's appointment's specialty field, they can remove it instead of having it sit paused on
+the tracker from the first day.
+
+### No schedules yet
+
+Neither path asks about schedules. A schedule describes a regimen, and the regimen is rarely settled
+when someone decides to start tracking something. The tracker comes first. Edit tracker is where the
+times are written, once the care has times.
+
+Edit tracker is also where an admin meets the rule that a tracker has schedules or a gap, never both.
+A template that came with a gap has already made that choice. Adding the first schedule to it is when
+the app says so.
+
+## Tracker detail
+
+Tracker detail shows what one tracker is, and everything logged against it. It is the only screen
+that shows a whole tracker. Home's timeline shows one day across every tracker. An insight shows one
+chart drawn from many entries. Tracker detail shows one tracker, all of it, newest first.
+
+### The entries
+
+The list holds logged, unrecorded and skipped entries together. A caregiver checking whether the
+evening dose is being given needs to see the nights with no record. A run of logged doses only tells
+the truth when the nights nothing was written down sit between them.
+
+Entries still in the future are not in this list. Coming up on Home is what looks ahead.
+
+Tapping an entry opens it.
+
+The list starts with the most recent entries and loads more as the caregiver scrolls. It does not
+try to show everything at once. A tracker logged twice a day for a year has hundreds of entries. What
+matters is that the recent ones, which answer whether the care is happening, are there without
+asking.
+
+### The summary above the entries
+
+Above the entries, the screen says what the tracker is and how it is doing:
+
+- how many schedules it has, or the gap that watches it instead
+- what is wrong right now, only when something is
+
+The schedules themselves are on their own page, one tap away. A tracker can have any number of
+schedules, and a summary of twenty says nothing. On that page every caregiver can read them, while
+Edit tracker, where they are written, is for admins only.
+
+What the tracker collects is shown in Edit tracker too. A caregiver about to log sees the fields when
+they log.
+
+A gap alert lands here, so the screen has to explain the alert: how long the tracker has gone without
+an entry, and how long the team said was acceptable.
+
+### Logging from here
+
+A caregiver can log from Tracker detail, against this tracker, instead of choosing from a list of
+all of them. The ⊕ on Home starts by asking what to record. A caregiver who has opened the evening
+dose has already answered part of that, so this opens the same Quick log sheet, limited to this one
+tracker.
+
+- **Nothing waiting.** If the tracker has nothing scheduled today and nothing unrecorded behind it,
+  there is nothing to choose between. Quick log starts at when the care happened.
+- **Something waiting.** If the tracker has occurrences waiting, the picking step appears, showing
+  only this tracker's occurrences and the tracker itself. Naming the tracker does not say which
+  dose, so the caregiver still has to choose.
+
+A tracker with nothing logged against it says so and offers the first entry. Every tracker is like
+that on the day it is created. A gap counts from that day, not from a first entry, so the screen an
+admin lands on right after creating a tracker is already being measured.
+
+### Who sees what
+
+Every caregiver can read Tracker detail. Only admins see Edit, because admins manage the team's
+trackers and every caregiver logs against them.
+
+Trackers and Tracker detail are pushed. Add tracker, Edit tracker, the field and schedule sheets, and
+the pause and remove confirmations are all sheets.
+
+## Editing a tracker
+
+### Schedules or a gap
+
+Edit tracker enforces the rule that a tracker has schedules or a gap, never both. An admin turning
+one on is told what they are about to lose.
+
+### Pausing
+
+**Pause is inside Edit tracker, not on Tracker detail.** Pausing is the last thing a team does to a
+tracker. It should not be within reach while someone is just reading one. The confirmation says what
+stops and what is kept. A caregiver who thought "pause" meant "delete" would never press it.
+
+### Fields and schedules are their own sheets
+
+Adding a field and writing a schedule each open a sheet over Edit tracker. Each one is a single thing
+with several decisions, and neither fits in a row.
+
+A field has:
+
+- a name
+- a type: a number, free text, yes or no, a choice from a fixed list, or a date and time
+- the unit of a number, or the options of a choice
+- whether it is required
+- the range a number is expected to stay inside
+
+On a tracker that exists, a field is paused instead of deleted, using its switch on Edit tracker,
+because its values are on every entry that already has them.
+
+A schedule has:
+
+- how it repeats
+- the values it pre-fills
+- whether the team should be told if the care goes unrecorded
+- a label
+- an end date, if it has one
+
+A schedule without a label gets a name made from the schedule itself. That way three schedules on one
+tracker read as a regimen, not as three copies of the tracker's name.
+
+### Removing a schedule
+
+Remove is on the schedule's own sheet, and it asks before it acts. What it removes is not obvious
+from the outside: the rule and every occurrence still waiting are removed, and nothing logged,
+skipped or unrecorded moves at all. The confirmation is where the team reads which is which.
+
+### When changes are saved
+
+A schedule is saved the moment its own sheet is saved, and removed the moment its removal is
+confirmed. Everything else in Edit tracker (its name, icon, color, fields and gap) waits for Edit
+tracker's Save. Cancel throws away only those changes.
+
+The difference is because a schedule exists on its own. Its occurrences start to exist as soon as
+it does. Everything else is one description of the tracker and changes together.
+
+A new schedule's first occurrence is the first one at or after the moment it is saved. Care that
+nobody had been asked for yet cannot have gone unrecorded.
+
+A schedule pre-fills the tracker's fields and is saved immediately, so it can only pre-fill fields
+the tracker already has. If an admin has changed the tracker in Edit tracker (added a field, paused
+one, renamed it) and then opens a schedule, the app asks them to save those changes first. Saving
+them opens the schedule. Declining stays on Edit tracker with nothing saved. A Cancel after that
+throws away only what changed since that save, because what was saved has already reached the team.
+
+## A paused tracker
+
+A paused tracker opens the same Tracker detail screen, which reads as paused. It keeps everything
+worth reading: what the tracker collected, what the team expected of it, and every entry ever logged
+against it. It offers no way to add another entry, because paused means it is no longer collecting.
+
+Where logging would be, there are two things.
+
+**Resume** says what will start again before an admin presses it: the schedule that will start
+creating entries, and the thresholds that will start raising alerts. Its schedules start again from
+now. Nothing is filled in for the time it was paused, because care nobody expected did not go
+unrecorded.
+
+**Edit** stays where it was. A tracker is often paused because something about it was wrong. If an
+admin had to resume it before correcting its threshold, they would get the alerts they paused it to
+stop.
+
+Resume does not ask for confirmation. Pausing asks because a caregiver might think it deletes, and
+the confirmation promises that nothing is lost. Resuming promises nothing. It only puts the tracker
+back the way it was. A question whose answer is always yes teaches people to stop reading questions.
+
+## Screens
+
+<Screens area="trackers" />
+
+## Gaps {#gaps}
+
+- **Nothing describes a receiver whose trackers are all paused.** The list opens on active, so for
+  this receiver it opens on nothing, with their trackers one filter away. Home already covers this
+  receiver: it treats every tracker being paused as nothing being collected, and says the list still
+  shows the paused ones, because that is where the record is. Nothing says whether the active view
+  remarks that it is empty, whether it points at the paused filter, or whether the screen opens on
+  paused when that is the only view with anything in it. The screen's empty state is a receiver with
+  no trackers at all, which is a different case.
+- **Paused trackers can only be reached through their filter.** When paused trackers sat at the
+  bottom of the list, a caregiver who had never thought about pausing still scrolled past them and
+  learned the idea. The count next to the filter is visible without scrolling and says a tracker has
+  been set aside, but reading it requires knowing what paused means. Nothing says whether that is
+  enough, or whether anything else in the app needs to teach the word.
+- **Any color can be one that already means trouble.** An admin can give a tracker the red of an
+  out-of-range reading or the amber of a tracker that needs attention. Its row will then look
+  flagged when nothing is wrong. The color still belongs to the tracker, which is the rule, but a
+  caregiver scanning the list cannot tell the difference. Whether colors close to the warning colors
+  should be refused is open.
+- **Only Apple's own platforms may draw these icons.** The icons are the symbols the iPhone draws
+  with, and Apple allows them nowhere else. The web app will need its own drawing of every icon in
+  the set, or a stand-in for any it does not have.
+- **A tracker's insights cannot be reached from the tracker.** A caregiver reading a tracker's
+  entries has no way to get to the chart drawn from those same entries. Insights is deferred, so
+  this waits with it.

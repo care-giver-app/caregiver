@@ -1,0 +1,324 @@
+# The Trackers screens. The page product/trackers.mdx draws its diagrams from this file, and
+# scripts/check-screens.py checks it. The fields are described on product/index.md.
+
+- screen: Trackers
+  kind: push
+  scope: >
+    The active care receiver. Switching receivers reloads it. Home reaches it two ways: All trackers
+    from the receiver header, and the count of everything that needs attention.
+  contains:
+    - three filters, each with its count (active, needs attention, paused), opening on active every
+      time
+    - the trackers in the chosen view, in alphabetical order, which never changes
+    - each row has the tracker's color, its name, and how long since anything was logged against it,
+      or that nothing ever has been
+    - a row that needs attention says only that; the tracker itself says what is wrong
+    - a paused tracker's row says when it was paused instead
+    - Add new, in the header, for admins only
+  exits:
+    - action: a tracker, active or paused
+      to: Tracker detail
+      as: push
+    - action: Active
+      to: Trackers, showing the active trackers
+      as: stays
+    - action: Needs attention
+      to: Trackers, showing only the trackers that need attention
+      as: stays
+    - action: Paused
+      to: Trackers, showing the paused trackers
+      as: stays
+    - action: Add new
+      admin: true
+      to: Add tracker
+      as: sheet
+  empty: >
+    The care receiver has no trackers at all. For an admin, the screen offers the first one instead
+    of an empty list. A caregiver who is not an admin cannot create one, so for them it says that
+    there are no trackers yet and that an admin on the team adds them.
+
+- screen: Tracker detail
+  kind: push
+  scope: >
+    One tracker, all of it. It is the only screen that shows a whole tracker. Home's timeline shows
+    one day across every tracker, and an insight shows one chart drawn from many entries.
+  contains:
+    - its name, icon and color
+    - how many schedules it has, which opens Schedules; or, when a gap watches it instead, the gap in
+      one line that opens nothing
+    - what is wrong right now, only when something is. For a gap alert, how long it has gone without
+      an entry against how long the team said was acceptable, because this is where a gap alert
+      lands
+    - its entries, newest first, with logged, unrecorded and skipped entries together
+    - each entry as a tile that opens it, showing when it happened, its state, the value of every
+      field it has, its note if it has one, and who logged or skipped it
+    - chips that narrow the entries to all of them, the last 7 days, the last 30 days, or a custom
+      range, showing all of them until one is chosen. Days are in the receiver's time zone
+    - the most recent entries first, loading more as the caregiver scrolls
+    - Log an entry, or Resume with what pausing stopped when the tracker is paused, kept below the
+      entries so it stays in reach however far they scroll
+    - when paused, the screen reads as paused, offers no way to log, and offers Resume, which says
+      what will start again before it is pressed
+  exits:
+    - action: an entry
+      to: Entry detail
+      as: push
+    - action: Custom
+      to: Choose dates
+      as: sheet
+    - action: its schedules
+      when: it has schedules
+      to: Schedules
+      as: push
+    - action: Edit
+      admin: true
+      to: Edit tracker
+      as: sheet
+    - action: Log
+      when: the tracker is active
+      to: >
+        Quick log, for this tracker only, starting at the picking step when it has occurrences
+        waiting
+      as: sheet
+    - action: Resume
+      admin: true
+      when: the tracker is paused
+      to: Tracker detail, active again
+      as: stays
+  empty: >
+    The tracker has never been logged. It says so and offers the first entry. Every tracker is like
+    this on the day it is created, and a gap counts from that day, not from a first entry.
+
+- screen: Choose dates
+  kind: sheet
+  scope: One tracker's entries, narrowed to a range of days in the receiver's time zone.
+  contains:
+    - a month calendar where the caregiver taps a first day and a last day, and the days between are
+      shown as one range. Days after today cannot be chosen, because future entries are not in this
+      list
+    - a way back to earlier months, and forward again as far as this one
+    - the chosen range written out, and a way to clear it
+  exits:
+    - action: Done
+      to: Tracker detail, narrowed to the range
+      as: back
+    - action: Cancel
+      to: Tracker detail, as it was
+      as: back
+
+- screen: Schedules
+  kind: push
+  scope: >
+    One tracker's schedules, readable by anyone on the team. Nothing here edits. An admin changes them
+    in Edit tracker, which Edit opens from here.
+  contains:
+    - each schedule by its name, with the days it falls on, how often it repeats, its time, and
+      whether it alerts the team if it goes unrecorded
+  exits:
+    - action: Back
+      to: Tracker detail
+      as: back
+    - action: Edit
+      admin: true
+      to: Edit tracker
+      as: sheet
+
+- screen: Add tracker
+  kind: sheet
+  scope: >
+    A new tracker for the active care receiver. Admins only. One sheet in steps: choose a template,
+    then change anything it brought. The icon and color are a step of their own, behind a preview.
+    It opens from the Trackers list, from Home when the receiver has no active trackers, or from
+    Quick log's picker, which it replaces.
+  contains:
+    - Start from scratch, for a tracker no template describes, pinned above the templates so it is
+      never far away for someone who scrolled through them and did not find their care
+    - the tracker templates, in a list that scrolls below it, each shown only by its name, icon and
+      color. What a template collects shows once it is chosen
+    - everything the template brought, all changeable. Its name, typed in place beside a preview of
+      its icon and color; the fields it captures; and their thresholds
+    - behind the preview, a step for the icon and color. Colors along the top, any color at all one
+      tap beyond them, and the icons scrolling below, chosen for care and searchable by name
+    - each field as a row showing its type and whether it is required. The row opens the field, and
+      has a red x that removes it. This is the only place a field can be removed, because a tracker
+      that does not exist yet has no readings to lose. And a way to add a field
+    - one line under the fields heading saying that fields cannot be deleted once the tracker is
+      created, only paused
+    - nothing about schedules. A regimen is rarely settled when a tracker is being created, and Edit
+      tracker is where one is written
+  exits:
+    - action: a template, or Start from scratch
+      to: Add tracker, with the second step filled in from it
+      as: stays
+    - action: Back
+      when: on the second step
+      to: Add tracker, back on its first step
+      as: stays
+    - action: the icon preview
+      to: Add tracker, on its icon and color
+      as: stays
+    - action: Done
+      when: on the icon and color
+      to: Add tracker, back on the second step with the choice made
+      as: stays
+    - action: any color
+      when: on the icon and color
+      to: the iPhone's color picker
+      as: out
+    - action: add or change a field
+      to: A field
+      as: sheet
+    - action: Create
+      to: Tracker detail, on the tracker just created
+      as: push
+    - action: Cancel
+      when: it was opened as a sheet
+      to: the screen that raised it
+      as: back
+    - action: Cancel
+      when: it replaced Quick log
+      to: Home, or whichever screen Quick log was opened over
+      as: back
+
+- screen: Edit tracker
+  kind: sheet
+  scope: >
+    One tracker. Admins only. A sheet over Tracker detail or Schedules, not a screen of its own.
+  contains:
+    - its name, typed in place beside a preview of its icon and color, and behind the preview the
+      same icon and color step Add tracker has
+    - its fields, each a row showing its type and whether it is required. The row opens the field,
+      and has a switch that pauses or resumes it. It never deletes it, because its values are on
+      every entry that already has them. And a way to add a field
+    - its schedules, each a row that opens it, and a way to add one
+    - its gap, behind a switch that says whether a gap watches the tracker at all, and the longest
+      the team will go without an entry when one does. At most a year, because a longer gap is a
+      typo, not a regimen. A range belongs to a number field and is set in that field
+    - the rule that a tracker has schedules or a gap but never both, enforced here, telling the admin
+      what they are about to lose
+    - opening a schedule while something here is unsaved asks to save it first, because a schedule
+      can only pre-fill fields the tracker already has
+    - Pause tracker
+  exits:
+    - action: Save
+      to: the screen that raised it
+      as: back
+    - action: Cancel
+      to: the screen that raised it
+      as: back
+    - action: Pause tracker
+      to: Pause this tracker?
+      as: sheet
+    - action: the icon preview
+      to: Edit tracker, on its icon and color
+      as: stays
+    - action: Done
+      when: on the icon and color
+      to: Edit tracker, back on the tracker with the choice made
+      as: stays
+    - action: any color
+      when: on the icon and color
+      to: the iPhone's color picker
+      as: out
+    - action: add or change a field
+      to: A field
+      as: sheet
+    - action: add or change a schedule
+      when: nothing in Edit tracker is unsaved
+      to: A schedule
+      as: sheet
+    - action: add or change a schedule
+      when: Edit tracker has unsaved changes
+      to: A schedule, once those changes are saved, after asking
+      as: sheet
+
+- screen: A field
+  kind: sheet
+  scope: >
+    One piece of data a tracker captures. Admins only. A sheet over whichever screen is defining the
+    tracker: Add tracker before it exists, Edit tracker after.
+  contains:
+    - a name
+    - its type, one of five (a number, free text, yes or no, a choice from a fixed list, or a date
+      and time), with the unit of a number, typed in, or the options of a choice. The type is chosen
+      once. On a tracker that exists, it is shown but cannot be changed, because turning a month of
+      blood pressure into free text would change what every past value means. To change it, pause
+      the field and add another, which keeps the record whole
+    - on a choice only, whether it takes one answer or several, and its options, which can be added,
+      renamed and retired but never deleted
+    - whether it is required
+    - on a number only, whether it alerts at all, and when it does, the range its value is expected
+      to stay inside, as a low and a high, drawn next to the readings that would alert the team
+    - on a tracker that does not exist yet, Remove, which takes the field off it
+  exits:
+    - action: Save
+      to: the screen that raised it
+      as: back
+    - action: Remove
+      when: the tracker does not exist yet
+      to: the screen that raised it
+      as: back
+    - action: Cancel
+      to: the screen that raised it
+      as: back
+
+- screen: A schedule
+  kind: sheet
+  scope: >
+    One repeating rule on a tracker, and the values it pre-fills. Admins only. A sheet over Edit
+    tracker.
+  contains:
+    - when it repeats. The days of the week it falls on; how often it repeats (every week, every two
+      weeks, every month, or every two months, where a month is four weeks and two months is eight,
+      because "Monday every month" has to land on a Monday and four weeks always does); and the time
+      of day. These are a starting set, not the limit of what a schedule can say. A team's regimen
+      will eventually need more, and adding it must not mean starting over
+    - the values it pre-fills on every entry it creates, leaving blank what nobody can know until the
+      care happens
+    - whether the team should be told if the care goes unrecorded, because a dose nobody wrote down
+      matters and a walk nobody wrote down may not
+    - a label, which is made from the schedule itself when left blank
+    - when it ends, if it ends
+    - what a gap costs. The first schedule on a tracker watched by a gap says so, because a tracker
+      has schedules or a gap, never both
+  exits:
+    - action: Save
+      to: Edit tracker
+      as: back
+    - action: Cancel
+      to: Edit tracker
+      as: back
+    - action: Remove
+      to: Remove this schedule?
+      as: sheet
+
+- screen: Remove this schedule?
+  kind: sheet
+  scope: One schedule on one tracker.
+  contains:
+    - what goes. The rule, and every occurrence it created that is still waiting
+    - what stays. Every entry already logged, skipped or unrecorded, exactly where it is, in its
+      timelines and insights
+  exits:
+    - action: Cancel
+      to: A schedule
+      as: back
+    - action: Remove
+      to: Edit tracker
+      as: back
+
+- screen: Pause this tracker?
+  kind: sheet
+  scope: One tracker.
+  contains:
+    - what stops. No new entries, schedules stop creating entries, thresholds stop raising alerts,
+      and it leaves Home and the list of trackers to log. Occurrences already waiting ahead of it are
+      removed
+    - what is kept. Every entry ever logged against it, in its timelines and insights
+  exits:
+    - action: Cancel
+      to: Edit tracker
+      as: back
+    - action: Pause
+      to: Trackers
+      as: back

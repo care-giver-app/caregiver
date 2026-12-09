@@ -1,5 +1,5 @@
-# PRD: Trackers → Edit tracker (one tracker; admins only)
-# PRD: Trackers → A field
+# Spec: Trackers → Edit tracker (one tracker; admins only)
+# Spec: Trackers → A field
 Feature: Editing a tracker
   Once a tracker exists its fields are never deleted, only paused, and a
   field's type is fixed; a choice field's options are retired, never deleted.
@@ -14,7 +14,7 @@ Feature: Editing a tracker
     And "Blood pressure" has a number field "Pulse"
 
   # Spec: Definitions → Field (a field is never deleted, because deleting one would take real readings with it)
-  # PRD: Trackers → Edit tracker (a switch that pauses or resumes it — never deletes it)
+  # Spec: Trackers → Edit tracker (a switch that pauses or resumes it — never deletes it)
   # Contract: PUT /v1/trackers/{trackerId} answers 400 when fields leaves out an existing field
   Scenario: A field cannot be deleted once the tracker exists
     When "Alex" saves "Blood pressure" without its "Pulse" field
@@ -32,7 +32,7 @@ Feature: Editing a tracker
     When "Alex" opens "Mood"
     Then its "Mood" field still offers "bad"
 
-  # PRD: Trackers → A field (on a tracker that exists, a field's type is shown but cannot be changed)
+  # Spec: Trackers → A field (on a tracker that exists, a field's type is shown but cannot be changed)
   # Contract: PUT /v1/trackers/{trackerId} answers 400 when an existing field's type changes
   Scenario: A field's type cannot change once the tracker exists
     When "Alex" saves "Blood pressure" with its "Systolic" field turned into a text field
@@ -65,7 +65,7 @@ Feature: Editing a tracker
 
   # Spec: Definitions → Threshold (choosing one means giving up the other, and an admin changing
   #      either is told what they are about to lose)
-  # PRD: Trackers → Edit tracker (the rule that a tracker has schedules or a gap but never both,
+  # Spec: Trackers → Edit tracker (the rule that a tracker has schedules or a gap but never both,
   #      enforced here, telling an admin what they are about to lose)
   # Contract: PUT /v1/trackers/{trackerId} with remove_schedules removes every schedule as DELETE would
   Scenario: Turning on a gap over a tracker's schedules, once confirmed, removes them
@@ -79,7 +79,7 @@ Feature: Editing a tracker
     When "Sam" reads the schedules of "Medication"
     Then no schedules are listed
 
-  # PRD: Trackers → Tracker detail (only admins see Edit, since admins manage the team's trackers)
+  # Spec: Trackers → Tracker detail (only admins see Edit, since admins manage the team's trackers)
   Scenario: A caregiver cannot edit a tracker
     When "Sam" pauses the "Pulse" field of "Blood pressure"
     Then the answer is 403

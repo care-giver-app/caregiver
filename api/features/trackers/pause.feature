@@ -1,4 +1,4 @@
-# PRD: Trackers → Pause this tracker?
+# Spec: Trackers → Pause this tracker?
 # Spec: Definitions → Tracker (pausing stops the future without touching the past)
 Feature: Pausing and resuming a tracker
   Pausing a tracker stops what was still to come and keeps everything already
@@ -17,7 +17,7 @@ Feature: Pausing and resuming a tracker
       | skipped    | 1 day ago        | Sam |
       | logged     | 2 days ago       | Sam |
 
-  # PRD: Trackers → Pause this tracker? (what is kept — every entry ever logged against it;
+  # Spec: Trackers → Pause this tracker? (what is kept — every entry ever logged against it;
   #      the occurrences already waiting ahead of it go)
   Scenario: Pausing keeps every past entry and removes what was still waiting ahead
     When "Alex" pauses "Medication"
@@ -35,7 +35,7 @@ Feature: Pausing and resuming a tracker
     Then the row for "Medication" does not say it needs attention
 
   # Spec: Definitions → Tracker (a resumed tracker returns with its history intact)
-  # PRD: Trackers → Tracker detail (exit: Resume → Tracker detail, active again)
+  # Spec: Trackers → Tracker detail (exit: Resume → Tracker detail, active again)
   Scenario: Resuming returns the tracker active, with its history
     Given "Alex" pauses "Medication"
     When "Alex" resumes "Medication"

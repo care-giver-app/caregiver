@@ -55,7 +55,7 @@ The app has five areas, plus Insights, which is deferred.
 | ---------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | Getting in | Landing, sign in, sign up, and joining or creating a team.        | [Getting in](./getting-in.mdx)                                                    |
 | Home       | A tab. One care receiver, right now.                              | [PRD](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md#home)     |
-| Trackers   | Pushed from Home. A care receiver's trackers and their entries.   | [PRD](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md#trackers) |
+| Trackers   | Pushed from Home. A care receiver's trackers and their entries.   | [Trackers](./trackers.mdx)                                                        |
 | Team       | A tab. Care teams, care receivers and caregivers.                 | [PRD](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md#team)     |
 | Settings   | A tab. The caregiver's account and this device.                   | [PRD](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md#settings) |
 | Insights   | A tab. Deferred: only a placeholder, so no screen points nowhere. | [PRD](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md#insights) |

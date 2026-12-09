@@ -1,4 +1,4 @@
-# PRD: Trackers → Schedules (one tracker's schedules, read by anyone on the team)
+# Spec: Trackers → Schedules (one tracker's schedules, read by anyone on the team)
 # Spec: Definitions → Tracker schedule
 Feature: A tracker's schedules
   Every caregiver on the team can read a tracker's schedules. A schedule left
@@ -13,15 +13,15 @@ Feature: A tracker's schedules
     And "Medication" has a schedule labelled "Morning dose" every day at 08:00
     And "Medication" has an unlabelled schedule on Mon, Wed and Fri at 20:00
 
-  # PRD: Trackers → Tracker detail (how many schedules it has, opening Schedules)
+  # Spec: Trackers → Tracker detail (how many schedules it has, opening Schedules)
   Scenario: Tracker detail says how many schedules it has
     When "Sam" opens "Medication"
     Then the answer is 200
     And it has 2 schedules
 
-  # PRD: Trackers (left unlabelled it takes a name derived from itself, so three schedules on one
+  # Spec: Trackers (left unlabelled it takes a name derived from itself, so three schedules on one
   #      tracker read as a regimen rather than as three copies of the tracker's name)
-  # PRD: Trackers → Schedules (read by anyone on the team)
+  # Spec: Trackers → Schedules (read by anyone on the team)
   Scenario: A caregiver reads the schedules, an unlabelled one by a name of its own
     When "Sam" reads the schedules of "Medication"
     Then the answer is 200
