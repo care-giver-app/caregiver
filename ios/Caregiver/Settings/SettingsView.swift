@@ -48,7 +48,7 @@ struct SettingsTab: View {
     }
 }
 
-/// Settings (PRD "Settings"; Figma 481:3226): your name and address, Email, Password and
+/// Settings (spec "Settings"; Figma 481:3226): your name and address, Email, Password and
 /// Face ID; Notifications; About this app; Sign out; and Close your account.
 struct SettingsView: View {
     let model: SettingsModel

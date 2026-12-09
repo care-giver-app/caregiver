@@ -1,0 +1,247 @@
+# The Settings screens. The page product/settings.mdx draws its diagrams from this file, and
+# scripts/check-screens.py checks it. The fields are described on product/index.md.
+
+- screen: Settings
+  kind: tab
+  scope: >
+    The caregiver themselves, this device, and the app. The only area not about a care receiver. It
+    does not change when the active receiver changes, and it holds nothing about a care team.
+  contains:
+    - your name and email
+    - password
+    - Face ID as a switch, so a caregiver who declined the one-time offer can still turn it on. Any
+      password change clears the stored credentials, so the switch is not the only thing that turns
+      it off
+    - notifications
+    - about this app
+    - sign out
+    - close your account
+  exits:
+    - action: your name
+      to: Change name
+      as: sheet
+    - action: Email
+      to: Change email
+      as: sheet
+    - action: Password
+      to: Change password
+      as: sheet
+    - action: turn Face ID on or off
+      to: Settings
+      as: stays
+    - action: Notifications
+      to: Notifications
+      as: push
+    - action: Sign out
+      to: Sign out?
+      as: sheet
+    - action: Close your account
+      to: Close your account
+      as: push
+    - action: About this app
+      to: About this app
+      as: push
+
+- screen: About this app
+  kind: push
+  scope: The app itself, and how to reach the people behind it.
+  contains:
+    - the app's version
+    - the terms and the privacy policy a caregiver agreed to when signing up
+    - send feedback
+    - contact support, with support@caretosher.com shown as text and a tap that hands off to the
+      mail app
+  exits:
+    - action: Send feedback
+      to: Send feedback
+      as: sheet
+    - action: Terms
+      to: the terms, on the web
+      as: out
+    - action: Privacy policy
+      to: the privacy policy, on the web
+      as: out
+    - action: contact support
+      to: the mail app, addressed to support@caretosher.com
+      as: out
+
+- screen: Send feedback
+  kind: sheet
+  scope: >
+    One message from the signed-in caregiver to the people behind the app. Nothing sent is kept in
+    the app.
+  contains:
+    - what kind it is (a bug, a suggestion, or something else)
+    - the message
+    - a line next to the message asking the caregiver to leave out health details and care
+      receivers' names
+    - send anonymously, off unless turned on. When on, nothing that identifies the caregiver goes
+      with the message, not their account, their name, or their email address
+    - the app's version and the device, which are sent either way
+  exits:
+    - action: Send
+      to: >
+        Send feedback, saying it was sent, and that any reply will come by email unless it was sent
+        anonymously
+      as: stays
+    - action: Done
+      to: About this app
+      as: back
+    - action: Cancel
+      to: About this app
+      as: back
+
+- screen: Change name
+  kind: sheet
+  scope: >
+    The signed-in caregiver's name. Every entry and journal note they write shows it.
+  contains:
+    - your name
+  exits:
+    - action: Save
+      to: Settings
+      as: back
+    - action: Cancel
+      to: Settings
+      as: back
+
+- screen: Change email
+  kind: sheet
+  scope: The signed-in caregiver's email address.
+  contains:
+    - your current password, because the code that follows proves only that the new address belongs
+      to someone, not that the someone is you
+    - the new address
+    - then the code sent to it, because an address nobody can prove they own would be a way to lose
+      an account, not a way to reach someone
+  exits:
+    - action: Send code
+      when: the current password is not right
+      to: Change email, saying the password is not right
+      as: stays
+    - action: Send code
+      when: another account already uses the address
+      to: Change email, saying that address is already in use
+      as: stays
+    - action: Send code
+      when: there have been too many wrong passwords in a short time
+      to: Change email, saying to try again later
+      as: stays
+    - action: Confirm
+      to: Settings
+      as: back
+    - action: Confirm
+      when: the code is wrong or has expired
+      to: Change email, saying which, with a way to send a new code
+      as: stays
+    - action: Cancel
+      to: Settings
+      as: back
+
+- screen: Change password
+  kind: sheet
+  scope: The signed-in caregiver's password.
+  contains:
+    - current password
+    - new password
+    - confirm new password
+  exits:
+    - action: Save
+      to: >
+        Settings, with every other session ended and stored credentials cleared, while this device
+        stays signed in
+      as: back
+    - action: Save
+      when: the current password is not right
+      to: Change password, saying the current password is not right
+      as: stays
+    - action: Save
+      when: there have been too many wrong passwords in a short time
+      to: Change password, saying to try again later
+      as: stays
+    - action: Cancel
+      to: Settings
+      as: back
+
+- screen: Notifications
+  kind: push
+  scope: >
+    The caregiver's channels, set once for the account, because how someone wants to be reached does
+    not change from one care team to the next. What they want to be told about is set for each team
+    separately.
+  contains:
+    - push, shown as the phone has it, not as a switch the app owns, so a caregiver wondering why
+      nothing arrives is told the real reason
+    - a way out to the system settings when push is off
+    - email, on or off
+    - a note that which reminders and alerts a team sends are chosen with that team, not here
+  exits:
+    - action: open the system settings
+      to: the Settings app
+      as: out
+    - action: turn email on or off
+      to: Notifications
+      as: stays
+    - action: team notification settings
+      to: Team
+      as: tab
+
+- screen: Sign out?
+  kind: sheet
+  scope: This device.
+  contains:
+    - what leaves. Face ID turns off and the saved password leaves the device. This is what makes
+      another rule true. Face ID never prompts after a deliberate sign out
+    - what stays. The remembered email, which fills in the next sign in and unlocks nothing on its
+      own
+  exits:
+    - action: Cancel
+      to: the screen that raised it
+      as: back
+    - action: Sign out
+      to: Landing
+      as: root
+
+- screen: Close your account
+  kind: push
+  scope: >
+    The signed-in caregiver's account. A pushed screen, not a row that opens a dialog, because it
+    has something to say before it asks anything.
+  contains:
+    - what goes and what stays. The account goes, and every entry and journal note the caregiver
+      wrote stays where it is, shown as written by a former caregiver
+    - your password, because an account left open on a borrowed phone should not be closable by
+      whoever picks it up
+    - when you are a care team's only admin, that team's name and a request to promote someone else
+      first. Or, when you are the only person on the team, a request to close that team first
+  exits:
+    - action: Close my account
+      to: Close this account?
+      as: sheet
+    - action: Close my account
+      when: the password is not right
+      to: Close your account, saying the password is not right
+      as: stays
+    - action: Close my account
+      when: there have been too many wrong passwords in a short time
+      to: Close your account, saying to try again later
+      as: stays
+    - action: Close my account
+      when: you are a care team's only admin
+      to: >
+        Close your account, refused with the team named, asking you to promote someone first, or to
+        close the team first when you are alone on it
+      as: stays
+
+- screen: Close this account?
+  kind: sheet
+  scope: The signed-in caregiver's account.
+  contains:
+    - that the account will be closed
+  exits:
+    - action: Cancel
+      to: Close your account
+      as: back
+    - action: Close account
+      to: Landing
+      as: root

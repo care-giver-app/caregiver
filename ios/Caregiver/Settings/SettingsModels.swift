@@ -1,6 +1,6 @@
 import Foundation
 
-/// Settings (PRD "Settings"; Figma 481:3226): the caregiver's own account, this device and
+/// Settings (spec "Settings"; Figma 481:3226): the caregiver's own account, this device and
 /// the app. Nothing on it is about a care receiver or a care team, so it never reloads when
 /// either changes.
 @MainActor

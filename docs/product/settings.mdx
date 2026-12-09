@@ -1,0 +1,168 @@
+---
+title: Settings
+sidebar_position: 7
+description: The caregiver's own account, how they are reached, this device, and the app itself.
+---
+
+import Screens from '@site/src/components/Screens';
+
+# Settings
+
+Settings is the only area of the app that is not about a care receiver. Home and Trackers reload
+when the active receiver changes. Settings does not change at all, because it holds the caregiver's
+own account, how they want to be reached, and the app itself. Nothing logged, nothing tracked, and
+nothing about anyone else.
+
+Settings holds nothing about care teams either. Which teams a caregiver belongs to, who is on them,
+what they can do to one, and which reminders and alerts they want from each are all on the Team tab.
+Settings is about the person. A care team is not something a person owns; several people share it.
+
+## Your account and this device
+
+### Name, email and password
+
+Change name, Change email and Change password are sheets. Notifications is a pushed screen.
+
+**Name.** A caregiver can change their name, because every entry and note they write shows it, on
+screens the whole team reads.
+
+**Email.** Changing the email address asks for the current password first. The code sent afterward
+only proves the new address belongs to someone, not that it belongs to this caregiver. Without the
+password check, anyone who picked up an unlocked phone could move the account to their own address
+and then reset the password.
+
+The code goes to the new address, and the change is not finished until the code is entered. An
+address nobody can prove they own would be a way to lose an account, not a way to reach someone.
+
+### Plain error messages
+
+These sheets say plainly what went wrong: the current password is not right, the code is wrong, or
+the code has expired.
+
+Sign in is vaguer, because it must not confirm to whoever is typing that an account exists. A
+caregiver here is already signed in on this device, so being vague would protect nothing and would
+only hide the answer from them.
+
+### Face ID
+
+Face ID is a switch in Settings, not just a one-time offer. The sheet that appears the first time a
+caregiver reaches Home is only the first time they are asked. After that, Settings is where it is
+turned on and off. A caregiver who said no once can still turn it on later.
+
+Any password change clears the stored credentials, so the switch is not the only thing that turns
+Face ID off.
+
+### Signing out
+
+Signing out asks first, and says what it removes:
+
+- Face ID turns off, and the saved password is removed from the device.
+- The remembered email stays, and fills in the next sign in.
+
+A device shared by two caregivers must not give the second one the first one's account. The email
+alone unlocks nothing. Keeping it saves the person coming back some typing, and costs the person
+leaving nothing.
+
+This is also what makes another rule true: Face ID never prompts after a deliberate sign out. After
+a deliberate sign out, there is nothing left on the device for Face ID to unlock.
+
+### Notifications
+
+Notifications in Settings are only the channels: whether the app reaches a caregiver by push, by
+email, or neither.
+
+Push is shown as the phone has it, not as a switch the app controls. When push is off, the screen
+offers a way to the system settings. A caregiver wondering why nothing arrives is told the real
+reason.
+
+Which reminders and alerts a caregiver wants from a particular care team are set with that team, on
+Team, not here. How involved someone is differs from team to team, but how they like to be reached
+does not. The Notifications screen links to Team instead of just saying so, so finding the right
+place takes one tap.
+
+## About this app
+
+**About this app** holds the version, the terms and privacy policy the caregiver agreed to when
+signing up, and **Send feedback**.
+
+### Send feedback
+
+Send feedback is how a caregiver reports a bug or suggests something. It is written in the app, not
+in a mail app. A report that already includes the app's version and the device it ran on can be
+acted on. One that has to describe them from memory usually cannot.
+
+The caregiver picks what kind of message it is (a bug, a suggestion, or something else), writes it,
+and sends it.
+
+**With their account.** By default it is sent with their account, so the people behind the app can
+reply by email. The sheet says so when it is sent.
+
+**Anonymously.** A switch sends it anonymously instead. Anonymous means nothing that identifies the
+caregiver is sent with it or kept with it: not their account, their name, or their email address. So
+an anonymous report does not promise a reply.
+
+The version and the device are sent either way. Neither says who someone is, and a bug report
+without them is a guess.
+
+**Not kept in the app.** Nothing sent is kept in the app. Feedback is a message, not a record.
+
+### Where feedback is kept
+
+Feedback is kept where it is read, with no end date. A bug report that comes back months later is
+still useful.
+
+Whoever sent it can ask for it to be deleted. An anonymous report can only be deleted when the
+request points at the message itself, because nothing kept with it says whose it was.
+
+Because feedback is kept, the sheet asks the caregiver, next to the message, to leave out health
+details and care receivers' names. A report rarely needs them, and a reading pasted into it leaves
+the care team for an inbox the team does not control.
+
+### Support, terms and privacy
+
+The support address stays on the screen as text, for anyone who would rather write an email. It is
+the same handoff Landing offers, because before signing in there is no account to send a form from.
+
+The terms and the privacy policy open on the web, not in the app. They are the same documents the
+App Store requires a link to, and a second copy in the app would eventually disagree with the first.
+
+## Closing an account
+
+### What it says first
+
+Close your account is a pushed screen, not a row that opens a dialog, because it has something to
+say before it asks anything: the account goes, and the care stays. Every entry and journal note the
+caregiver wrote stays where it is, shown as written by a former caregiver.
+
+The screen says this plainly. A caregiver who fears they are about to delete a year of their
+mother's readings would never press it. One who assumes the opposite deserves to know before, not
+after.
+
+It asks for the password. An account left open on a borrowed phone should not be closable by whoever
+picks it up.
+
+### The only admin
+
+An account cannot be closed while it is a care team's only admin. The screen names the team and asks
+the caregiver to promote someone else first. This is the same reason the only admin cannot leave: a
+team nobody can manage is a team no caregiver can be added to, and closing an account should not
+leave a family in that position.
+
+A caregiver who is alone on a team has nobody to promote. For that team, the screen asks them to
+close the team first instead, from the Care team screen, where closing it says what it removes. A
+request they cannot carry out would not be an answer.
+
+### What it does to care teams
+
+Closing an account leaves every care team the same way leaving does. The caregiver's assignments
+still ahead are removed, and any coverage schedule naming them ends that day. The team then sees
+that time as uncovered, instead of counting on someone who can no longer sign in. Assignments
+already past stay, because they say who was responsible.
+
+## Screens
+
+<Screens area="settings" />
+
+## Gaps {#gaps}
+
+None open.
