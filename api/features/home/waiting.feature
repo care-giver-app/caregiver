@@ -1,4 +1,4 @@
-# PRD: Home → Quick log (what to record: the occurrences the receiver has waiting — everything
+# Spec: Home → Quick log (what to record: the occurrences the receiver has waiting — everything
 #      scheduled for today and everything still unrecorded from the forty-eight hours behind it,
 #      unrecorded first; each occurrence with its time and the schedule it came from)
 Feature: What Quick log's picker leads with
@@ -12,9 +12,9 @@ Feature: What Quick log's picker leads with
     And "Sam" is already a caregiver on "Riverside"
     And "Riverside" looks after "Grandma"
 
-  # PRD: Home (the picker leads with what the day already expects: everything scheduled for today,
+  # Spec: Home (the picker leads with what the day already expects: everything scheduled for today,
   #      and everything still unrecorded from the forty-eight hours behind it, unrecorded first)
-  # PRD: Home (each occurrence carries its time and the schedule it came from)
+  # Spec: Home (each occurrence carries its time and the schedule it came from)
   Scenario: Unrecorded care from the last two days comes first, then the rest of today
     Given "Grandma" has a tracker "Medication"
     And "Medication" has a schedule labelled "Morning" every day at 08:00
@@ -35,8 +35,8 @@ Feature: What Quick log's picker leads with
       | Medication | unrecorded | 3 hours ago  | Morning  |
       | Walk       | scheduled  | later today  |          |
 
-  # PRD: Home (needs attention is what still wants doing; skipping settles an occurrence)
-  # PRD: Home → Quick log (everything still unrecorded from the forty-eight hours behind today;
+  # Spec: Home (needs attention is what still wants doing; skipping settles an occurrence)
+  # Spec: Home → Quick log (everything still unrecorded from the forty-eight hours behind today;
   #      everything scheduled for today)
   Scenario: Settled care, care older than two days, and care after today are not waiting
     Given "Grandma" has a tracker "Medication"

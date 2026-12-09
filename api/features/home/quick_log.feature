@@ -1,4 +1,4 @@
-# PRD: Home → Quick log (what to record; when, asked once for the whole run: now, an earlier time
+# Spec: Home → Quick log (what to record; when, asked once for the whole run: now, an earlier time
 #      today, or a future time. A run given a future time is planning rather than logging, and
 #      creates scheduled entries; a step for each thing picked, pre-filling rather than recording
 #      when the run is planning)
@@ -13,7 +13,7 @@ Feature: Logging and planning from Quick log
     And "Sam" is already a caregiver on "Riverside"
     And "Riverside" looks after "Grandma"
 
-  # PRD: Home → Quick log (Done, after a logging run: Home, with the new entries in the day behind it)
+  # Spec: Home → Quick log (Done, after a logging run: Home, with the new entries in the day behind it)
   # Spec: Definitions → Entry (Logged — a caregiver logged it, so it carries the time it occurred and
   #      who logged it)
   Scenario: Care logged ad hoc lands in its day with who logged it
@@ -29,11 +29,11 @@ Feature: Logging and planning from Quick log
     Then it is the "Walk" entry logged by "Sam", at earlier today
     And it came from no schedule
 
-  # PRD: Home (a run given a future time is not logging at all: it creates scheduled entries,
+  # Spec: Home (a run given a future time is not logging at all: it creates scheduled entries,
   #      planned rather than recorded)
-  # PRD: Home → Quick log (Done, after a planning run: Home, with the new entries under what is
+  # Spec: Home → Quick log (Done, after a planning run: Home, with the new entries under what is
   #      coming up)
-  # PRD: Home (a dose planned for this evening is not yet part of the day's account but what is
+  # Spec: Home (a dose planned for this evening is not yet part of the day's account but what is
   #      coming up)
   Scenario: A future time plans the entry, under Coming up and not in the day
     Given "Grandma" has a tracker "Walk"
@@ -48,7 +48,7 @@ Feature: Logging and planning from Quick log
     When "Sam" opens the timeline of "Grandma" for today
     Then the timeline is empty
 
-  # PRD: Home (a planned run pre-fills rather than records: a reading nobody has taken yet is left
+  # Spec: Home (a planned run pre-fills rather than records: a reading nobody has taken yet is left
   #      blank for whoever takes it)
   # Spec: Definitions → Field (a field is either required or optional)
   Scenario: A required reading is required when logging but may be left blank when planning

@@ -1,4 +1,4 @@
-# PRD: Home → Home (what needs attention: at most three, ordered unrecorded care first, then
+# Spec: Home → Home (what needs attention: at most three, ordered unrecorded care first, then
 #      readings outside their range, then trackers past their gap, and never more than one for a
 #      tracker — the one that matters most, then the most recent)
 Feature: What needs attention on Home
@@ -12,7 +12,7 @@ Feature: What needs attention on Home
     And "Sam" is already a caregiver on "Riverside"
     And "Riverside" looks after "Grandma"
 
-  # PRD: Home (ordered by how much it matters: unrecorded care first, then readings outside their
+  # Spec: Home (ordered by how much it matters: unrecorded care first, then readings outside their
   #      range, then trackers past their gap)
   Scenario: Unrecorded care comes first, then a reading out of range, then a gap
     Given "Grandma" has a tracker "Shower"
@@ -32,7 +32,7 @@ Feature: What needs attention on Home
       | Shower         | gap          | 4 days ago   |
     And needs attention says "Systolic" on "Blood pressure" read 165, outside 90 to 140
 
-  # PRD: Home (Home shows at most three at a time … the rest are not lost)
+  # Spec: Home (Home shows at most three at a time … the rest are not lost)
   Scenario: At most three show, and what matters least is the one left out
     Given "Grandma" has a tracker "Medication"
     And "Medication" was due 3 hours ago and nobody has logged it
@@ -49,7 +49,7 @@ Feature: What needs attention on Home
     Then the answer is 200
     And needs attention names "Medication", "Blood pressure" and "Weight" and not "Shower"
 
-  # PRD: Home (never more than one for a tracker … the evening dose nobody recorded rather than the
+  # Spec: Home (never more than one for a tracker … the evening dose nobody recorded rather than the
   #      morning one before it)
   Scenario: A dose missed twice in a day shows once, for the later dose
     Given "Grandma" has a tracker "Medication"
@@ -61,7 +61,7 @@ Feature: What needs attention on Home
       | tracker    | kind       | when       |
       | Medication | unrecorded | 1 hour ago |
 
-  # PRD: Home (a tracker with more than one thing wrong shows the one that matters most by that
+  # Spec: Home (a tracker with more than one thing wrong shows the one that matters most by that
   #      same order)
   Scenario: A tracker with unrecorded care and a high reading shows the unrecorded care
     Given "Grandma" has a tracker "Blood pressure"
@@ -74,7 +74,7 @@ Feature: What needs attention on Home
       | tracker        | kind       | when        |
       | Blood pressure | unrecorded | 4 hours ago |
 
-  # PRD: Home (an unrecorded occurrence leaves needs attention forty-eight hours after its scheduled
+  # Spec: Home (an unrecorded occurrence leaves needs attention forty-eight hours after its scheduled
   #      time … still unrecorded, still in its day's timeline)
   Scenario: Unrecorded care leaves needs attention after forty-eight hours but stays in its day
     Given "Grandma" has a tracker "Medication"
@@ -100,8 +100,8 @@ Feature: What needs attention on Home
     Then the answer is 200
     And nothing needs attention on Home
 
-  # PRD: Home (when nothing needs attention, Home says so plainly; a skipped entry never returns to it)
-  # PRD: Home → Home (empty: nothing needs attention)
+  # Spec: Home (when nothing needs attention, Home says so plainly; a skipped entry never returns to it)
+  # Spec: Home → Home (empty: nothing needs attention)
   Scenario: Nothing wrong leaves needs attention empty
     Given "Grandma" has a tracker "Blood pressure"
     And "Blood pressure" has a number field "Systolic" expected between 90 and 140

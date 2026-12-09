@@ -1,7 +1,7 @@
 # Spec: Definitions → Entry (a caregiver can log an unrecorded entry at any point afterward and set
 #      the time the care actually occurred; an unrecorded entry can equally be skipped, and skipping
 #      settles it)
-# PRD: Home → Quick log (a picked occurrence's step offers Log it or Skip, with a note either way)
+# Spec: Home → Quick log (a picked occurrence's step offers Log it or Skip, with a note either way)
 Feature: Settling an occurrence
   Logging or skipping a waiting occurrence settles it: it stops needing
   attention and stops waiting in Quick log. A log records the run's time,
@@ -15,11 +15,11 @@ Feature: Settling an occurrence
     And "Grandma" has a tracker "Medication"
     And "Medication" has a schedule labelled "Morning" every day at 08:00
 
-  # PRD: Home (the same list that says the evening dose has no record is the list a caregiver taps to
+  # Spec: Home (the same list that says the evening dose has no record is the list a caregiver taps to
   #      give it one)
-  # PRD: Home (the run's one time is what the entry records, because what is being logged is when
+  # Spec: Home (the run's one time is what the entry records, because what is being logged is when
   #      the care happened)
-  # PRD: Home (it names the schedule an entry came from when it came from one)
+  # Spec: Home (it names the schedule an entry came from when it came from one)
   Scenario: Logging an unrecorded occurrence settles it at the time the care happened
     Given "Medication" has these entries from its "Morning" schedule:
       | state      | when        |
@@ -41,7 +41,7 @@ Feature: Settling an occurrence
   # Spec: Definitions → Entry (Skipped — the entry carries who skipped it and when, and a note if they
   #      leave one, usually saying why. A skip is a decision, not a care failure, so it never counts
   #      as unrecorded)
-  # PRD: Home (the timeline holds the occurrences the day expected — the one somebody skipped)
+  # Spec: Home (the timeline holds the occurrences the day expected — the one somebody skipped)
   Scenario: Skipping settles an occurrence with who skipped it and why, and it stays in its day
     Given "Medication" has these entries from its "Morning" schedule:
       | state      | when        |
@@ -73,7 +73,7 @@ Feature: Settling an occurrence
 
   # Spec: Definitions → Entry (a caregiver who skipped the evening dose and then learns it was given
   #      after all can edit the entry and log it, moving it from skipped to logged)
-  # PRD: Home → Entry detail (Edit, when the entry is skipped, and editing it logs the care after all)
+  # Spec: Home → Entry detail (Edit, when the entry is skipped, and editing it logs the care after all)
   Scenario: A skipped occurrence edited is logged after all
     Given "Medication" has these entries from its "Morning" schedule:
       | state   | when        | by  |

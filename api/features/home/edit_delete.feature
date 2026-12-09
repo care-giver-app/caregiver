@@ -1,6 +1,6 @@
 # Spec: Definitions → Entry (any caregiver can edit or delete any entry, whoever logged it; deleting
 #      an entry that fulfilled a scheduled one does not delete the plan behind it)
-# PRD: Home → Delete this entry? (an entry logged ad hoc is simply gone, while one that fulfilled a
+# Spec: Home → Delete this entry? (an entry logged ad hoc is simply gone, while one that fulfilled a
 #      scheduled entry leaves that occurrence waiting again)
 Feature: Editing and deleting an entry
   Any caregiver can correct or delete any entry. Entry detail then says who
@@ -16,7 +16,7 @@ Feature: Editing and deleting an entry
   # Spec: Definitions → Entry (the caregiver who notices a systolic reading is a digit short is rarely
   #      the one who typed it. An entry records who logged it and, if it has since been changed, who
   #      changed it last and when)
-  # PRD: Home → Entry detail (who logged or skipped it; who changed it last and when)
+  # Spec: Home → Entry detail (who logged or skipped it; who changed it last and when)
   Scenario: A caregiver corrects another caregiver's reading, and the entry says who changed it
     Given "Grandma" has a tracker "Blood pressure"
     And "Blood pressure" has a number field "Systolic" expected between 90 and 140
@@ -30,7 +30,7 @@ Feature: Editing and deleting an entry
 
   # Spec: Definitions → Entry (an entry logged ad hoc fulfilled nothing, and deleting it simply
   #      removes it)
-  # PRD: Home → Delete this entry? (Delete, when the entry was logged ad hoc: there is nothing left
+  # Spec: Home → Delete this entry? (Delete, when the entry was logged ad hoc: there is nothing left
   #      to show)
   Scenario: Deleting another caregiver's ad hoc entry removes it
     Given "Grandma" has a tracker "Walk"
@@ -47,7 +47,7 @@ Feature: Editing and deleting an entry
   #      with an evening dose still waiting)
   # Spec: Definitions → Tracker schedule (a recurring rule, together with the field values it
   #      pre-fills)
-  # PRD: Home → Delete this entry? (Delete, when the entry fulfilled a scheduled entry: Entry detail,
+  # Spec: Home → Delete this entry? (Delete, when the entry fulfilled a scheduled entry: Entry detail,
   #      now scheduled again, or unrecorded if its time has passed)
   Scenario: Deleting a logged occurrence leaves it unrecorded again, with what it was planned to hold
     Given "Grandma" has a tracker "Medication"
@@ -70,7 +70,7 @@ Feature: Editing and deleting an entry
 
   # Spec: Definitions → Entry (the same holds for a skip: deleting one returns the occurrence to
   #      waiting rather than erasing it)
-  # PRD: Home → Entry detail (deleting the skip leaves the occurrence waiting again for whoever marked
+  # Spec: Home → Entry detail (deleting the skip leaves the occurrence waiting again for whoever marked
   #      the wrong dose)
   Scenario: Deleting a skip leaves care still to come waiting again
     Given "Grandma" has a tracker "Medication"

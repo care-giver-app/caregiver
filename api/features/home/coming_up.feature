@@ -1,4 +1,4 @@
-# PRD: Home → Coming up (each tracker's next scheduled entry, soonest first, with its time and the
+# Spec: Home → Coming up (each tracker's next scheduled entry, soonest first, with its time and the
 #      schedule it came from)
 Feature: What is coming up
   Coming up holds each tracker's next scheduled entry, soonest first. Home
@@ -9,7 +9,7 @@ Feature: What is coming up
     And "Sam" is already a caregiver on "Riverside"
     And "Riverside" looks after "Grandma"
 
-  # PRD: Home (Coming up holds one entry per tracker, that tracker's next scheduled entry, soonest
+  # Spec: Home (Coming up holds one entry per tracker, that tracker's next scheduled entry, soonest
   #      first — a medication given twice a day would otherwise fill the space with its own doses)
   Scenario: One entry per tracker, soonest first, naming its schedule
     Given "Grandma" has a tracker "Medication"
@@ -30,7 +30,7 @@ Feature: What is coming up
       | Walk        | 5 hours from now |          |
       | Appointment | 3 days from now  |          |
 
-  # PRD: Home (Home shows the first three … See all opens Coming up, which holds the same list in full)
+  # Spec: Home (Home shows the first three … See all opens Coming up, which holds the same list in full)
   Scenario: Home shows the first three and Coming up shows them all
     Given "Grandma" has a tracker "Medication"
     And "Medication" is scheduled for 1 hour from now
@@ -56,9 +56,9 @@ Feature: What is coming up
       | Blood pressure | 3 hours from now  |
       | Appointment    | 2 days from now   |
 
-  # PRD: Home (the section is there only when something is coming; a team that logs everything ad
+  # Spec: Home (the section is there only when something is coming; a team that logs everything ad
   #      hoc has nothing ahead of them)
-  # PRD: Home → Home (coming up: present only when something is scheduled ahead)
+  # Spec: Home → Home (coming up: present only when something is scheduled ahead)
   Scenario: Nothing scheduled ahead leaves coming up empty
     Given "Grandma" has a tracker "Medication"
     And "Medication" has these entries:

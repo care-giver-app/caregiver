@@ -1,7 +1,7 @@
 import Foundation
 
 /// Where the last care receiver a caregiver looked at is kept on this device, one per
-/// signed-in account (PRD "Home": "the last one a caregiver looked at on this device").
+/// signed-in account (spec "Home": "the last one a caregiver looked at on this device").
 struct LastReceiverStore: Sendable {
     var read: @Sendable (_ accountKey: String) -> String?
     var write: @Sendable (_ accountKey: String, _ receiverID: String) -> Void
@@ -38,7 +38,7 @@ struct TeamedReceiver: Equatable, Sendable {
 /// caregiver looked at on this device, or the first alphabetically across all their
 /// teams when there is no last one. Archived receivers are never chosen — the API does
 /// not list them — so a remembered receiver who has been archived (or is gone) is
-/// chosen again by the same rule (PRD "Home").
+/// chosen again by the same rule (spec "Home").
 @MainActor
 @Observable
 final class ActiveReceiverModel {

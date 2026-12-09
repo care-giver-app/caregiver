@@ -15,7 +15,7 @@ export type Screen = {
   scope?: string;
   contains?: string[];
   exits: Exit[];
-  empty?: string;
+  empty?: string | string[]; // a list when a screen can be empty in more than one way
   failed?: string;
   open?: string[];
 };

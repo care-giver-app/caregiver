@@ -1,6 +1,6 @@
 import Foundation
 
-/// Home for one care receiver (PRD "Home"): what needs attention, what is coming up, and
+/// Home for one care receiver (spec "Home"): what needs attention, what is coming up, and
 /// one day of the timeline in the receiver's time zone. A new receiver — Team switched who
 /// Home is about — starts over on today; the same receiver again is a refresh in place.
 @MainActor
@@ -57,7 +57,7 @@ final class HomeModel {
     private var summaryGeneration = 0
     /// Bumped by each timeline read (a refresh's or a day step's), for the same reason.
     private var dayGeneration = 0
-    /// Who is on duty right now (PRD "Home"): shown only when someone is, since a team that
+    /// Who is on duty right now (spec "Home"): shown only when someone is, since a team that
     /// keeps no roster sees nothing there. Best effort — a read that fails keeps what was
     /// known rather than failing Home.
     private(set) var onDuty: [AssignmentInfo] = []

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Home (PRD "Home"; Figma section 1 · Home 436:3225): the active care
+/// Home (spec "Home"; Figma section 1 · Home 436:3225): the active care
 /// receiver with their team, what needs attention, what is coming up, and one day of the
 /// timeline. Every push goes on the one stack as a `Route`; ⊕ and the empty day's
 /// offers open Quick log through `QuickLog`. Who is on duty sits under the header when
@@ -193,7 +193,7 @@ struct HomeView: View {
     }
 
     /// Figma 436:3228: who is on duty right now, one row each since assignments can overlap.
-    /// A coordination signal only; a team that keeps no roster sees nothing (PRD "Home").
+    /// A coordination signal only; a team that keeps no roster sees nothing (spec "Home").
     @ViewBuilder
     private func onDuty(_ r: TeamReceiver) -> some View {
         if !model.onDuty.isEmpty {
