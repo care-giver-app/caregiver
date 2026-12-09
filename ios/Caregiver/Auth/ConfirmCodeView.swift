@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Confirm code — the content of the auth sheet, raised over Sign in or Sign up, or
-/// in place of Reset password (PRD "Getting into the app"; Figma 356:3244, wrong
+/// in place of Reset password (spec "Getting in"; Figma 356:3244, wrong
 /// code 356:3278, expired 356:3315). `AuthSheetView` supplies the sheet chrome.
 struct ConfirmCodeView: View {
     @Bindable var model: AuthModel

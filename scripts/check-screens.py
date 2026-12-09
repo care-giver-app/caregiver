@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Check the screen catalogues in docs/PRD.md.
+"""Check the app's screen catalogues.
 
-Every exit must name a screen that exists, every screen must be reachable, and
-no screen may be a dead end. Reads the ```yaml fences under each "#### Screens"
-heading, so the PRD stays the only document.
+Every exit must name a screen that exists, every screen must be reachable, no
+screen may be a dead end, and no screen may be defined twice. Screens live in
+docs/product/*.screens.yaml, one file per area. Areas not yet moved out of
+docs/PRD.md are still read from its ```yaml fences, and both are checked as one
+set, so an exit from one area into another is checked wherever each one lives.
 """
 import re
 import sys
 from pathlib import Path
 
-PRD = Path(__file__).resolve().parent.parent / "docs" / "PRD.md"
+ROOT = Path(__file__).resolve().parent.parent
 KINDS = {"push", "sheet", "swap", "stays", "tab", "root", "out", "back", "???"}
 # Destinations that deliberately leave the app or point outside the catalogue.
 EXTERNAL = (
@@ -43,20 +45,46 @@ def unfold(block):
     return "\n".join(out)
 
 
-def parse(text):
-    screens, current = {}, None
-    for block in re.findall(r"```yaml\n(.*?)```", text, re.S):
-        for line in unfold(block).splitlines():
-            if m := re.match(r"^- screen: (.+)$", line):
-                current = m.group(1).strip()
-                screens[current] = {"exits": [], "kind": None}
-            elif m := re.match(r"^  kind: (.+)$", line):
-                screens[current]["kind"] = m.group(1).strip()
-            elif m := re.match(r"^      to: (.+)$", line):
-                screens[current]["exits"].append(("to", m.group(1).strip()))
-            elif m := re.match(r"^      as: (.+)$", line):
-                screens[current]["exits"].append(("as", m.group(1).strip()))
+def parse(block):
+    """The screens in one block of catalogue YAML, as (name, data) pairs in order."""
+    screens = []
+    for line in unfold(block).splitlines():
+        if m := re.match(r"^- screen: (.+)$", line):
+            screens.append((value(m.group(1)), {"exits": [], "kind": None}))
+        elif not screens:
+            continue  # not a catalogue, or nothing before its first screen
+        elif m := re.match(r"^  kind: (.+)$", line):
+            screens[-1][1]["kind"] = value(m.group(1))
+        elif m := re.match(r"^      to: (.+)$", line):
+            screens[-1][1]["exits"].append(("to", value(m.group(1))))
+        elif m := re.match(r"^      as: (.+)$", line):
+            screens[-1][1]["exits"].append(("as", value(m.group(1))))
     return screens
+
+
+def value(raw):
+    """A YAML scalar's text: trimmed, with surrounding quotes removed."""
+    raw = raw.strip()
+    if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in "\"'":
+        return raw[1:-1]
+    return raw
+
+
+def prose(root):
+    """Every file the spec lives in, for counting ??? marks: the PRD, product pages and catalogues."""
+    product = root / "docs" / "product"
+    files = [root / "docs" / "PRD.md", *sorted(product.glob("*.md*")), *sorted(product.glob("*.screens.yaml"))]
+    return "".join(f.read_text() for f in files if f.exists())
+
+
+def sources(root):
+    """Each catalogue as (where it lives, its YAML text)."""
+    for path in sorted((root / "docs" / "product").glob("*.screens.yaml")):
+        yield path.relative_to(root), path.read_text()
+    prd = root / "docs" / "PRD.md"
+    if prd.exists():
+        for block in re.findall(r"```yaml\n(.*?)```", prd.read_text(), re.S):
+            yield prd.relative_to(root), block
 
 
 def resolve(dest, names):
@@ -67,10 +95,15 @@ def resolve(dest, names):
     return max(hits, key=len) if hits else None
 
 
-def main():
-    screens = parse(PRD.read_text())
+def check(root):
+    """Return (summary line, problems)."""
+    screens, where, problems, reached = {}, {}, [], set()
+    for source, block in sources(root):
+        for name, data in parse(block):
+            if name in screens:
+                problems.append(f"defined twice: {name!r} in {where[name]} and {source}")
+            screens[name], where[name] = data, source
     names = set(screens)
-    problems, reached = [], set()
 
     for name, data in screens.items():
         tos = [v for k, v in data["exits"] if k == "to"]
@@ -91,8 +124,14 @@ def main():
     for name in sorted(names - reached - entry):
         problems.append(f"unreachable: nothing exits to {name!r}")
 
-    opens = len(re.findall(r"\?\?\?", PRD.read_text()))
-    print(f"{len(screens)} screens, {sum(len([v for k,v in d['exits'] if k=='to']) for d in screens.values())} exits, {opens} open questions marked ???")
+    exits = sum(len([v for k, v in d["exits"] if k == "to"]) for d in screens.values())
+    opens = len(re.findall(r"\?\?\?", prose(root)))
+    return f"{len(screens)} screens, {exits} exits, {opens} open questions marked ???", problems
+
+
+def main():
+    summary, problems = check(ROOT)
+    print(summary)
     for problem in problems:
         print(f"  {problem}")
     return 1 if problems else 0

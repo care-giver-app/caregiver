@@ -63,7 +63,7 @@ The following were deferred (family-scale-safe today):
   caller; the public `/flags` strips `groups` so it never reveals who is targeted. Group changes reach
   a caregiver on their next token refresh (up to an hour) or sign-in. Pre-sign-in screens can't be
   targeted per user. _Trigger:_ the first feature Trevor wants to try on one person before everyone.
-- **A password reset leaves every other session signed in** — the PRD's Getting into the app says
+- **A password reset leaves every other session signed in** — the Getting in spec page says
   setting a new password ends every other session. Cognito does not do that by itself: checked on dev
   (2026-11-07), a refresh token issued before a password change still mints new tokens after it, so
   another device stays signed in until its refresh token expires. The 2b auth build clears only the

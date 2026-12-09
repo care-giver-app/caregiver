@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Join a care team — the root when a signed-in caregiver belongs to no care team
-/// (PRD "Getting into the app"; Figma 358:3354 / 358:3386 / 358:3406 / 497:218 / 497:243).
+/// (spec "Getting in"; Figma 358:3354 / 358:3386 / 358:3406 / 497:218 / 497:243).
 struct JoinCareTeamView: View {
     let account: Account
     let service: GettingInService

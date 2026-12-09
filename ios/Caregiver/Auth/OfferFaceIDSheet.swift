@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Offer Face ID — raised over Home the first time a caregiver reaches it on a
-/// device that supports it (PRD "Getting into the app"; Figma 359:3390). Reads
+/// device that supports it (spec "Getting in"; Figma 359:3390). Reads
 /// "Touch ID" on a device that has that instead.
 struct OfferFaceIDSheet: View {
     var biometryName: String = BiometricAuth.biometryName

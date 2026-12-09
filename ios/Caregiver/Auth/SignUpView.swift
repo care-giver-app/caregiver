@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Sign up (PRD "Getting into the app"; Figma 353:3209). Pushed from Landing;
+/// Sign up (spec "Getting in"; Figma 353:3209). Pushed from Landing;
 /// swaps with Sign in.
 struct SignUpView: View {
     @Bindable var model: AuthModel

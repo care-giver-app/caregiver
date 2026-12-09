@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Landing — the app before it knows who you are (PRD "Getting into the app";
+/// Landing — the app before it knows who you are (spec "Getting in";
 /// Figma 353:3192). Sign in and Create account push; contact support leaves for
 /// the mail app.
 struct AuthLandingView: View {

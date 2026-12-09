@@ -1,15 +1,22 @@
 ---
 name: prd
-description: Use when working on docs/PRD.md or docs/PRDWorkspace.md — refining a workspace idea, merging one into the PRD, writing or changing a definition or UX flow, or recording a gap or open question.
+description: Use when working on the product spec — docs/PRD.md, docs/PRDWorkspace.md, or docs/product/ (an area's .mdx page or its .screens.yaml) — refining a workspace idea, merging one into the PRD, writing or changing a definition or UX flow, or recording a gap or open question.
 ---
 
 # PRD work
 
 ## Overview
 
-Two documents, one loop. `docs/PRD.md` is the authority on what the product is — when it and the
-built app disagree, the app is what changes. `docs/PRDWorkspace.md` is the staging area where ideas
-land raw, get refined, and then leave.
+Two documents, one loop. The spec is the authority on what the product is — when it and the built
+app disagree, the app is what changes. `docs/PRDWorkspace.md` is the staging area where ideas land
+raw, get refined, and then leave.
+
+**The spec is moving.** Areas that have moved live in the docs site's Product section,
+`docs/product/<area>.mdx`, with their screens in `docs/product/<area>.screens.yaml`; their PRD
+section is only a link. Everything else is still in `docs/PRD.md`. Edit an area where it lives now,
+never both. Moved pages follow the plain style in `AGENTS.md` (what happens, then why, in separate
+sentences; no figures of speech), not the PRD's denser voice described below. A moved area's flow
+is drawn from its YAML, so it has no mermaid block to edit.
 
 **An idea moves in one direction: workspace → refined → checked against the PRD → merged → deleted
 from the workspace.** The workspace file states that last step about itself, and it is the step most

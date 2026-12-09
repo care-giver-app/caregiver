@@ -1,0 +1,43 @@
+.legend {
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.screen {
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+  margin-top: 2rem;
+  padding-top: 0.5rem;
+}
+
+.kind {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  vertical-align: middle;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.6rem;
+  background: #2f6f73;
+  color: #ffffff;
+}
+
+.head {
+  margin-bottom: 0.25rem;
+}
+
+.open {
+  background: #fdecea;
+  border-left: 3px solid #c0392b;
+  color: #7b241c;
+  padding: 0.4rem 0.75rem;
+}
+
+.map {
+  overflow-x: auto;
+}
+
+/* The site caps diagrams at the page width, which shrinks a big map until its labels are
+   unreadable. The map keeps its natural size and scrolls sideways instead. */
+.map svg {
+  max-width: none !important;
+  height: auto;
+}

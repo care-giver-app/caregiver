@@ -1,4 +1,4 @@
-# PRD: Getting into the app → Join a care team (invitations waiting for your email,
+# Spec: Getting in → Join a care team (invitations waiting for your email,
 #      each with its care team and who invited you)
 Feature: Invitations waiting for a caregiver
   A caregiver who signs up with the address they were invited at finds the
@@ -7,7 +7,7 @@ Feature: Invitations waiting for a caregiver
   Background:
     Given "Alex" has created the care team "Riverside"
 
-  # PRD: Getting into the app → Join a care team (each with its care team and who invited you)
+  # Spec: Getting in → Join a care team (each with its care team and who invited you)
   Scenario: A pending invitation shows the care team and who sent it
     Given "Alex" has invited "Sam" to "Riverside"
     Then "Sam" has a pending invitation to "Riverside" from "Alex"

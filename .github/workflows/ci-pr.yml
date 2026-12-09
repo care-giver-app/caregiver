@@ -264,6 +264,8 @@ jobs:
               - 'shared/openapi/**'
               - 'scripts/check-docs.py'
               - 'scripts/test_check_docs.py'
+              - 'scripts/check-screens.py'
+              - 'scripts/test_check_screens.py'
               - 'pnpm-lock.yaml'
               - '.github/workflows/ci-pr.yml'
       # Always runs: a PR that moves a code file the docs link to must fail here, not later.
@@ -271,6 +273,10 @@ jobs:
         run: |
           python3 -m unittest scripts/test_check_docs.py
           python3 scripts/check-docs.py
+      - name: Check the screen catalogues
+        run: |
+          python3 -m unittest scripts/test_check_screens.py
+          python3 scripts/check-screens.py
       - uses: pnpm/action-setup@v4
         if: steps.changes.outputs.docs == 'true'
       - uses: actions/setup-node@v4
