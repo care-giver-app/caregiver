@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Trackers — every tracker of the active care receiver, in three filtered views
-/// (PRD "Trackers"; Figma 369:3180 default, 369:3277 needs attention, 393:3597
+/// (spec "Trackers"; Figma 369:3180 default, 369:3277 needs attention, 393:3597
 /// paused, 369:3312 empty). Admins add trackers from Add new and the empty state's Add a
 /// tracker; Create lands on the new tracker, pushed on the one stack.
 struct TrackersView: View {
@@ -84,7 +84,7 @@ struct TrackersView: View {
             Text("Nothing is being tracked yet")
                 .font(.system(size: 20, weight: .semibold))
                 .foregroundStyle(Theme.Colors.textPrimary)
-            // A caregiver can't make one, so they're told who does (PRD "Trackers", empty).
+            // A caregiver can't make one, so they're told who does (spec "Trackers", empty).
             Text(receiver.canManage
                  ? "Create your first tracker for \(receiver.name)"
                  : HomeText.noTrackersCaregiverLine)

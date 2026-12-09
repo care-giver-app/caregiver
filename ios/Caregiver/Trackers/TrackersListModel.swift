@@ -1,6 +1,6 @@
 import Foundation
 
-/// The three views of the Trackers list (PRD "Trackers"). All three are drawn from
+/// The three views of the Trackers list (spec "Trackers"). All three are drawn from
 /// one response, so their counts agree with what each shows.
 enum TrackerListFilter: CaseIterable, Hashable, Sendable {
     case active, needsAttention, paused

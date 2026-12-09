@@ -1,4 +1,4 @@
-# PRD: Trackers → Tracker detail (its entries, newest first, holding logged, unrecorded and
+# Spec: Trackers → Tracker detail (its entries, newest first, holding logged, unrecorded and
 #      skipped together)
 Feature: A tracker's entries
   Tracker detail lists everything logged against one tracker, newest first,
@@ -11,7 +11,7 @@ Feature: A tracker's entries
     And "Sam" is already a caregiver on "Riverside"
     And "Riverside" looks after "Grandma"
 
-  # PRD: Trackers → Tracker detail (logged, unrecorded and skipped together; entries still to come
+  # Spec: Trackers → Tracker detail (logged, unrecorded and skipped together; entries still to come
   #      are not here; each entry shows when, its state, its values, and who logged or skipped it)
   Scenario: Logged, skipped and unrecorded entries together, newest first, nothing still to come
     Given "Grandma" has a tracker "Blood pressure"
@@ -31,7 +31,7 @@ Feature: A tracker's entries
       | logged     | 2 days ago  | Alex | Systolic 128 |
       | logged     | 3 days ago  | Sam  | Systolic 131 |
 
-  # PRD: Trackers → Tracker detail (a way to narrow the entries to a stretch of time)
+  # Spec: Trackers → Tracker detail (a way to narrow the entries to a stretch of time)
   # Contract: from and to are dates in the receiver's time zone, inclusive
   Scenario: Narrowing the entries to a stretch of days
     Given "Grandma" has a tracker "Walk"
@@ -43,7 +43,7 @@ Feature: A tracker's entries
       | logged | noon 3 days ago  | Sam |
       | logged | noon 4 days ago  | Sam |
 
-  # PRD: Trackers → Tracker detail (the most recent stretch first, loading more as a caregiver scrolls)
+  # Spec: Trackers → Tracker detail (the most recent stretch first, loading more as a caregiver scrolls)
   Scenario: The entries load a page at a time until the end
     Given "Grandma" has a tracker "Walk"
     And "Sam" logged "Walk" at noon on each of the last 5 days

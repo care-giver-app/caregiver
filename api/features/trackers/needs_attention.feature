@@ -1,4 +1,4 @@
-# PRD: Trackers → Tracker detail (what is wrong right now, only when something is)
+# Spec: Trackers → Tracker detail (what is wrong right now, only when something is)
 # PRD: Home (what needs attention: care gone unrecorded, a reading outside its range,
 #      a tracker past its gap)
 Feature: What needs attention on a tracker
@@ -65,7 +65,7 @@ Feature: What needs attention on a tracker
     And nothing about it needs attention
 
   # Spec: Definitions → Threshold (a tracker that has never been logged counts from the day it was created)
-  # PRD: Trackers → Tracker detail (for a gap alert, how long it has gone unlogged against how
+  # Spec: Trackers → Tracker detail (for a gap alert, how long it has gone unlogged against how
   #      long the team said was acceptable)
   Scenario: A gap on a tracker never logged counts from when it was created
     Given "Grandma" has a tracker "Shower"

@@ -1,4 +1,4 @@
-# PRD: Trackers → Trackers (every tracker belonging to the active care receiver)
+# Spec: Trackers → Trackers (every tracker belonging to the active care receiver)
 Feature: The Trackers list
   Trackers lists every tracker a care receiver has, active and paused,
   alphabetically. Each row says how long it has been since anything was
@@ -10,7 +10,7 @@ Feature: The Trackers list
     And "Sam" is already a caregiver on "Riverside"
     And "Riverside" looks after "Grandma"
 
-  # PRD: Trackers → Trackers (the trackers in the chosen view, alphabetical and staying there;
+  # Spec: Trackers → Trackers (the trackers in the chosen view, alphabetical and staying there;
   #      all three filters — active, needs attention, paused — drawn from every tracker)
   # Contract: GET /v1/receivers/{receiverId}/trackers lists active and paused trackers, sorted by name
   Scenario: Every tracker is listed alphabetically, paused ones included
@@ -23,7 +23,7 @@ Feature: The Trackers list
     Then the answer is 200
     And the trackers listed are "Blood pressure", "medication", "Shower" and "Zinc"
 
-  # PRD: Trackers → Trackers (each row: how long it has been since anything was logged
+  # Spec: Trackers → Trackers (each row: how long it has been since anything was logged
   #      against it, or that nothing ever has been)
   Scenario: A row says when the tracker was last logged, or that it never has been
     Given "Grandma" has a tracker "Shower"
@@ -35,7 +35,7 @@ Feature: The Trackers list
     And the row for "Walk" says it was last logged 3 hours ago
     And the row for "Shower" says it has never been logged
 
-  # PRD: Trackers → Trackers (a paused tracker's row says when it was paused instead)
+  # Spec: Trackers → Trackers (a paused tracker's row says when it was paused instead)
   Scenario: A paused tracker's row says when it was paused
     Given "Grandma" has a tracker "Zinc"
     And "Zinc" was paused 2 days ago
@@ -43,8 +43,8 @@ Feature: The Trackers list
     Then the answer is 200
     And the row for "Zinc" says it was paused 2 days ago
 
-  # PRD: Trackers → Trackers (a row that needs attention says only that)
-  # PRD: Trackers (a paused tracker is never among those in trouble, because its thresholds have stopped)
+  # Spec: Trackers → Trackers (a row that needs attention says only that)
+  # Spec: Trackers (a paused tracker is never among those in trouble, because its thresholds have stopped)
   Scenario: A row needing attention says so, and a paused tracker never does
     Given "Grandma" has a tracker "Medication"
     And "Medication" was due 2 hours ago and nobody has logged it
@@ -60,7 +60,7 @@ Feature: The Trackers list
     And the row for "Shower" does not say it needs attention
     And the row for "Zinc" does not say it needs attention
 
-  # PRD: Trackers (admins add trackers; every caregiver reads the list)
+  # Spec: Trackers (admins add trackers; every caregiver reads the list)
   # Spec: Definitions → Care team (every care receiver, tracker, and entry belongs to exactly one care team)
   # Contract: GET /v1/receivers/{receiverId}/trackers answers 403 to a caller not on the team
   Scenario Outline: <who> reading the list

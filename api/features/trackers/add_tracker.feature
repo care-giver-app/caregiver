@@ -1,4 +1,4 @@
-# PRD: Trackers → Add tracker (a new tracker for the active care receiver; admins only)
+# Spec: Trackers → Add tracker (a new tracker for the active care receiver; admins only)
 # Spec: Definitions → Tracker template
 Feature: Adding a tracker
   An admin adds a tracker by starting from a template and changing anything it
@@ -19,7 +19,7 @@ Feature: Adding a tracker
     And the "Shower" template collects nothing
     And the "Medication" template collects nothing
 
-  # PRD: Trackers → Add tracker (exit: Create → Tracker detail, on the tracker just made)
+  # Spec: Trackers → Add tracker (exit: Create → Tracker detail, on the tracker just made)
   # Spec: Definitions → Tracker template (Weight arrives already knowing it is a number in pounds
   #      with a range around it)
   Scenario: An admin creates a tracker from a template and lands on it
@@ -33,7 +33,7 @@ Feature: Adding a tracker
     When "Sam" opens the trackers of "Grandma"
     Then the trackers listed are "Weight"
 
-  # PRD: Trackers (a field the template brought can be dropped before the tracker is created)
+  # Spec: Trackers (a field the template brought can be dropped before the tracker is created)
   # Spec: Definitions → Tracker template (everything it brought can be changed before the tracker is created)
   Scenario: A field the template brought is dropped before creating
     When "Alex" adds a tracker to "Grandma" from the "Doctor Appointment" template without its "Specialty" field
@@ -50,7 +50,7 @@ Feature: Adding a tracker
     And nothing about it needs attention
 
   # Spec: Definitions → Admin (admins manage the team's trackers)
-  # PRD: Trackers → Trackers (Add new, in the header — admins only)
+  # Spec: Trackers → Trackers (Add new, in the header — admins only)
   Scenario: A caregiver cannot add a tracker
     When "Sam" adds a tracker to "Grandma" from the "Weight" template
     Then the answer is 403
