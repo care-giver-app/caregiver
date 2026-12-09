@@ -490,6 +490,7 @@ final class QuickLogModelTests: XCTestCase {
         XCTAssertEqual(m.results.map(\.title), ["Medication", "Blood pressure", "Blood pressure",
                                                 QuickLogText.journalNote])
         XCTAssertEqual(m.outcome, QuickLogModel.Outcome(receiverID: "r1", planning: false, latestDay: Q.today, savedAny: true))
+        XCTAssertTrue(m.closesItself, "every item saved: nothing is left to act on")
     }
 
     func testAnEarlierTimeIsSentForEveryItem() async {
@@ -571,6 +572,7 @@ final class QuickLogModelTests: XCTestCase {
         ])
         XCTAssertTrue(m.results[2].saved)
         XCTAssertEqual(m.outcome?.savedAny, true)
+        XCTAssertFalse(m.closesItself, "a failed or refused line stays to be read")
     }
 
     func testA409OnAPausedTrackerSaysSo() async {
@@ -607,6 +609,7 @@ final class QuickLogModelTests: XCTestCase {
     func testOutcomeIsNilUntilTheResult() async {
         let m = await loaded()
         XCTAssertNil(m.outcome)
+        XCTAssertFalse(m.closesItself)
     }
 
     // MARK: Retry (Figma 448:4570)
@@ -620,10 +623,12 @@ final class QuickLogModelTests: XCTestCase {
         await m.advance()
         XCTAssertTrue(m.results[0].retryable)
         XCTAssertEqual(m.outcome?.savedAny, false)
+        XCTAssertFalse(m.closesItself)
 
         writes.failures = [:]
         await m.retry(.journalNote)
         XCTAssertTrue(m.results[0].saved)
+        XCTAssertTrue(m.closesItself, "the retry left every item saved")
         XCTAssertEqual(m.outcome?.savedAny, true)
         XCTAssertEqual(writes.writes.count, 2)
         XCTAssertEqual(m.retrying, [])

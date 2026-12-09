@@ -18,6 +18,8 @@ struct TeamTab: View {
     let service: TeamService
     /// The care receiver Home is about, marked Active on their row.
     let activeReceiverID: String?
+    /// Changes when Team is tapped while it is showing.
+    var backToFirstScreen = 0
     let onSwitch: (TeamReceiver) -> Void
     let onAdded: (TeamReceiver) -> Void
 
@@ -48,6 +50,8 @@ struct TeamTab: View {
                 .strideTabBarClearance()
                 .toolbar(.hidden, for: .tabBar)
         }
+        // Team tapped while showing: back to its first screen (spec "Tapping the tab you are on").
+        .onChange(of: backToFirstScreen) { _, _ in path = [] }
     }
 }
 

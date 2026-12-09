@@ -54,6 +54,8 @@ flowchart TD
    Face ID after a password sign-in.
 4. **[`TabShell.swift`](https://github.com/care-giver-app/caregiver/blob/main/ios/Caregiver/Home/TabShell.swift)**
    is the signed-in app: the tab bar (Home, Insights placeholder, Team, Settings) and the ⊕ button.
+   Tapping the tab already showing empties that tab's navigation stack: Home's path lives in
+   TabShell, and Team and Settings empty their own when TabShell bumps a counter it passes them.
    It owns the models shared across tabs, such as the active care receiver, and publishes app-wide
    actions through the environment:
 

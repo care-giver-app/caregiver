@@ -17,6 +17,8 @@ enum SettingsSheet: String, Identifiable {
 /// screens it pushes. `onSignOut` lands on Landing; `onTeamNotifications` switches to Team.
 struct SettingsTab: View {
     let model: SettingsModel
+    /// Changes when Settings is tapped while it is showing.
+    var backToFirstScreen = 0
     let onSignOut: () async -> Void
     let onTeamNotifications: () -> Void
 
@@ -45,6 +47,8 @@ struct SettingsTab: View {
                 .strideTabBarClearance()
                 .toolbar(.hidden, for: .tabBar)
         }
+        // Settings tapped while showing: back to its first screen (spec "Tapping the tab you are on").
+        .onChange(of: backToFirstScreen) { _, _ in path = [] }
     }
 }
 

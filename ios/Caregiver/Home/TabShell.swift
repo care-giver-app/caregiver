@@ -19,6 +19,10 @@ struct TabShell: View {
     @Binding var path: [Route]
 
     @State private var selectedTab: StrideTab = .home
+    /// Bumped when the tab showing is tapped again; Team and Settings own their stacks and
+    /// empty them when theirs changes (spec "Tapping the tab you are on").
+    @State private var teamBackToFirst = 0
+    @State private var settingsBackToFirst = 0
     @State private var quickLog = QuickLogPresenter()
     /// Edits and deletes on Entry detail and Journal note, which Home reflects.
     @State private var homeWrites = HomeWriteLog()
@@ -71,7 +75,19 @@ struct TabShell: View {
 
     /// The tab bar. See `StrideTabBar.reservedHeight` for why it is an overlay.
     private var tabBar: some View {
-        StrideTabBar(selection: $selectedTab) { quickLog.open(.pick, receiver: receiver.active?.receiver) }
+        StrideTabBar(selection: $selectedTab, onBackToFirstScreen: backToFirstScreen) {
+            quickLog.open(.pick, receiver: receiver.active?.receiver)
+        }
+    }
+
+    /// The tab showing was tapped again: back to its first screen. Insights has only one.
+    private func backToFirstScreen(_ tab: StrideTab) {
+        switch tab {
+        case .home: path = []
+        case .team: teamBackToFirst += 1
+        case .settings: settingsBackToFirst += 1
+        case .insights: break
+        }
     }
 
     var body: some View {
@@ -106,12 +122,12 @@ struct TabShell: View {
             .tag(StrideTab.insights)
 
             TeamTab(model: teamList, service: team, activeReceiverID: receiver.active?.receiver.id,
-                      onSwitch: switchTo, onAdded: pick)
+                      backToFirstScreen: teamBackToFirst, onSwitch: switchTo, onAdded: pick)
                 .environment(\.receiverChanged, receiverChanged)
                 .tag(StrideTab.team)
 
             // Team notification settings lives with each team: Notifications' row goes to Team.
-            SettingsTab(model: settings, onSignOut: onSignOut,
+            SettingsTab(model: settings, backToFirstScreen: settingsBackToFirst, onSignOut: onSignOut,
                           onTeamNotifications: { selectedTab = .team })
                 .tag(StrideTab.settings)
         }

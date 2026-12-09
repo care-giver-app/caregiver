@@ -294,7 +294,8 @@
     - a picked occurrence's step offers Log it or Skip, with a note either way, so one run can cover
       an evening where two doses were given and one was held back
     - a result reporting each item, because some may save while others do not. An item that failed
-      to send can be sent again from the result
+      to send can be sent again from the result. When every item saved, the result closes itself
+      after a moment, the same as Done
     - Add a tracker, for admins only, offered whatever else the picker holds
   exits:
     - action: Done, after a logging run
