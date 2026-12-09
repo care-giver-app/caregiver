@@ -1,0 +1,243 @@
+# The Getting in screens. The page product/getting-in.mdx draws its diagrams from this file, and
+# scripts/check-screens.py checks it. The fields are described on product/index.md.
+
+- screen: Landing
+  kind: push
+  scope: >
+    Nobody yet. The app does not know who you are. Landing shows only when there is no valid
+    session; a returning caregiver with a valid session never sees it.
+  contains:
+    - the brand and tagline
+    - Sign in
+    - Create account
+    - contact support, with support@caretosher.com shown as text
+  exits:
+    - action: Sign in
+      to: Sign in
+      as: push
+    - action: Create account
+      to: Sign up
+      as: push
+    - action: contact support
+      to: the mail app, addressed to support@caretosher.com
+      as: out
+
+- screen: Sign in
+  kind: push
+  scope: Nobody yet. No caregiver is known.
+  contains:
+    - email, filled in by Remember me
+    - password
+    - Remember me
+    - Face ID, when the device has it and credentials are stored
+    - Forgot password?
+    - Create account
+  exits:
+    - action: Sign in, or Face ID
+      when: right password, on a care team
+      to: Home
+      as: root
+    - action: Sign in, or Face ID
+      when: right password, on no care team
+      to: Join a care team
+      as: root
+    - action: Sign in
+      when: wrong password, or no account for the address
+      to: Sign in, saying only that the credentials are incorrect
+      as: stays
+    - action: Sign in
+      when: right password, account never confirmed
+      to: Confirm code, with a fresh code sent
+      as: sheet
+    - action: Sign in
+      when: five attempts have failed
+      to: Sign in, locked for a few minutes, saying so and to try again shortly
+      as: stays
+    - action: Forgot password?
+      to: Reset password
+      as: sheet
+    - action: Create account
+      to: Sign up
+      as: swap
+
+- screen: Sign up
+  kind: push
+  scope: Nobody yet. No caregiver is known.
+  contains:
+    - first and last name
+    - email
+    - password
+    - confirm password
+    - the terms and privacy policy
+    - Sign in
+  exits:
+    - action: Create account
+      to: Confirm code
+      as: sheet
+    - action: Create account
+      when: >
+        the address already has an account, either confirmed or not made with the password just
+        typed
+      to: Sign in, with the address filled in, saying it already has an account
+      as: swap
+    - action: Create account
+      when: the address has a never-confirmed account made with the password just typed
+      to: >
+        Confirm code, with a fresh code sent. Confirming gives the account the name just typed
+      as: sheet
+    - action: Terms
+      to: the terms, on the web
+      as: out
+    - action: Privacy policy
+      to: the privacy policy, on the web
+      as: out
+    - action: Sign in
+      to: Sign in
+      as: swap
+
+- screen: Confirm code
+  kind: sheet
+  scope: >
+    The address being confirmed. It opens over Sign in or Sign up, or in place of Reset password
+    when the account was never confirmed. Dismissing it returns to the screen underneath.
+  contains:
+    - the 6-digit code sent to your email
+    - the address it was sent to
+    - Resend, available again sixty seconds after the last code was sent
+  exits:
+    - action: Confirm
+      when: opened over Sign in or Sign up, on a care team
+      to: Home
+      as: root
+    - action: Confirm
+      when: opened over Sign in or Sign up, on no care team
+      to: Join a care team
+      as: root
+    - action: Confirm
+      when: opened in place of Reset password
+      to: >
+        Reset password, asking for the code and a new password, with a reset code sent
+      as: swap
+    - action: Confirm
+      when: the code is wrong
+      to: Confirm code, saying the code is wrong
+      as: stays
+    - action: Confirm
+      when: the code has expired
+      to: Confirm code, saying the code has expired and to ask for another
+      as: stays
+    - action: Resend
+      to: Confirm code, with a new code sent and the previous one thrown away
+      as: stays
+    - action: dismiss
+      to: the screen that raised it
+      as: back
+
+- screen: Reset password
+  kind: sheet
+  scope: >
+    One email address. It opens over Sign in, and ends there. It also comes back after Confirm
+    code, once a never-confirmed account is confirmed. It changes in place instead of opening new
+    screens: first the address, then the code and a new password.
+  contains:
+    - email address
+    - then, in place, the code sent to it and a new password
+    - a way back to the address
+  exits:
+    - action: Send me a code
+      to: >
+        Reset password, now asking for the code and a new password, saying only that a code is on
+        its way if an account exists for the address
+      as: stays
+    - action: Send me a code
+      when: the address has a never-confirmed account
+      to: Confirm code, with a confirmation code sent instead
+      as: swap
+    - action: back to the address
+      to: Reset password, throwing away the code already sent
+      as: stays
+    - action: Set new password
+      when: the code is not right, whether wrong or expired
+      to: Reset password, saying only that the code is not right
+      as: stays
+    - action: Set new password
+      to: >
+        Sign in, not signed in, with every other session ended and stored credentials cleared
+      as: back
+    - action: dismiss
+      to: Sign in
+      as: back
+
+- screen: Join a care team
+  kind: push
+  scope: The signed-in caregiver, when they belong to no care team.
+  contains:
+    - invitations waiting for your email, each with its care team and who invited you
+    - paste an invite code
+    - create a team instead
+    - Sign out
+  exits:
+    - action: Accept an invitation
+      to: Home
+      as: root
+    - action: paste a valid invite code
+      to: Home
+      as: root
+    - action: paste a code
+      when: the code is invalid, expired, or already used
+      to: Join a care team, saying only that the code is no longer valid
+      as: stays
+    - action: Create a team instead
+      to: Create your first care team
+      as: push
+    - action: Accept an invitation
+      when: it expired or was used after the list loaded
+      to: >
+        Join a care team, saying only that the invitation is no longer valid, with the list loaded
+        again
+      as: stays
+    - action: accept or paste a code
+      when: the caregiver joined that care team after the screen opened
+      to: Home
+      as: root
+    - action: Try again
+      when: the invitations could not be loaded
+      to: Join a care team, loading them again
+      as: stays
+    - action: Sign out
+      to: Sign out?
+      as: sheet
+  empty: >
+    No invitations are waiting. The screen shows the invite-code field and the offer to create a
+    team.
+  failed: >
+    The invitations could not be loaded. The screen says so and offers Try again. Pasting a code
+    still works.
+
+- screen: Create your first care team
+  kind: push
+  scope: The signed-in caregiver, when they belong to no care team.
+  contains:
+    - a welcome
+    - care team name
+  exits:
+    - action: Create team
+      to: Team, with the new team on the list and no care receiver yet
+      as: root
+
+- screen: Offer Face ID
+  kind: sheet
+  scope: >
+    This device. It opens over Home the first time a caregiver reaches Home on a device that
+    supports Face ID, and never again. After that, Face ID is a switch in Settings.
+  contains:
+    - what Face ID will do
+    - Enable
+    - Not now
+  exits:
+    - action: Enable
+      to: Home, with the credentials stored
+      as: back
+    - action: Not now
+      to: Home
+      as: back

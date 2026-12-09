@@ -1,0 +1,227 @@
+---
+title: Getting in
+sidebar_position: 2
+description: Everything before Home — creating an account, signing in, and landing in the right place.
+---
+
+import Screens from '@site/src/components/Screens';
+
+# Getting in
+
+This area covers everything before Home. It is how a caregiver creates an account, signs back in,
+and lands in the right place once the app knows who they are.
+
+Words like _care team_ and _care receiver_ are defined in the
+[PRD's Definitions](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md#definitions)
+until that page moves here.
+
+## Where a caregiver lands
+
+Signed in is not a screen. When a caregiver signs in, the app loads who they are and which care
+teams they belong to. That decides where they land:
+
+- A caregiver on a care team lands on Home.
+- A caregiver on no care team lands on Join a care team.
+
+The app runs the same check when it launches. A returning caregiver whose session is still valid
+goes straight to Home and never sees Landing.
+
+## Signing in
+
+Landing is only a starting point. After it, a caregiver moves between Sign in and Sign up directly
+instead of going back to Landing. So those two screens replace each other instead of stacking.
+
+Confirm code and Reset password are sheets over the screen that opened them, so the form
+underneath is never lost. Reset password changes in place instead of opening new screens. It asks
+for an email address first, then for a code and a new password. When the reset is done, the
+caregiver is back on Sign in. A reset does not sign them in.
+
+### Contact support
+
+Landing offers a way to contact support. It is the one way out of the app that does not need an
+account.
+
+It shows the address, support@caretosher.com, as text, not only as a button. On a device with no
+mail app set up, the button does nothing. The caregiver most likely to tap it is one who is locked
+out and already thinks the app is broken. They need to be able to read the address.
+
+### A failed sign in
+
+A wrong password and an address with no account get the same message: the credentials are
+incorrect. If the two messages were different, anyone could find out which email addresses have an
+account on a care app. The app should not confirm to a stranger that a family uses it.
+
+One case is different. An account that was created but never confirmed goes to Confirm code, and
+the app sends a fresh code. This only happens after the caregiver types the right password. The app
+reveals that the account exists only once the caregiver has proved it is theirs. Revealing it from
+the address alone would undo the identical message above.
+
+### Locking after failed attempts
+
+After five failed attempts, the account locks for a short time. Each failure after that makes the
+lock longer, up to about fifteen minutes. The lock clears on its own. A family should never need
+anyone's help to get back into their account.
+
+The lock is on the account, not the device. A device lock could be escaped by reinstalling the app.
+It would also lock out a whole family sharing one iPad.
+
+While the account is locked, the screen says it is locked and to try again in a few minutes. It
+does not repeat that the credentials are incorrect. A caregiver who sees the same message six times
+cannot tell why the sixth attempt was different.
+
+The screen does not say when the account unlocks. The unlock time depends on earlier attempts, so
+the app could show a wrong time. Showing no time is better than showing a wrong one.
+
+Forgot password stays available while the account is locked. Resetting a password does not depend
+on remembering anything.
+
+### Codes the app emails
+
+A code that confirms a new account lasts one day. Confirming is the step a new caregiver is most
+likely to leave halfway, for example when the email arrives while they are making dinner. A code
+that still works the next morning lets them finish signing up instead of starting over.
+
+A code that resets a password lasts one hour. Someone asking for a reset is already stuck. An hour
+is long enough to find the email, and short enough that an unfinished reset does not stay usable.
+
+Asking for codes and entering codes are each limited to a handful of tries an hour. This stops
+Resend and Sign up from being used to guess codes.
+
+Resend is available again sixty seconds after the last code was sent. A caregiver who taps it twice
+does not replace their first code before it arrives. Sixty seconds is also short enough that
+someone whose first email went to spam is not kept waiting.
+
+### Resetting a password
+
+Reset password is the way back in, whatever went wrong.
+
+It gives every address the same answer: if an account exists, a code is on its way. A different
+answer would let anyone find out which addresses have accounts, which is what Sign in refuses to
+reveal.
+
+An account that was created but never confirmed cannot have its password reset. Instead, the app
+sends a confirmation code and the caregiver lands on Confirm code. Confirming that code does not
+sign them in, because they came here not knowing their password. The reset carries on instead: the
+app sends a reset code, and Reset password comes back asking for the code and a new password. It
+ends at Sign in like any other reset. This takes two steps instead of one, but it always leads
+somewhere.
+
+This path reveals that an unfinished signup exists for the address. That is accepted on purpose. It
+only reveals signups nobody finished, not accounts somebody holds, and Sign up already reveals the
+same thing about the same address.
+
+Reset password gives the same answer to every code that is not right, whether it is wrong or
+expired. If the two read differently, someone who was never sent a code could tell them apart. That
+would undo the same-answer rule for unknown addresses.
+
+Confirm code does say which it was. A caregiver only reaches Confirm code after the app has shown
+that the account exists, so there is nothing left to hide. Being told the code expired tells them to
+ask for a new one instead of retyping the same six digits.
+
+A caregiver who mistyped their address can go back to it. The code already sent is thrown away, and
+entering the corrected address sends a new one. Otherwise they could wait at the code field for a
+code that went to the wrong address.
+
+### After a new password
+
+Setting a new password ends every other session and clears the credentials stored for Face ID.
+
+A device still holding the old password finds it rejected. The device clears its copy and asks the
+caregiver to sign in. Once they have, it offers Face ID again. This way Face ID stops working in a
+way the caregiver can see, instead of failing silently.
+
+The same happens when a caregiver changes their password from Settings. There, the device that made
+the change stays signed in. Signing someone out of the app they are using does not make anything
+safer.
+
+A reset ends at Sign in instead of signing the caregiver in. The reset has just ended every
+session, and starting a new one at the same moment would undo that.
+
+## Signing up
+
+Confirming the code signs the new caregiver in without asking for the password again. Signing up
+ends in the same place as signing in. A caregiver who turns out to already have an account goes to
+Sign in through the link on Sign up, not back through Landing.
+
+### An address that already has an account
+
+What happens depends on the account and on the password typed.
+
+If the account was never confirmed and the password matches the one it was created with, the
+caregiver goes to Confirm code and the app sends a fresh code. Finishing the signup is what they
+were trying to do. Confirming signs them in, and the account takes the name they just typed,
+because that is the signup they meant to finish.
+
+Every other address with an account goes to Sign in with the address filled in. The screen says the
+address already has an account. This includes a confirmed account even when the password is right.
+Otherwise a caregiver who just typed their name would think they had made a new account, and the
+name would be quietly ignored.
+
+Without the right password, a confirmed account and an unfinished one look the same. This is for
+the same reason Sign in does not reveal which addresses have accounts. The unfinished account is not
+stuck: the right password on Sign in finds it, and so does Forgot password. If Sign up only said the
+address was taken, the caregiver would be left on the one screen that cannot help them.
+
+## Signed in with no care team
+
+Join a care team is where a caregiver with no team lands. They can accept an invitation sent to
+their email, or paste an invite code. Creating a team is offered too, as another option instead of
+the only one.
+
+### Codes that do not work
+
+Every code the app will not take gets the same answer: it is no longer valid. That covers invalid,
+expired and already used codes. Only the app can tell them apart, and the caregiver does the same
+thing in every case: ask whoever invited them for a new code. The Team tab answers a pasted code
+the same way, for the same reason.
+
+### Invitations that change while the screen is open
+
+An invitation can expire or be used while the screen is open. Accepting it then says it is no
+longer valid, the same as a pasted code. The app loads the list again, so the dead row is not left
+there to be tapped twice.
+
+A caregiver can join a team somewhere else while this screen is open, for example on another
+device. Accepting an invitation or pasting a code for that team is not an error. The app runs the
+sign-in check again and lands them on Home, because they now belong to a team.
+
+If the invitations cannot be loaded, the screen says so and offers Try again. It does not show an
+empty list. An empty list would tell the caregiver that nobody invited them, while an invitation
+might be waiting. Pasting a code still works, because it does not need the list.
+
+### Signing out
+
+Join a care team offers Sign out, with the same confirmation Settings uses. A caregiver with no team
+cannot reach any other screen. Without Sign out here, someone signed in to the wrong account could
+only get back to Landing by deleting the app.
+
+### Creating the first team
+
+Creating a team lands on Team, not Home. A new team has no care receiver yet. Home would open on an
+empty state about something the caregiver has not had a chance to do. Team shows the new team, and
+it is where Add care receiver offers the first one.
+
+This does not change where anyone else lands. A caregiver who already belongs to a team still lands
+on Home.
+
+## Remember me and Face ID
+
+These two have no screen of their own.
+
+**Remember me** stores only the email address. On the next launch, Sign in fills it in.
+
+**Face ID** is offered once, in a sheet, the first time a caregiver reaches Home on a device that
+supports it. If they turn it on, their credentials are stored in the device keychain. After that,
+the Face ID prompt comes up by itself whenever a session ends on its own. It never comes up after a
+caregiver signs out on purpose, because signing out means they want out.
+
+## Screens
+
+<Screens area="getting-in" />
+
+## Gaps {#gaps}
+
+- **Team does not say what a team with no care receivers looks like.** Creating a team lands on
+  Team, and Team offers Add care receiver to an admin. Nothing describes how a team's row looks with
+  no receivers under it. This flow is the first to reach that state, so it decides what a new
+  caregiver sees first.

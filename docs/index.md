@@ -14,6 +14,8 @@ way. It describes the shape of the code and points into it; it does not document
 
 ## Sections
 
+- **[Product](./product/index.md)**: what the app should do, one page per area, with a diagram of
+  every screen.
 - **[Architecture](./architecture/index.md)**: the system as a whole, then one page per piece: the
   API, the iOS app, the infrastructure, the shared contract, the generator and the website.
 - **[API](./api/index.md)**: the `/v1` API, and a reference for every endpoint and model, drawn from
@@ -23,9 +25,9 @@ way. It describes the shape of the code and points into it; it does not document
 
 ## The product spec
 
-What the app should do still lives in
-[`docs/PRD.md`](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md). It moves into
-this site one area at a time ([ADR 0014](./decisions/0014-docs-site-replaces-prd.md)).
+The product spec is moving into the [Product](./product/index.md) section one area at a time
+([ADR 0014](./decisions/0014-docs-site-replaces-prd.md)). Areas that have not moved yet are still in
+[`docs/PRD.md`](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md).
 
 ## Keeping it current
 

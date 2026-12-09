@@ -53,6 +53,12 @@ class CheckDocsTests(unittest.TestCase):
         self.page("Pinned to testcontainers-go@v0.35.0 and react@18.3.1.\n")
         self.assertEqual(check_docs.check(self.root), [])
 
+    def test_screen_catalogue_is_checked(self):
+        self.page("- screen: Landing\n  contains:\n    - someone@gmail.com\n", name="product/x.screens.yaml")
+        findings = check_docs.check(self.root)
+        self.assertEqual(len(findings), 1)
+        self.assertIn("someone@gmail.com", findings[0])
+
     def test_prd_files_skipped(self):
         self.page("someone@gmail.com 123456789012\n", name="PRD.md")
         self.page("someone@gmail.com\n", name="PRDWorkspace.md")

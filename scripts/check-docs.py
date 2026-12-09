@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check the docs site's pages under docs/.
 
-The site is public, and it links into the code. This fails when a page links to
+The site is public, and it links into the code. Pages include the screen
+catalogues (*.screens.yaml) the product pages draw their diagrams from. This fails when a page links to
 a repo file that no longer exists, or when something that looks like an AWS
 account ID or a personal email address lands on a page.
 """
@@ -18,7 +19,8 @@ SKIP_DIRS = {"node_modules", "build", ".docusaurus"}
 
 
 def pages(root: Path):
-    for path in sorted((root / "docs").rglob("*.md*")):
+    files = [*(root / "docs").rglob("*.md*"), *(root / "docs").rglob("*.screens.yaml")]
+    for path in sorted(files):
         rel = path.relative_to(root / "docs")
         if path.name in SKIP_FILES or SKIP_DIRS.intersection(rel.parts):
             continue

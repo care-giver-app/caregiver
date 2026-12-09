@@ -22,19 +22,20 @@ const config: Config = {
     hooks: { onBrokenMarkdownLinks: 'throw' },
   },
   themes: ['@docusaurus/theme-mermaid'],
-  plugins: ['./src/plugins/server-debug-stub.js'],
+  plugins: ['./src/plugins/server-debug-stub.js', './src/plugins/screens.js'],
 
   presets: [
     [
       'classic',
       {
         docs: {
-          // The site is built straight from docs/. The PRD and its workspace stay out of it until
-          // they move in (ADR 0014).
+          // The site is built straight from docs/. The product spec is moving out of PRD.md into
+          // product/ one area at a time; PRD.md and its workspace stay out of the site (ADR 0014).
           path: '.',
           routeBasePath: '/',
           include: [
             'index.md',
+            'product/**/*.{md,mdx}',
             'architecture/**/*.{md,mdx}',
             'api/**/*.{md,mdx}',
             'support/**/*.{md,mdx}',
@@ -64,6 +65,7 @@ const config: Config = {
     navbar: {
       title: 'CareToSher',
       items: [
+        { type: 'docSidebar', sidebarId: 'product', label: 'Product', position: 'left' },
         { type: 'docSidebar', sidebarId: 'architecture', label: 'Architecture', position: 'left' },
         { type: 'docSidebar', sidebarId: 'api', label: 'API', position: 'left' },
         { type: 'docSidebar', sidebarId: 'support', label: 'Support', position: 'left' },

@@ -28,6 +28,13 @@ diagrams, and describes the shape of each piece rather than every function.
 - The **product spec** moves out of `docs/PRD.md` into the site one area at a time. Each area's
   screens move to data files that draw its screen map and still feed `scripts/check-screens.py`.
   `docs/PRD.md` is deleted when the last area has moved.
+- **How a moved area looks** (decided 2026-12-09). The Product section, `docs/product/`, has an
+  overview page and one page per area. An area page is plain prose under a heading per topic, then
+  its screens, then its gaps. The screens are drawn from `<area>.screens.yaml` at build time by a
+  small component: first a map of the whole area, then a section per screen with its own diagram of
+  every exit. Drawing them at build time means nothing generated is committed, so a page cannot
+  drift from its YAML. The prose is rewritten plainly as it moves, and each move's pull request
+  lists every rule from the old text and where it landed.
 - Freshness is kept by review: a PR that changes behavior updates the matching page
   (`AGENTS.md`). `scripts/check-docs.py` fails CI when a page links to code that no longer exists, or
   when private data lands on a page.

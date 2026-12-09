@@ -14,11 +14,18 @@ The app is being reshaped, one area at a time, to match `docs/PRD.md`.
 
 ## How we work
 
-**`docs/PRD.md` is the only document that describes the product.** When it and the app disagree, the
-app is what changes. There are no other specs. The ones that existed were deleted rather than
-maintained, because a document nobody can keep current lies with authority. Do not create new ones.
-`docs/PRDWorkspace.md` stages raw ideas until they are merged into the PRD. **Use the `prd` skill**
-(`.claude/skills/prd/`) whenever you touch either.
+**The product spec is the only document that describes the product.** It is moving from
+`docs/PRD.md` into the docs site's Product section, `docs/product/`, one area at a time (ADR 0014).
+An area that has moved lives only on its page there, and its PRD section is a link to it. Together
+they are the spec. When the spec and the app disagree, the app is what changes. There are no other
+specs. The ones that existed were deleted rather than maintained, because nobody kept them current
+and they still read as authoritative. Do not create new ones. `docs/PRDWorkspace.md` stages raw
+ideas until they are merged into the spec. **Use the `prd` skill** (`.claude/skills/prd/`) whenever
+you touch any of them.
+
+**Product pages are written plainly.** Say what happens, then why, in separate sentences. No figures
+of speech or one-liners; state the reason literally. Name who acts (the app, the screen, a
+caregiver, an admin). One idea per sentence, short paragraphs, a heading per topic.
 
 Work moves through gates. **Never begin a gate before the one before it is approved.**
 
@@ -51,9 +58,10 @@ gap)` in its catalog entry and a bullet in that flow's _Gaps in this flow_. Gues
 - **Figma review needs no screenshots.** Give Trevor the file key, page, section, and node IDs; he
   reviews in Figma and approves in chat.
 - **Never implement past the current gate**, however obvious the next step looks.
-- **Run `python3 scripts/check-screens.py` after touching a screen catalogue.** It reads the
-  ```yaml fences in `docs/PRD.md` and fails on an exit naming a screen that does not exist, a screen
-  nothing reaches, or a screen with no way out.
+- **Run `python3 scripts/check-screens.py` after touching a screen catalogue.** It reads
+  `docs/product/*.screens.yaml` and the ```yaml fences left in `docs/PRD.md` as one set, and fails on
+  an exit naming a screen that does not exist, a screen nothing reaches, a screen with no way out,
+  or a screen described twice. CI runs it.
 - **Branch off `main`, open PRs, never merge.** Trevor merges — merging to `main` deploys to prod,
   where his family is.
 - **Docs move with the code.** A PR that changes behavior, an endpoint, a screen, the
@@ -87,7 +95,8 @@ awaiting approval · `approved` merged to `main`.
 
 | Path                                      | What                                                                                              |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `docs/PRD.md`                             | **The product.** The only document describing what is being built.                                |
+| `docs/product/`                           | **The product.** One page per area, each with its `<area>.screens.yaml` screen catalogue.         |
+| `docs/PRD.md`                             | The areas of the product not yet moved into `docs/product/`.                                      |
 | `docs/PRDWorkspace.md`                    | Staging area for raw ideas, cleared as they merge into the PRD.                                   |
 | `docs/` (site)                            | The docs site (Docusaurus, ADR 0014), published to GitHub Pages from `main`.                      |
 | `docs/architecture/`, `docs/api/`         | How each piece works; the API reference is drawn from the contract at build time.                 |
