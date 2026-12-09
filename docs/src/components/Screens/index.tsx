@@ -71,10 +71,22 @@ export default function Screens({ area }: { area: string }) {
               </ul>
             </>
           )}
-          {s.empty && (
+          {typeof s.empty === 'string' && (
             <p>
               <strong>When empty:</strong> {s.empty}
             </p>
+          )}
+          {Array.isArray(s.empty) && (
+            <>
+              <p className={styles.head}>
+                <strong>When empty:</strong>
+              </p>
+              <ul>
+                {s.empty.map((e) => (
+                  <li key={e}>{e}</li>
+                ))}
+              </ul>
+            </>
           )}
           {s.failed && (
             <p>

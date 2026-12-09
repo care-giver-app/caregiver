@@ -10,11 +10,11 @@ import SwiftUI
 /// (`canManage`), so every pushed screen knows without reaching for the account.
 enum Route: Hashable {
     /// The Trackers list, opening on `filter` — Home's needs-attention See all chooses
-    /// that filter for it (PRD "Home"); everywhere else it opens on Active.
+    /// that filter for it (spec "Home"); everywhere else it opens on Active.
     case trackers(TeamReceiver, filter: TrackerListFilter = .active)
     case tracker(id: String, receiver: TeamReceiver)
     case schedules(trackerID: String, trackerName: String, receiver: TeamReceiver)
-    /// Care receiver, from Home's header (PRD "Home").
+    /// Care receiver, from Home's header (spec "Home").
     case careReceiver(TeamReceiver)
     /// Entry detail, from Home, Coming up, or Tracker detail's entries.
     case entry(id: String, receiver: TeamReceiver)

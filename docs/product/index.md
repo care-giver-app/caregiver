@@ -54,7 +54,7 @@ The app has five areas, plus Insights, which is deferred.
 | Area       | What it covers                                                    | Where it is described                                                             |
 | ---------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | Getting in | Landing, sign in, sign up, and joining or creating a team.        | [Getting in](./getting-in.mdx)                                                    |
-| Home       | A tab. One care receiver, right now.                              | [PRD](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md#home)     |
+| Home       | A tab. One care receiver, right now.                              | [Home](./home.mdx)                                                                |
 | Trackers   | Pushed from Home. A care receiver's trackers and their entries.   | [Trackers](./trackers.mdx)                                                        |
 | Team       | A tab. Care teams, care receivers and caregivers.                 | [PRD](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md#team)     |
 | Settings   | A tab. The caregiver's account and this device.                   | [PRD](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md#settings) |
@@ -98,16 +98,16 @@ screen. Where it is reached from is shown by the other screens' exits.
 
 Each screen has these fields:
 
-| Field      | What it says                                                                     |
-| ---------- | -------------------------------------------------------------------------------- |
-| `screen`   | Its name. No two screens in the app share a name.                                |
-| `kind`     | How it is shown: `tab`, `push` or `sheet`.                                       |
-| `scope`    | What it is about, and what reloads when that changes. Shown as **About**.        |
-| `contains` | What is on it. Shown as **On it**.                                               |
-| `exits`    | Every action that leaves it (below).                                             |
-| `empty`    | What it shows when there is nothing to show. Left out when it cannot be empty.   |
-| `failed`   | What it shows when it cannot load. Left out when that needs no special handling. |
-| `open`     | Questions nobody has answered. Each one also has a bullet under the area's gaps. |
+| Field      | What it says                                                                                                                |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `screen`   | Its name. No two screens in the app share a name.                                                                           |
+| `kind`     | How it is shown: `tab`, `push` or `sheet`.                                                                                  |
+| `scope`    | What it is about, and what reloads when that changes. Shown as **About**.                                                   |
+| `contains` | What is on it. Shown as **On it**.                                                                                          |
+| `exits`    | Every action that leaves it (below).                                                                                        |
+| `empty`    | What it shows when there is nothing to show; a list when it can be empty in several ways. Left out when it cannot be empty. |
+| `failed`   | What it shows when it cannot load. Left out when that needs no special handling.                                            |
+| `open`     | Questions nobody has answered. Each one also has a bullet under the area's gaps.                                            |
 
 An exit has an `action` (what the caregiver does), a `to` (where it goes) and an `as` (how it
 goes). It has a `when` if it depends on a condition, and `admin: true` if only admins see it. An

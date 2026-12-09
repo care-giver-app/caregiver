@@ -17,7 +17,7 @@ Feature: Who covers a care receiver, and when
 
   # Spec: Definitions → Assignment (Coverage is optional … a team that keeps none simply has no
   #      assignments, and nothing else in the app changes)
-  # PRD: Home (a team that keeps no assignments simply sees nothing there)
+  # Spec: Home (a team that keeps no assignments simply sees nothing there)
   Scenario: A team that keeps no roster has nobody on duty and nothing ahead
     When "Sam" opens who is on duty for "Grandma"
     Then the answer is 200
@@ -31,7 +31,7 @@ Feature: Who covers a care receiver, and when
 
   # Spec: Definitions → Assignment (Assignments can overlap, since a family member and a paid aide are
   #      often present together)
-  # PRD: Home (Home also names who is on duty for this receiver right now)
+  # Spec: Home (Home also names who is on duty for this receiver right now)
   Scenario: Everyone whose assignment covers this moment is on duty, overlaps and all
     Given "Alex" assigns "Sam" to "Grandma" from 1 hour ago for 3 hours
     And "Alex" assigns "Jordan" to "Grandma" from 2 hours ago for 4 hours

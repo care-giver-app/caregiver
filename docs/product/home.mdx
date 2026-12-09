@@ -1,0 +1,460 @@
+---
+title: Home
+sidebar_position: 5
+description: How one care receiver is doing right now — what is wrong, what is coming, what happened, and logging.
+---
+
+import Screens from '@site/src/components/Screens';
+
+# Home
+
+Home is the tab the app opens on. It answers one question: how is this care receiver right now?
+Everything on it is about the **active care receiver**, and switching receivers reloads the whole
+screen.
+
+Words like _entry_, _unrecorded_ and _journal note_ have the meanings on
+[Definitions](./definitions.md).
+
+## What Home shows
+
+Home is built from what a caregiver needs, in the order they need it:
+
+1. what is wrong
+2. what is coming
+3. what has already happened
+4. a way to log
+
+It holds the receiver's name with their care team, who is on duty, what needs attention, what is
+coming up, the daily timeline, and a link to all of the receiver's trackers. Pulling down refreshes
+the whole screen.
+
+### Only trackers that need attention
+
+Trackers appear on Home only when they need attention:
+
+- a logged value outside its range
+- a tracker that has gone longer than its gap without an entry
+- care that went unrecorded
+
+A screen that lists every tracker whether or not anything is happening teaches caregivers to stop
+reading it. When nothing needs attention, Home says so plainly instead of leaving an empty space
+where a warning would be. All of the receiver's trackers are always one tap away.
+
+### Nothing is dismissed
+
+Nothing on Home can be dismissed by hand:
+
+- A range alert stays until a later reading comes back in range.
+- A gap alert stays until someone logs the tracker.
+- Unrecorded care stays until a caregiver logs it or skips it.
+
+Home shows the state of the care, not the state of someone's notifications. If an alert could be
+tapped away, a busy caregiver would tap it away.
+
+### Unrecorded care leaves after 48 hours
+
+Home does not ask forever. An unrecorded occurrence leaves needs attention forty-eight hours after
+its scheduled time, whether or not anyone settled it. Nobody can remember three days later whether a
+dose was given, so a screen still asking for it is asking for something nobody can give.
+
+That is not the same as dismissing it. Nobody tapped it away, and the occurrence is still
+unrecorded. It is still in its day's timeline and in its tracker's list, where a caregiver who does
+know what happened can fill it in. Needs attention shows what still needs doing and can still be
+done.
+
+### Skipping clears it
+
+Skipping is one of the things that clears an item from needs attention, and a skipped entry never
+comes back to it. Needs attention shows what still needs doing, and a skip means someone has already
+dealt with it.
+
+The skip stays in the timeline for its day, next to what was logged. That is the record of what did
+and did not happen. An occurrence being settled does not mean it was never expected.
+
+### Order and limits
+
+Needs attention is ordered by how much each item matters:
+
+1. unrecorded care
+2. readings outside their range
+3. trackers past their gap
+
+A dose nobody can account for matters more than a reading that is only high, and a high reading
+matters more than a tracker that has gone quiet. Unrecorded care comes first because it is the only
+one of the three that goes stale. A reading out of range is still true next week. Whether this
+morning's dose was given is only in someone's memory, and memory fades.
+
+Home shows at most three items, and never more than one for a tracker. A list that can grow without
+limit is one caregivers stop reading at the top. Without the one-per-tracker rule, a medication
+given twice a day would use two of the three places on itself.
+
+When a tracker has more than one problem, Home shows the one that matters most by the order above.
+If there are several of that kind, it shows the most recent: the evening dose nobody recorded, not
+the morning one, because someone may still remember the evening. The other problems are not lost.
+They are still in their day's timeline and in the tracker's own list.
+
+### Who is on duty
+
+When a team keeps a roster, Home shows who is on duty for this receiver right now. This is only for
+coordination. It never decides who can log an entry. A team that keeps no assignments sees nothing
+there, because coverage is optional and Home should not suggest otherwise.
+
+## The active care receiver
+
+Home is always about someone. The app chooses the active care receiver instead of asking:
+
+- the last receiver the caregiver looked at on this device, or
+- if there is none, the first receiver alphabetically across all their teams.
+
+Most teams look after one person. Asking a caregiver to pick them from a list of one every time
+would be a question with only one answer. Choosing is still the caregiver's to do on Team, whenever
+there is more than one receiver.
+
+An archived receiver is never chosen. If the receiver Home was showing is archived, the app chooses
+again by the same rule. Archived receivers do not count when Home checks whether a team has anyone
+to care for.
+
+### The header
+
+Home has no receiver switcher, and its header does not lead to one. Tapping the header opens the
+Care receiver screen: their instructions, who to call, and who is meant to be there. A caregiver who
+taps a person's name is asking about that person, and the answer should not be a tab away.
+
+Switching receivers is done on Team, and the tab bar already puts Team one tap away. A header that
+also led there would just be a second way onto a route that already exists. For the same reason, the
+care team named in the header is information, not a link.
+
+Picking a different receiver on Team reloads all of Home. Trackers is a separate area that Home
+links to; it is described on its own page.
+
+### A team with no care receivers
+
+The only time Home has nobody to show is when the care team has no care receivers. Every team is
+like that in the minutes after it is created. Home says so, and says what happens next, which
+depends on who is reading:
+
+- **An admin** is offered the first receiver right there. A caregiver already on Home should not be
+  sent to another tab for something this screen can offer.
+- **A caregiver** is told that an admin adds receivers. They are not shown a button they cannot
+  use. The app always explains why something is unavailable instead of greying it out, and an empty
+  screen should be no exception.
+
+Arriving is different from already being there. A caregiver who has just created a team lands on
+Team, not Home, because Team is where the new team is.
+
+### A receiver with no active trackers
+
+The same applies one level down. A care receiver with no active trackers leaves Home with nothing to
+show and nothing to watch. Home says so. It offers an admin the first tracker, and tells a caregiver
+that an admin sets trackers up.
+
+The rule is about active trackers, not trackers at all. A receiver whose trackers are all paused is
+in the same position as one who never had any: nothing is being collected. The Trackers list still
+shows the paused ones, because that is where their record is.
+
+This message replaces Home's usual "nothing needs attention" message. A receiver with nothing tracked
+can never have anything needing attention, so saying all is well would be true but useless.
+
+The daily timeline still shows, because journal notes can still be written, and paused trackers'
+entries still belong to the days they happened on.
+
+## Needs attention
+
+Each kind of problem leads somewhere different:
+
+- **A reading outside its range** opens the entry with that reading, where the caregiver can correct
+  or confirm it.
+- **Unrecorded care** opens the entry that is waiting, where the caregiver can log or skip it.
+- **A tracker past its gap** opens the tracker. There is no entry to open, because the alert is
+  caused by an entry not existing.
+
+An entry opened this way names the field that was out of range and the range it was expected to stay
+inside. A caregiver arriving from an alert needs to see what the alert was about before deciding
+anything.
+
+**See all** opens the Trackers list with its needs-attention filter already chosen. So the three
+items Home has room for are never the only three a caregiver can reach.
+
+## Coming up
+
+Coming up shows one entry per tracker: that tracker's next scheduled entry, soonest first. Home
+shows the first three. **See all** opens the Coming up screen, which has the whole list.
+
+There is one entry per tracker because otherwise a medication given twice a day would fill the
+section with its own doses and push next Thursday's appointment out of sight. The appointment is the
+one a caregiver most needs to see coming, because it does not happen every day.
+
+### Only when something is coming
+
+The section only appears when something is scheduled. A team that logs everything without a plan has
+nothing coming up. A line that always says "nothing is coming up" gives no information, so the
+section is left out and Home is shorter.
+
+A caregiver can still empty the Coming up screen by logging the last thing on it. When that happens,
+the screen says so where they are, instead of sending them back to Home.
+
+### Where an upcoming entry leads
+
+Coming up is a pushed screen. Tapping an entry on it opens the entry itself, not its tracker, so the
+caregiver is looking at the thing they can act on.
+
+A reminder tapped from outside the app opens the same place: the scheduled entry it is about, ready
+to log or skip. Someone who has just been told a dose is due should land on the dose, not on a screen
+about it.
+
+## The daily timeline
+
+The timeline shows one day for one receiver:
+
+- the entries logged that day
+- the journal notes written about it
+- the occurrences the day expected that were not logged: the dose nobody wrote down, the one someone
+  skipped
+
+All of these are in time order.
+
+Unrecorded and skipped occurrences are in the timeline because needs attention is about the state of
+the care, not about a day, and it shows at most three things. A timeline holding only what was
+logged would leave last Tuesday's unrecorded dose visible nowhere.
+
+"What the day expected" means what has already come due. A dose planned for this evening is not yet
+part of the day's record. It is shown in Coming up instead. Showing the same plan in two places on
+one screen would look like two doses.
+
+### An empty day
+
+A day is empty only when nothing was logged and nothing came due, however much is planned for later
+that day. Home then says so and offers a first log or a journal note. The quiet day is what this
+screen shows most of the time, and a blank space does not describe it.
+
+A receiver with no active trackers is offered only the journal note. There is nothing to log against
+yet, and offering a first log that opened an empty picker would be an offer the screen could not
+keep.
+
+### Moving between days
+
+The day stepper goes back one day at a time and stops at today. The timeline looks back but never
+forward, and the calendar stops at today too. A future day holds only plans, and Coming up already
+shows those. A calendar that opened tomorrow would be a second way to answer that question,
+answering it differently, and the two would drift apart.
+
+A caregiver who has stepped back gets back to today in one tap. A **Today** button sits next to the
+date whenever the timeline shows any day except today. Getting back out of the past should not take
+as many taps as getting into it.
+
+## Entries and journal notes
+
+### Entry detail
+
+Entry detail is the one screen where any entry is read, whatever its state. An entry scheduled this
+morning and logged this evening is the same entry, so it should not move to a different screen when
+its state changes.
+
+What it offers depends on the entry's state, not on where it was opened from:
+
+- **Scheduled or unrecorded:** Log it and Skip.
+- **Logged:** Edit and Delete.
+- **Skipped:** both. Editing it logs the care, saying it happened after all. Deleting the skip leaves
+  the occurrence waiting again, for someone who marked the wrong dose.
+
+Log it and Skip both open Quick log on that one entry, past the picking step, with the choice
+already made. Logging an entry means filling in its fields, and a skip deserves a note about why.
+Quick log is where both already happen.
+
+Entry detail names the schedule an entry came from, when it came from one. That way a caregiver can
+tell this evening's dose from a reading someone took on their own.
+
+It also marks any value that was outside its range. An alert can lead here, so the screen has to
+show why it was worth interrupting someone.
+
+### Editing an entry
+
+Editing happens in a sheet over Entry detail, not on a separate screen. A caregiver correcting a
+digit is not going anywhere. Saving returns them to the entry they were reading instead of closing
+it.
+
+If an edit moves an entry to another day, the timeline moves with it. A caregiver who corrects
+Tuesday to Monday meant Monday, so the timeline behind them now shows the day the entry belongs to,
+not the day they opened. Otherwise the entry would seem to disappear the moment it was corrected.
+
+### Deleting an entry
+
+Deleting always asks first. The confirmation says what deleting will leave behind, because it
+differs:
+
+- An entry logged without a plan is simply gone. Deleting it leaves Entry detail.
+- An entry that fulfilled a scheduled entry leaves that occurrence waiting again. Entry detail stays
+  open, now showing the entry as unrecorded (or scheduled, if its time has not come).
+
+### Journal notes
+
+Deleting a journal note asks first in the same way. Entries and notes sit side by side in one
+timeline, and confirming only one of them would look like a mistake.
+
+### Sheets and pushed screens
+
+Jump to day, Edit entry, Edit journal note, and both delete confirmations are sheets. Entry detail
+and Journal note are pushed screens.
+
+## Quick log
+
+The ⊕ button in the tab bar opens Quick log. It is one sheet that runs in three steps:
+
+1. what to record
+2. when it happened
+3. a step for each thing picked
+
+It ends on a result.
+
+Trackers are picked from the active care receiver's list, several at once. A journal note is picked
+from the same list and written like any other step. So the one button a caregiver reaches for covers
+everything that goes into the record.
+
+### The picker starts with what the day expects
+
+Above the trackers are the occurrences the receiver has waiting: everything scheduled for today, and
+everything still unrecorded from the forty-eight hours before, with unrecorded first. They are picked
+just like trackers, several at once.
+
+The most common reason to open Quick log is to record care that was already planned. Making the
+caregiver find the tracker the plan came from would make them work out something the app already
+knows. This is also the only place the app shows unrecorded care and the way to settle it together.
+The same list that says the evening dose has no record is the list a caregiver taps to record it.
+
+Each occurrence shows its time and the schedule it came from. One tracker can have more than one
+occurrence in a day, and a row reading only "Morning meds" would make a caregiver guess which dose
+they were recording.
+
+The tracker itself stays in the list next to its occurrences. A caregiver logging a dose that was
+never planned has somewhere to put it. Picking the tracker instead of the occurrence is how they say
+that is what they mean.
+
+The app does not guess from the clock. A log made without a plan, close to a waiting occurrence,
+stays its own entry, and the occurrence stays waiting. What the caregiver picked describes what they
+are recording better than the app's guess about how close is close enough.
+
+### When is asked once
+
+The time is asked once, for the whole run. A caregiver writing up the end of a long day is recording
+several things that happened at about the same time. Asking on every step would ask the same
+question five times to get the same answer.
+
+The choices are now, an earlier time, or a future time.
+
+A run given a future time is not logging. It creates scheduled entries: planned, not recorded. A
+caregiver saying the appointment is next Tuesday is saying it will happen, not that it has.
+
+One time covers the whole run, so a run is either logging or planning, never both. A caregiver who
+needs one item at a different time edits it afterward, which the app allows for any entry.
+
+This applies to a picked occurrence too. Its scheduled time is how a caregiver tells this morning's
+dose from this evening's. It is not a second answer to "when". The run's one time is what the entry
+records, because what is being logged is when the care happened, and only the person logging it
+knows that.
+
+### Earlier days
+
+An earlier time can be on any day, as far back as needed. A caregiver writing up yesterday from
+memory, or last week from a paper log, knows when it happened. Making them record it as today and
+correct it afterward would make them record it wrong first.
+
+The picker does not follow the time back. It still offers today and the forty-eight hours before,
+because that is the care still waiting to be settled. An occurrence older than that is logged
+against its tracker, and stays unrecorded, as it already does on Home.
+
+### Planning
+
+A planned run still goes through every step. It pre-fills instead of recording. Whatever can be
+known in advance is filled in: the dose, which pills, what the appointment is for. A reading nobody
+has taken yet is left blank for whoever takes it. A tracker schedule already pre-fills the
+occurrences it creates, and a plan made by hand should not carry less than one made by a rule.
+
+A planned run also asks once whether the team should be told if the care goes unrecorded. An
+unrecorded-care alert belongs to the occurrence it is about, and not every plan needs one.
+
+Journal notes cannot be planned. They leave the picker as soon as a run is given a future time. A
+note exists to tell the next caregiver what a day was like, and there is nothing to say yet about a
+day that has not happened.
+
+Waiting occurrences also leave the picker for a future time, for the opposite reason: they are
+already plans, and there is nothing to plan about a plan.
+
+### Going back
+
+A caregiver can step back through the run as well as forward, and what they already entered is still
+there when they return. A run has three steps plus a step for every tracker picked. If it only went
+forward, a wrong tap at the start would cost everything typed after it, and the only way out would
+be cancelling the whole run.
+
+Removing a tracker from the picker removes what was entered for it, because its step is gone.
+
+### Logging or skipping an occurrence
+
+A picked occurrence's step offers Log it or Skip, not only the fields. One run can then cover an
+evening where two doses were given and the third was held back on purpose.
+
+Skipping is a decision with an author, so it belongs inside the run. It lands on the same result
+that reports everything else, where the caregiver can see what they just settled. It should not
+happen the instant a thumb touches a row in a sheet opened to log something else.
+
+### Adding a tracker from Quick log
+
+The picker always offers an admin a new tracker. Choosing it ends the run: Quick log closes and Add
+tracker takes its place, so nobody ends up with a logging sheet buried under a setup sheet. Little is
+lost, because the picker is the run's first step, so at most a selection goes. Cancelling the new
+tracker goes back to the screen Quick log was opened over, which is where a caregiver who gave up on
+the whole task was standing.
+
+A receiver with no active trackers leaves the picker with a journal note and that offer. A caregiver
+who is not an admin is told that an admin sets trackers up, in the same words Home uses.
+
+### The result
+
+The run ends on a result that reports each item, because some may save while others do not. A
+caregiver who has just entered five things needs to know which ones saved.
+
+- An item that **failed to send**, because the connection dropped or the server had a problem, can
+  be sent again from the result. What the caregiver entered is still good. Running the whole
+  run again to resend one item would mean entering everything again, including what already saved.
+- An item **refused** because someone settled it first, or because its tracker was paused, is not
+  offered again. Sending it a second time would get the same answer.
+
+### Where Quick log returns
+
+Done and Cancel both return to the screen Quick log was opened over, refreshed if anything saved.
+The ⊕ button is in the tab bar wherever the caregiver is, and a sheet that closed onto a different
+tab would lose their place.
+
+Opened over Home, a logging run returns to a Home that already shows the new entries. A planning run
+returns to a Home where they are under Coming up, not in the day's timeline.
+
+## Screens
+
+<Screens area="home" />
+
+## Gaps {#gaps}
+
+- **A known failure of care looks the same as an unknown one.** Unrecorded says only that nothing was
+  written down, which is its purpose. Skip says a caregiver decided the care was not needed. A
+  caregiver who knows the evening dose was simply forgotten has neither option. Skipping it claims a
+  decision nobody made, and leaving it unrecorded says less than the team actually knows. A "missed"
+  state used to say this. It was dropped because the app could not tell the two apart by itself.
+  Whether a caregiver should be able to mark it by hand is open.
+- **A one-off scheduled entry cannot be changed once it is created.** Quick log creates one, such as
+  an appointment next Tuesday or a dose planned for the evening. Nothing afterward can change its
+  time, its pre-filled values, or whether going unrecorded should alert anyone. Entry detail offers a
+  scheduled entry only Log it and Skip; editing is for entries already logged.
+- **Emergency contacts do not appear when there is trouble.** Home's header reaches them in one tap,
+  but nothing shows them next to an alert. That is when a caregiver is most likely to need to call
+  someone, and it is the one moment they should not have to look for them.
+- **Only each tracker's next entry is shown ahead.** Tomorrow evening's dose, or a second appointment
+  two weeks away, does not appear anywhere as upcoming until it is the next one. A tracker's
+  Schedules screen says when its doses repeat, but a one-off planned entry behind another one cannot
+  be seen in advance anywhere.
+- **A journal note moved to another day leaves the timeline where it was.** An edited entry takes the
+  timeline with it to its new day, so the correction does not seem to disappear. Nothing says the
+  same for a note whose time is changed from Tuesday to Monday while viewing Tuesday. The app stays on
+  Tuesday, where the note is now missing. Whether notes should follow the entry rule is open.
+- **A point on a chart does not open its entry.** The timeline, needs attention, Coming up and a
+  tracker's own list all lead to Entry detail. A reading picked out on an insight chart is an entry
+  the caregiver is looking at, with no way to open it. Insights is deferred, so this waits with it.

@@ -1,0 +1,333 @@
+# The Home screens. The page product/home.mdx draws its diagrams from this file, and
+# scripts/check-screens.py checks it. The fields are described on product/index.md.
+
+- screen: Home
+  kind: tab
+  scope: >
+    The active care receiver. Switching receivers reloads the whole screen. Nothing here is
+    dismissed by hand, because it shows the state of the care. Unrecorded care does leave needs
+    attention on its own, forty-eight hours after its scheduled time.
+  contains:
+    - the receiver's name, with their care team
+    - who is on duty, when the team keeps a roster
+    - >
+      what needs attention. At most three items, ordered unrecorded care first, then readings outside
+      their range, then trackers past their gap. Never more than one for a tracker; for a tracker
+      with several problems, the one that matters most, and the most recent of those. Unrecorded care
+      leaves it forty-eight hours after its scheduled time, settled or not
+    - >
+      coming up. Each tracker's next scheduled entry, soonest first, at most three. The section is
+      only there when something is scheduled ahead
+    - >
+      the daily timeline for one day. Entries and journal notes together in time order, with the
+      day's unrecorded and skipped occurrences alongside what was logged. Occurrences still in the
+      future are not in it; coming up shows them
+    - >
+      the date, with a day stepper that goes back a day at a time and stops at today, and a Today
+      button whenever the day shown is not today
+    - All trackers
+  exits:
+    - action: the header
+      to: Care receiver
+      as: push
+    - action: a reading outside its range
+      to: Entry detail
+      as: push
+    - action: unrecorded care
+      to: Entry detail
+      as: push
+    - action: a tracker past its gap
+      to: Tracker detail
+      as: push
+    - action: See all, under needs attention
+      to: Trackers, with the needs-attention filter already chosen
+      as: push
+    - action: All trackers
+      to: Trackers
+      as: push
+    - action: an entry in coming up
+      to: Entry detail
+      as: push
+    - action: See all, under coming up
+      when: something is scheduled ahead
+      to: Coming up
+      as: push
+    - action: an entry in the timeline
+      to: Entry detail
+      as: push
+    - action: a journal note in the timeline
+      to: Journal note
+      as: push
+    - action: the calendar
+      to: Jump to day
+      as: sheet
+    - action: Log an entry
+      when: nothing was logged or came due on the day shown, and the receiver has active trackers
+      to: Quick log
+      as: sheet
+    - action: Write a note
+      when: nothing was logged or came due on the day shown
+      to: Quick log, with a journal note already picked
+      as: sheet
+    - action: the ⊕ button in the tab bar
+      to: Quick log
+      as: sheet
+    - action: the tab bar
+      to: Insights
+      as: tab
+    - action: the tab bar
+      to: Team
+      as: tab
+    - action: the tab bar
+      to: Settings
+      as: tab
+    - action: step a day back, or forward as far as today
+      to: Home, showing that day
+      as: stays
+    - action: Today
+      to: Home, showing today
+      as: stays
+    - action: pull down
+      to: Home, refreshed
+      as: stays
+    - action: Add a care receiver
+      admin: true
+      when: the care team has no care receivers
+      to: Add care receiver
+      as: sheet
+    - action: Add a tracker
+      admin: true
+      when: the care receiver has no active trackers
+      to: Add tracker
+      as: sheet
+    - action: reaching Home for the first time
+      when: the device supports Face ID and no choice has been made yet
+      to: Offer Face ID
+      as: sheet
+  empty:
+    - >
+      Nothing needs attention. Home says so plainly, instead of leaving a space where a warning would
+      be.
+    - >
+      Nothing was logged on the day shown and nothing came due. Home says so and offers a first log
+      or a journal note instead of leaving the day blank. When the receiver has no active trackers,
+      it offers only the journal note.
+    - >
+      The care team has no care receivers. Home says so and offers an admin the first one. A
+      caregiver is told that an admin adds them.
+    - >
+      The care receiver has no active trackers. Home says so and offers an admin the first one. A
+      caregiver is told that an admin sets them up.
+
+- screen: Coming up
+  kind: push
+  scope: The active care receiver.
+  contains:
+    - each tracker's next scheduled entry, soonest first, with its time and the schedule it came
+      from
+  exits:
+    - action: an upcoming entry
+      to: Entry detail
+      as: push
+  empty: >
+    Everything on it was settled while a caregiver was looking at it. It says so where they are,
+    instead of sending them back to Home. Home's coming up section is not shown when nothing is
+    scheduled, so this is the only way to see an empty Coming up.
+
+- screen: Jump to day
+  kind: sheet
+  scope: Which day Home's timeline is showing.
+  contains:
+    - a calendar that stops at today, like the day stepper, because a future day holds only plans,
+      and Coming up is where plans are shown
+  exits:
+    - action: pick a day
+      to: Jump to day, with that day selected
+      as: stays
+    - action: Done
+      to: Home, showing the day picked
+      as: back
+
+- screen: Entry detail
+  kind: push
+  scope: >
+    One entry, in whatever state it is in. It is the one screen any entry is read on. An entry
+    scheduled this morning and logged this evening is the same entry, so it should not move to a
+    different screen when its state changes.
+  contains:
+    - its tracker, its state and its time
+    - who logged or skipped it, and when
+    - who changed it last and when, if it has been changed
+    - its field values and its note
+    - any value outside its range, named next to the range it was expected to stay inside
+    - the schedule it came from, when it came from one
+  exits:
+    - action: Log it
+      when: the entry is scheduled or unrecorded
+      to: Quick log, at this entry's step with Log it chosen
+      as: sheet
+    - action: Skip
+      when: the entry is scheduled or unrecorded
+      to: Quick log, at this entry's step with Skip chosen
+      as: sheet
+    - action: Edit
+      when: the entry is logged
+      to: Edit entry
+      as: sheet
+    - action: Edit
+      when: the entry is skipped, and editing it logs the care after all
+      to: Edit entry
+      as: sheet
+    - action: Delete
+      when: the entry is logged or skipped
+      to: Delete this entry?
+      as: sheet
+  open:
+    - >
+      A scheduled entry created by hand cannot be changed once it is created. Not its time, not its
+      pre-filled values, and not whether going unrecorded should alert anyone.
+
+- screen: Edit entry
+  kind: sheet
+  scope: >
+    One entry. It opens as a sheet over Entry detail instead of a new screen, because a caregiver
+    correcting a digit is not going anywhere.
+  contains:
+    - the tracker's fields, as they were logged
+    - when it happened
+    - the note
+  exits:
+    - action: Save
+      to: Entry detail
+      as: back
+    - action: Save, having moved the entry to another day
+      to: Entry detail, with the timeline behind it now on that day
+      as: back
+    - action: Cancel
+      to: Entry detail
+      as: back
+
+- screen: Delete this entry?
+  kind: sheet
+  scope: One entry.
+  contains:
+    - what deleting will leave behind, which differs. An entry logged without a plan is simply gone.
+      One that fulfilled a scheduled entry leaves that occurrence waiting again
+  exits:
+    - action: Cancel
+      to: Entry detail
+      as: back
+    - action: Delete
+      when: the entry fulfilled a scheduled entry
+      to: Entry detail, now scheduled again, or unrecorded if its time has passed
+      as: back
+    - action: Delete
+      when: the entry was logged without a plan, so there is nothing left to show
+      to: Home
+      as: back
+
+- screen: Journal note
+  kind: push
+  scope: One journal note.
+  contains:
+    - the note
+    - who wrote it, and the time it is about
+    - who changed it last and when, if it has been changed
+  exits:
+    - action: Edit
+      to: Edit journal note
+      as: sheet
+    - action: Delete
+      to: Delete this note?
+      as: sheet
+
+- screen: Edit journal note
+  kind: sheet
+  scope: One journal note.
+  contains:
+    - the note
+    - the time it is about
+  exits:
+    - action: Save
+      to: Journal note
+      as: back
+    - action: Cancel
+      to: Journal note
+      as: back
+
+- screen: Delete this note?
+  kind: sheet
+  scope: One journal note.
+  contains:
+    - that the note will be gone
+  exits:
+    - action: Cancel
+      to: Journal note
+      as: back
+    - action: Delete
+      to: Home
+      as: back
+
+- screen: Quick log
+  kind: sheet
+  scope: >
+    The active care receiver. One sheet that runs in three steps (what to record, when it happened,
+    then a step for each thing picked) and ends on a result. Opened from Tracker detail, it is
+    limited to that tracker, and skips the picking step only when that tracker has nothing waiting
+    to choose between. Opened from Entry detail, it holds that one entry and starts after the
+    picking step.
+  contains:
+    - >
+      what to record. First the occurrences the receiver has waiting (everything scheduled for today,
+      and everything still unrecorded from the forty-eight hours before, unrecorded first), then the
+      receiver's active trackers, then a journal note. Several can be picked at once, from one list
+    - each occurrence with its time and the schedule it came from, because one tracker can have more
+      than one occurrence in a day
+    - the tracker itself next to its occurrences, so a dose that was never planned has somewhere to
+      go. Picking the tracker instead of an occurrence is how a caregiver says that is what they mean
+    - >
+      when, asked once for the whole run. Now, an earlier time on any day, or a future time. A run
+      given a future time is planning, not logging, and creates scheduled entries
+    - whether the team should be told if the care goes unrecorded, asked once, and only when the
+      time is in the future
+    - a step for each thing picked, which pre-fills instead of recording when the run is planning
+    - a picked occurrence's step offers Log it or Skip, with a note either way, so one run can cover
+      an evening where two doses were given and one was held back
+    - a result reporting each item, because some may save while others do not. An item that failed
+      to send can be sent again from the result
+    - Add a tracker, for admins only, offered whatever else the picker holds
+  exits:
+    - action: Done, after a logging run
+      when: opened from Home
+      to: Home, with the new entries in the day behind it
+      as: back
+    - action: Done, after a planning run
+      when: opened from Home
+      to: Home, with the new entries under coming up
+      as: back
+    - action: Done, opened from Tracker detail
+      to: Tracker detail, with what was logged in its list
+      as: back
+    - action: Cancel
+      when: opened from Home
+      to: Home
+      as: back
+    - action: Cancel, opened from Tracker detail
+      to: Tracker detail
+      as: back
+    - action: Done, opened from Entry detail
+      to: Entry detail, now logged or skipped
+      as: back
+    - action: Cancel, opened from Entry detail
+      to: Entry detail
+      as: back
+    - action: step back
+      to: Quick log, at the earlier step, with what was entered still there
+      as: stays
+    - action: Add a tracker
+      admin: true
+      to: Add tracker
+      as: swap
+  empty: >
+    The care receiver has no active trackers. The picker holds a journal note and, for an admin, the
+    offer of a first tracker. A caregiver is told that an admin sets trackers up.

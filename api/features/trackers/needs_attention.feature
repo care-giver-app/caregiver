@@ -1,5 +1,5 @@
 # Spec: Trackers → Tracker detail (what is wrong right now, only when something is)
-# PRD: Home (what needs attention: care gone unrecorded, a reading outside its range,
+# Spec: Home (what needs attention: care gone unrecorded, a reading outside its range,
 #      a tracker past its gap)
 Feature: What needs attention on a tracker
   Tracker detail says what is wrong with a tracker right now, and only when
@@ -12,7 +12,7 @@ Feature: What needs attention on a tracker
     And "Riverside" looks after "Grandma"
 
   # Spec: Definitions → Entry (unrecorded: its scheduled time has passed and nobody has logged it)
-  # PRD: Home (an unrecorded occurrence leaves needs attention forty-eight hours after its scheduled time)
+  # Spec: Home (an unrecorded occurrence leaves needs attention forty-eight hours after its scheduled time)
   Scenario: Care that went unrecorded needs attention
     Given "Grandma" has a tracker "Medication"
     And "Medication" was due 3 hours ago and nobody has logged it
@@ -20,7 +20,7 @@ Feature: What needs attention on a tracker
     Then the answer is 200
     And it needs attention for the care due 3 hours ago that went unrecorded
 
-  # PRD: Home (an unrecorded occurrence leaves needs attention forty-eight hours after its scheduled
+  # Spec: Home (an unrecorded occurrence leaves needs attention forty-eight hours after its scheduled
   #      time; it is still unrecorded, and still in its tracker's list)
   # Spec: Definitions → Alert (an occurrence raises an alert for forty-eight hours, then goes quiet)
   Scenario: Unrecorded care stops needing attention once forty-eight hours have passed
@@ -43,7 +43,7 @@ Feature: What needs attention on a tracker
     Then the answer is 200
     And it needs attention because "Systolic" read 165, outside 90 to 140
 
-  # PRD: Home (a range alert stands until a later reading comes back in range)
+  # Spec: Home (a range alert stands until a later reading comes back in range)
   Scenario: A later reading back in range clears it
     Given "Grandma" has a tracker "Blood pressure"
     And "Blood pressure" has a number field "Systolic" expected between 90 and 140
@@ -86,7 +86,7 @@ Feature: What needs attention on a tracker
     Then the answer is 200
     And it needs attention because nothing has been logged since 4 days ago, past its gap of 72 hours
 
-  # PRD: Home (a gap stands until someone logs the tracker)
+  # Spec: Home (a gap stands until someone logs the tracker)
   Scenario: A tracker logged within its gap needs nothing
     Given "Grandma" has a tracker "Shower"
     And "Shower" is watched by a gap of 72 hours

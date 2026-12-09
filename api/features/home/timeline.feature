@@ -1,4 +1,4 @@
-# PRD: Home → Home (the daily timeline for one day — entries and journal notes together in time
+# Spec: Home → Home (the daily timeline for one day — entries and journal notes together in time
 #      order, holding the day's unrecorded and skipped occurrences alongside what was logged.
 #      Occurrences still to come are not in it; coming up holds them)
 Feature: The daily timeline
@@ -11,7 +11,7 @@ Feature: The daily timeline
     And "Sam" is already a caregiver on "Riverside"
     And "Riverside" looks after "Grandma"
 
-  # PRD: Home (the entries logged that day and the journal notes written about it, in time order,
+  # Spec: Home (the entries logged that day and the journal notes written about it, in time order,
   #      and among them the occurrences the day expected — the dose nobody wrote down, the one
   #      somebody skipped)
   # Spec: Definitions → Journal note (they sit in the daily timeline in time order among the entries)
@@ -37,7 +37,7 @@ Feature: The daily timeline
       | 14:00 2 days ago | Walk, skipped                             | Alex |
       | 20:00 2 days ago | Medication, unrecorded                    |      |
 
-  # PRD: Home (what the day expected means what has already come due: a dose planned for this
+  # Spec: Home (what the day expected means what has already come due: a dose planned for this
   #      evening is not yet part of the day's account but what is coming up)
   Scenario: Nothing still to come appears in today
     Given "Grandma" has a tracker "Medication"
@@ -53,9 +53,9 @@ Feature: The daily timeline
       | early today   | Medication, logged     | Sam |
       | earlier today | Medication, unrecorded |     |
 
-  # PRD: Home (a day is empty only when nothing was logged and nothing came due, however much is
+  # Spec: Home (a day is empty only when nothing was logged and nothing came due, however much is
   #      planned for later in it)
-  # PRD: Home → Home (empty: nothing logged on the day shown and nothing came due either)
+  # Spec: Home → Home (empty: nothing logged on the day shown and nothing came due either)
   Scenario: A day with only something planned later in it is empty
     Given "Grandma" has a tracker "Medication"
     And "Medication" is scheduled for later today
@@ -63,7 +63,7 @@ Feature: The daily timeline
     Then the answer is 200
     And the timeline is empty
 
-  # PRD: Home (the day stepper walks a day at a time and stops at today, so the timeline looks back
+  # Spec: Home (the day stepper walks a day at a time and stops at today, so the timeline looks back
   #      but never forward)
   Scenario: A day after today cannot be opened
     Given "Grandma" has a tracker "Medication"
@@ -73,7 +73,7 @@ Feature: The daily timeline
 
   # Spec: Definitions → Tracker (pausing: everything already logged stays exactly where it was, in the
   #      timelines it appeared in)
-  # PRD: Home (the day's timeline stays, because paused trackers' entries still belong to the days
+  # Spec: Home (the day's timeline stays, because paused trackers' entries still belong to the days
   #      they happened on)
   Scenario: A paused tracker's entries stay in their day
     Given "Grandma" has a tracker "Blood pressure"

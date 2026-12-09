@@ -124,7 +124,7 @@ struct EntryDetailContent: Equatable {
         case unrecorded
     }
 
-    /// How long unrecorded care stays in needs attention (PRD "Home").
+    /// How long unrecorded care stays in needs attention (spec "Home").
     static let unrecordedAttentionWindow: TimeInterval = 48 * 3600
 
     let tracker: TrackerBadgeInfo

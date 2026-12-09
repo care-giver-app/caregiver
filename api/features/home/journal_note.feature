@@ -1,4 +1,4 @@
-# PRD: Home → Journal note (the note; who wrote it, and the time it is about; who changed it last
+# Spec: Home → Journal note (the note; who wrote it, and the time it is about; who changed it last
 #      and when, if it has been changed)
 Feature: Reading a journal note
   A journal note is read on its own screen: what it says, who wrote it, the
@@ -17,7 +17,7 @@ Feature: Reading a journal note
     Then the answer is 200
     And the note reads "Granddaughter visited, mood lifted", written by "Alex" about 15:00 1 day ago
 
-  # PRD: Home → Journal note (who changed it last and when, if it has been changed)
+  # Spec: Home → Journal note (who changed it last and when, if it has been changed)
   Scenario: A changed note says who changed it last
     Given "Alex" wrote a journal note about "Grandma" at 15:00 1 day ago: "Evenings seem foggy"
     And "Sam" changed that note 3 hours ago
