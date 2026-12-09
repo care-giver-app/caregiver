@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Create your first care team — pushed from Join a care team
-/// (PRD "Getting into the app"; Figma 358:3441).
+/// (spec "Getting in"; Figma 358:3441).
 struct CreateFirstCareTeamView: View {
     let service: GettingInService
     let onCreated: () async -> Void

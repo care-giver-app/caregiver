@@ -50,14 +50,31 @@ def parse(block):
     screens = []
     for line in unfold(block).splitlines():
         if m := re.match(r"^- screen: (.+)$", line):
-            screens.append((m.group(1).strip(), {"exits": [], "kind": None}))
+            screens.append((value(m.group(1)), {"exits": [], "kind": None}))
+        elif not screens:
+            continue  # not a catalogue, or nothing before its first screen
         elif m := re.match(r"^  kind: (.+)$", line):
-            screens[-1][1]["kind"] = m.group(1).strip()
+            screens[-1][1]["kind"] = value(m.group(1))
         elif m := re.match(r"^      to: (.+)$", line):
-            screens[-1][1]["exits"].append(("to", m.group(1).strip()))
+            screens[-1][1]["exits"].append(("to", value(m.group(1))))
         elif m := re.match(r"^      as: (.+)$", line):
-            screens[-1][1]["exits"].append(("as", m.group(1).strip()))
+            screens[-1][1]["exits"].append(("as", value(m.group(1))))
     return screens
+
+
+def value(raw):
+    """A YAML scalar's text: trimmed, with surrounding quotes removed."""
+    raw = raw.strip()
+    if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in "\"'":
+        return raw[1:-1]
+    return raw
+
+
+def prose(root):
+    """Every file the spec lives in, for counting ??? marks: the PRD, product pages and catalogues."""
+    product = root / "docs" / "product"
+    files = [root / "docs" / "PRD.md", *sorted(product.glob("*.md*")), *sorted(product.glob("*.screens.yaml"))]
+    return "".join(f.read_text() for f in files if f.exists())
 
 
 def sources(root):
@@ -80,9 +97,8 @@ def resolve(dest, names):
 
 def check(root):
     """Return (summary line, problems)."""
-    screens, where, problems, reached, text = {}, {}, [], set(), ""
+    screens, where, problems, reached = {}, {}, [], set()
     for source, block in sources(root):
-        text += block
         for name, data in parse(block):
             if name in screens:
                 problems.append(f"defined twice: {name!r} in {where[name]} and {source}")
@@ -109,7 +125,7 @@ def check(root):
         problems.append(f"unreachable: nothing exits to {name!r}")
 
     exits = sum(len([v for k, v in d["exits"] if k == "to"]) for d in screens.values())
-    opens = len(re.findall(r"\?\?\?", text))
+    opens = len(re.findall(r"\?\?\?", prose(root)))
     return f"{len(screens)} screens, {exits} exits, {opens} open questions marked ???", problems
 
 

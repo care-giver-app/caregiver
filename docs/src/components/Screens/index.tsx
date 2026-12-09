@@ -32,6 +32,17 @@ export default function Screens({ area }: { area: string }) {
       .concat(elsewhere),
   );
 
+  // One anchor per screen. Names that differ only by punctuation ("Sign out", "Sign out?") get a
+  // numbered suffix instead of sharing one.
+  const ids = new Map<string, string>();
+  const used = new Set<string>();
+  for (const s of screens) {
+    let id = anchor(s.screen);
+    for (let n = 2; used.has(id); n++) id = `${anchor(s.screen)}-${n}`;
+    used.add(id);
+    ids.set(s.screen, id);
+  }
+
   return (
     <div>
       <Legend />
@@ -40,7 +51,7 @@ export default function Screens({ area }: { area: string }) {
       </div>
       {screens.map((s) => (
         <section key={s.screen} className={styles.screen}>
-          <h3 id={anchor(s.screen)}>
+          <h3 id={ids.get(s.screen)}>
             {s.screen} <span className={styles.kind}>{s.kind}</span>
           </h3>
           {s.scope && (

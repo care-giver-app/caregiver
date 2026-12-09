@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Sign in (PRD "Getting into the app"; Figma 355:3212, credentials incorrect
+/// Sign in (spec "Getting in"; Figma 355:3212, credentials incorrect
 /// 355:3246, locked 355:3278). Pushed from Landing; swaps with Sign up.
 struct SignInView: View {
     @Bindable var model: AuthModel

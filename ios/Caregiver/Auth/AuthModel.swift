@@ -2,7 +2,7 @@ import Foundation
 import os
 
 /// The screens pushed over Landing. Only one is ever on the stack: Sign in and
-/// Sign up swap rather than stack (PRD "Getting into the app").
+/// Sign up swap rather than stack (spec "Getting in").
 enum AuthScreen: Hashable {
     case signIn, signUp
 }

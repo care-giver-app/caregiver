@@ -87,6 +87,22 @@ class CheckScreensTests(unittest.TestCase):
         self.area("getting-in", LANDING + "\n" + SIGN_IN + "\n" + HOME + "\n" + orphan)
         self.assertEqual(self.problems(), ["unreachable: nothing exits to 'Orphan'"])
 
+    def test_quoted_destination_resolves(self):
+        self.area("getting-in", LANDING + "\n" + SIGN_IN.replace("to: Home", 'to: "Home"') + "\n" + HOME)
+        self.assertEqual(self.problems(), [])
+
+    def test_yaml_that_is_not_a_catalogue_is_ignored(self):
+        self.area("getting-in", LANDING + "\n" + SIGN_IN + "\n" + HOME)
+        self.prd("  kind: push\nsomething: else\n")
+        self.assertEqual(self.problems(), [])
+
+    def test_open_questions_counted_across_the_spec(self):
+        self.area("getting-in", LANDING + "\n" + SIGN_IN + "\n" + HOME + "  open:\n    - ??? who\n")
+        (self.root / "docs" / "product" / "getting-in.mdx").write_text("- ??? a gap\n")
+        self.prd(LANDING.replace("Landing", "Elsewhere").replace("to: Sign in", "to: Home"))
+        summary, _ = check_screens.check(self.root)
+        self.assertIn("2 open questions", summary)
+
     def test_dead_end_and_unknown_kind_fail(self):
         dead = "- screen: Home\n  kind: tab\n  exits: []\n"
         bad = SIGN_IN.replace("as: root", "as: teleport")

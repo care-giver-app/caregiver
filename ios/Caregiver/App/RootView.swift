@@ -82,7 +82,7 @@ struct RootView: View {
 // MARK: - Auth flow
 private extension RootView {
     /// Landing, with Sign in or Sign up pushed over it — never both: they swap —
-    /// and the one sheet Getting in raises (PRD "Getting into the app").
+    /// and the one sheet Getting in raises (spec "Getting in").
     var authFlow: some View {
         @Bindable var auth = auth
         return NavigationStack(path: $auth.path) {

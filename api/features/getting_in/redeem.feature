@@ -1,4 +1,4 @@
-# PRD: Getting into the app → Join a care team (accept an invitation, or paste an invite code)
+# Spec: Getting in → Join a care team (accept an invitation, or paste an invite code)
 Feature: Joining a care team with an invitation
   A caregiver joins a care team by accepting an invitation waiting for their
   email, or by pasting the invite code the admin sent them. Every invitation
@@ -7,7 +7,7 @@ Feature: Joining a care team with an invitation
   Background:
     Given "Alex" has created the care team "Riverside"
 
-  # PRD: Getting into the app → Join a care team (exit: Accept an invitation → Home)
+  # Spec: Getting in → Join a care team (exit: Accept an invitation → Home)
   # PRD: Definitions → Invitation (every invitation joins a team as a caregiver; it is single-use)
   Scenario: Accepting an invitation joins the care team as a caregiver
     Given "Alex" has invited "Sam" to "Riverside"
@@ -16,7 +16,7 @@ Feature: Joining a care team with an invitation
     And "Sam" belongs to "Riverside" as a caregiver
     And "Sam" has no pending invitations
 
-  # PRD: Getting into the app → Signed in with no care team (a code the app will not take
+  # Spec: Getting in → Signed in with no care team (a code the app will not take
   #      is answered the same way whatever is wrong with it)
   # Contract: POST /v1/invitations/redeem answers 410 InvitationNotValid (unknown, expired, used, or revoked)
   Scenario Outline: An invite code that <problem> is refused with the same answer

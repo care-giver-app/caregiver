@@ -27,11 +27,24 @@ type Target =
   | { type: 'outside'; text: string } // outside the app, or "the screen that raised it"
   | { type: 'open'; text: string }; // ??? — nobody has decided
 
+// Destinations outside the app, or outside the catalogue. Checked first, so a screen name can never
+// claim one. Keep in step with EXTERNAL in scripts/check-screens.py.
+const EXTERNAL = [
+  'the phone',
+  'the Settings app',
+  'the mail app',
+  "the iPhone's color picker",
+  'the terms',
+  'the privacy policy',
+  'the screen that raised it',
+];
+
 // A destination names a screen if it is that screen, or starts with it followed by "," or " ".
 // The longest match wins, so "Sign in" never steals "Sign in?" or a longer name. Same rule as
 // scripts/check-screens.py.
 export function resolve(to: string, here: Set<string>, other: Set<string>): Target {
   if (to.startsWith('???')) return { type: 'open', text: to };
+  if (EXTERNAL.some((e) => to.startsWith(e))) return { type: 'outside', text: to };
   const match = (names: Set<string>) =>
     Array.from(names)
       .filter((n) => to === n || to.startsWith(`${n},`) || to.startsWith(`${n} `))
@@ -159,8 +172,9 @@ export function screenDiagram(screen: Screen, here: Set<string>, elsewhere: Set<
   return lines.join('\n');
 }
 
+// Prefixed, so a screen's anchor never collides with a prose heading of the same name.
 export function anchor(name: string): string {
-  return name
+  return `screen-${name}`
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');

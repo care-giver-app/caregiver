@@ -10,7 +10,7 @@ A multi-tenant family care-tracking app. AWS-native, iOS-first. Trevor's family 
 production today, on a small subset of what the product is meant to be. Trevor is the only person
 working on it, and is a software developer rather than a designer.
 
-The app is being reshaped, one area at a time, to match `docs/PRD.md`.
+The app is being reshaped, one area at a time, to match the product spec (below).
 
 ## How we work
 
@@ -32,8 +32,9 @@ Work moves through gates. **Never begin a gate before the one before it is appro
 Two whole-app passes come first, in this order:
 
 1. **Screen catalog** — every screen in the app: its scope, its contents, and every exit with its
-   destination and whether it is a sheet or a push. It lives inside `docs/PRD.md`, interleaved into
-   the `## UX flows` sections, replacing the mermaid flow diagrams. Reviewed one area at a time.
+   destination and whether it is a sheet or a push. It lives in each area's
+   `docs/product/<area>.screens.yaml`, or in its `## UX flows` section of `docs/PRD.md` until that
+   area moves. Reviewed one area at a time.
 2. **Data model** — the target entities: what exists, what each holds, what owns what, and what
    changes to live production data cost. Gates every endpoint change that follows.
 
@@ -97,7 +98,7 @@ awaiting approval · `approved` merged to `main`.
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | `docs/product/`                           | **The product.** One page per area, each with its `<area>.screens.yaml` screen catalogue.         |
 | `docs/PRD.md`                             | The areas of the product not yet moved into `docs/product/`.                                      |
-| `docs/PRDWorkspace.md`                    | Staging area for raw ideas, cleared as they merge into the PRD.                                   |
+| `docs/PRDWorkspace.md`                    | Staging area for raw ideas, cleared as they merge into the spec.                                  |
 | `docs/` (site)                            | The docs site (Docusaurus, ADR 0014), published to GitHub Pages from `main`.                      |
 | `docs/architecture/`, `docs/api/`         | How each piece works; the API reference is drawn from the contract at build time.                 |
 | `docs/support/`                           | Prod support: alarms, logs, errors, deploy and rollback.                                          |

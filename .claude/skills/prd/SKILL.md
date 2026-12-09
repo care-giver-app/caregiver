@@ -1,6 +1,6 @@
 ---
 name: prd
-description: Use when working on docs/PRD.md or docs/PRDWorkspace.md — refining a workspace idea, merging one into the PRD, writing or changing a definition or UX flow, or recording a gap or open question.
+description: Use when working on the product spec — docs/PRD.md, docs/PRDWorkspace.md, or docs/product/ (an area's .mdx page or its .screens.yaml) — refining a workspace idea, merging one into the PRD, writing or changing a definition or UX flow, or recording a gap or open question.
 ---
 
 # PRD work
