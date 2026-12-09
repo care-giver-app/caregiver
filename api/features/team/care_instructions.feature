@@ -1,4 +1,4 @@
-# PRD: Definitions → Care instructions (a single free-form document … records who last changed it
+# Spec: Definitions → Care instructions (a single free-form document … records who last changed it
 #      and when … Beside the document is a list of emergency contacts … in the order the admin sets,
 #      or none)
 # PRD: Team → Care receiver (the care instructions … with who last changed them and when; emergency
@@ -22,14 +22,14 @@ Feature: Care instructions and emergency contacts
     And the care receiver has no emergency contacts yet
 
   # PRD: Team → Edit care instructions (Save → Care receiver, recording who changed it and when)
-  # PRD: Definitions → Care instructions (kept by the team's admins and readable by every caregiver)
+  # Spec: Definitions → Care instructions (kept by the team's admins and readable by every caregiver)
   Scenario: Instructions an admin writes say who changed them and when
     When "Alex" writes the care instructions for "Grandma": "Morning pills go down with food."
     Then the answer is 200
     When "Sam" opens the care receiver "Grandma"
     Then the care instructions read "Morning pills go down with food.", last changed by "Alex" just now
 
-  # PRD: Definitions → Care instructions (The document records who last changed it and when)
+  # Spec: Definitions → Care instructions (The document records who last changed it and when)
   Scenario: Another admin's change to the instructions is the one recorded
     Given "Jordan" has joined "Riverside" as an admin
     And "Alex" writes the care instructions for "Grandma": "Morning pills go down with food."
@@ -38,7 +38,7 @@ Feature: Care instructions and emergency contacts
     When "Sam" opens the care receiver "Grandma"
     Then the care instructions read "Morning pills with food; walker past the kitchen.", last changed by "Jordan" just now
 
-  # PRD: Definitions → Care instructions (The document records who last changed it — the document,
+  # Spec: Definitions → Care instructions (The document records who last changed it — the document,
   #      beside which the emergency contacts are a list of their own)
   Scenario: Changing the emergency contacts does not change who last changed the instructions
     Given "Jordan" has joined "Riverside" as an admin
@@ -50,7 +50,7 @@ Feature: Care instructions and emergency contacts
     When "Sam" opens the care receiver "Grandma"
     Then the care instructions read "Morning pills go down with food.", last changed by "Alex" just now
 
-  # PRD: Definitions → Care instructions (each a name, a relationship, and a phone number … in the
+  # Spec: Definitions → Care instructions (each a name, a relationship, and a phone number … in the
   #      order the admin sets)
   # PRD: Team → Emergency contacts (each contact's name, relationship, and phone number; the order
   #      they appear in; add a contact, and remove one)

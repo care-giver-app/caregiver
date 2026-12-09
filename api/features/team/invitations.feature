@@ -1,4 +1,4 @@
-# PRD: Definitions → Invitation (An admin creates an invitation for a particular email address …
+# Spec: Definitions → Invitation (An admin creates an invitation for a particular email address …
 #      every invitation also carries an invite code the admin copies and sends)
 # PRD: Team → Invite a caregiver
 Feature: Inviting a caregiver
@@ -18,10 +18,10 @@ Feature: Inviting a caregiver
     Then the answer is 200
     And the invitations pending are for "Sam", each with the invite code it was created with
 
-  # PRD: Definitions → Invitation (A caregiver who signs up with the address they were invited at
+  # Spec: Definitions → Invitation (A caregiver who signs up with the address they were invited at
   #      finds the invitation waiting in the app and accepts it)
-  # PRD: Definitions → Invitation (Every invitation joins a team as a caregiver)
-  # PRD: Definitions → Invitation (An admin can copy it again … for as long as it goes unused)
+  # Spec: Definitions → Invitation (Every invitation joins a team as a caregiver)
+  # Spec: Definitions → Invitation (An admin can copy it again … for as long as it goes unused)
   Scenario: The invitee finds the invitation waiting and joins as a caregiver
     Given "Alex" invites "Sam" to "Riverside"
     Then "Sam" has a pending invitation to "Riverside" from "Alex"
@@ -31,7 +31,7 @@ Feature: Inviting a caregiver
     When "Alex" opens the pending invitations of "Riverside"
     Then no invitations are pending
 
-  # PRD: Definitions → Invitation (every invitation also carries an invite code the admin copies and
+  # Spec: Definitions → Invitation (every invitation also carries an invite code the admin copies and
   #      sends, and the invitee pastes into the app)
   Scenario: The invite code an admin copies joins whoever pastes it
     Given "Alex" invites "Sam" to "Riverside"
@@ -39,7 +39,7 @@ Feature: Inviting a caregiver
     Then the answer is 200
     And "Casey" belongs to "Riverside" as a caregiver
 
-  # PRD: Definitions → Invitation (An admin cannot create one for somebody already on the team)
+  # Spec: Definitions → Invitation (An admin cannot create one for somebody already on the team)
   # PRD: Team → Invite a caregiver (Create invitation, when the address already belongs to someone on
   #      this care team → refused because they are already a member)
   Scenario: Inviting someone already on the team is refused

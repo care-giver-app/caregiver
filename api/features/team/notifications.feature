@@ -1,6 +1,6 @@
 # PRD: Team → Team notification settings (which kinds of reminder and alert this team should send
 #      you — chosen by kind for the whole team, not tracker by tracker)
-# PRD: Definitions → Notification (What they want to be told about … belongs to each care team
+# Spec: Definitions → Notification (What they want to be told about … belongs to each care team
 #      separately)
 Feature: What a care team tells a caregiver about
   Each caregiver chooses, team by team and kind by kind, which reminders and

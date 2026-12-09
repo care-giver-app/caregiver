@@ -87,7 +87,7 @@ Feature: What needs attention on Home
       | when         | item                   | by |
       | 49 hours ago | Medication, unrecorded |    |
 
-  # PRD: Definitions → Tracker (pausing: its thresholds stop raising alerts, and it leaves Home)
+  # Spec: Definitions → Tracker (pausing: its thresholds stop raising alerts, and it leaves Home)
   Scenario: A paused tracker contributes nothing
     Given "Grandma" has a tracker "Shower"
     And "Shower" is watched by a gap of 72 hours

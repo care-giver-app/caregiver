@@ -1,6 +1,6 @@
 # PRD: Team → Add care receiver (one care team; admins only: name, time zone)
 # PRD: Team → Edit care receiver
-# PRD: Definitions → Care receiver (archiving stops the future without touching the past)
+# Spec: Definitions → Care receiver (archiving stops the future without touching the past)
 Feature: Adding, changing, archiving and restoring a care receiver
   An admin adds a care receiver with a name and a time zone, and can change
   either. A receiver the team stops caring for is archived: still readable
@@ -30,7 +30,7 @@ Feature: Adding, changing, archiving and restoring a care receiver
     When "Sam" opens the care receivers of "Riverside"
     Then the care receivers listed are "Nana"
 
-  # PRD: Definitions → Care receiver (A care receiver can be archived … the receiver leaves Home, the
+  # Spec: Definitions → Care receiver (A care receiver can be archived … the receiver leaves Home, the
   #      receiver switcher and Quick log … readable by the team from Team)
   # PRD: Team → Care team (the team's archived care receivers, in a group of their own)
   Scenario: An archived care receiver moves to the team's archived receivers
@@ -44,7 +44,7 @@ Feature: Adding, changing, archiving and restoring a care receiver
     Then the answer is 200
     And the care receivers listed are "Grandpa"
 
-  # PRD: Definitions → Care receiver (Everything recorded about them stays, readable by the team from
+  # Spec: Definitions → Care receiver (Everything recorded about them stays, readable by the team from
   #      Team but no longer changed)
   # PRD: Team → Care receiver (when archived, all of it unchanged but read-only)
   Scenario: An archived care receiver can be read but not changed
@@ -67,7 +67,7 @@ Feature: Adding, changing, archiving and restoring a care receiver
     Then the care instructions read "Morning pills go down with food.", last changed by "Alex" just now
     And the care receiver has no emergency contacts yet
 
-  # PRD: Definitions → Care receiver (an admin can restore them, returning everything as it was)
+  # Spec: Definitions → Care receiver (an admin can restore them, returning everything as it was)
   # PRD: Team → Care receiver (Restore → Care receiver, no longer archived)
   Scenario: A restored care receiver is back among the team's receivers
     Given "Riverside" looks after "Grandma"
@@ -81,9 +81,9 @@ Feature: Adding, changing, archiving and restoring a care receiver
     When "Sam" opens the archived care receivers of "Riverside"
     Then no care receivers are listed
 
-  # PRD: Definitions → Care receiver (archiving … their schedules stop generating)
+  # Spec: Definitions → Care receiver (archiving … their schedules stop generating)
   # PRD: Team → Archive this care receiver? (what stops — … their schedules stop)
-  # PRD: Definitions → Care receiver (an admin can restore them, returning everything as it was)
+  # Spec: Definitions → Care receiver (an admin can restore them, returning everything as it was)
   Scenario: Archiving stops a receiver's schedules, and restoring starts them again
     Given "Riverside" looks after "Grandma"
     And "Grandma" has a tracker "Medication"
@@ -96,7 +96,7 @@ Feature: Adding, changing, archiving and restoring a care receiver
     Then the answer is 204
     And something is waiting ahead of "Medication"
 
-  # PRD: Definitions → Care receiver (If a receiver's time zone changes … their routines keep their
+  # Spec: Definitions → Care receiver (If a receiver's time zone changes … their routines keep their
   #      wall-clock times and shift with them)
   # PRD: Team → Edit care receiver (time zone — changing it keeps the receiver's routines at their
   #      wall-clock times and shifts them along)

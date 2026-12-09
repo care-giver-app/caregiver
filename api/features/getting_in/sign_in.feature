@@ -18,7 +18,7 @@ Feature: Signing in
     When someone who has not signed in asks for their account
     Then the answer is 401
 
-  # PRD: Definitions → Caregiver (closing an account takes away their way back in)
+  # Spec: Definitions → Caregiver (closing an account takes away their way back in)
   Scenario: A caregiver whose account has been closed is refused
     Given "Sam" has closed their account
     When "Sam" signs in

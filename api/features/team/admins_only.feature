@@ -1,4 +1,4 @@
-# PRD: Definitions → Admin (Admins invite and remove caregivers, promote other caregivers to admin and
+# Spec: Definitions → Admin (Admins invite and remove caregivers, promote other caregivers to admin and
 #      demote them again, and manage the team's care receivers, trackers, care instructions, and
 #      coverage … admins additionally manage the team's setup)
 # PRD: Team → Care receiver (Every caregiver reads all of it; only admins change any of it)

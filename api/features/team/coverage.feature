@@ -1,5 +1,5 @@
-# PRD: Definitions → Assignment
-# PRD: Definitions → Coverage schedule
+# Spec: Definitions → Assignment
+# Spec: Definitions → Coverage schedule
 # PRD: Team → Care receiver (who is on duty; the assignments ahead; the coverage schedules behind
 #      them, in a separate labelled group), An assignment, A coverage schedule,
 #      Remove this coverage schedule?
@@ -15,7 +15,7 @@ Feature: Who covers a care receiver, and when
     And "Jordan" has joined "Riverside" as a caregiver
     And "Riverside" looks after "Grandma"
 
-  # PRD: Definitions → Assignment (Coverage is optional … a team that keeps none simply has no
+  # Spec: Definitions → Assignment (Coverage is optional … a team that keeps none simply has no
   #      assignments, and nothing else in the app changes)
   # PRD: Home (a team that keeps no assignments simply sees nothing there)
   Scenario: A team that keeps no roster has nobody on duty and nothing ahead
@@ -29,7 +29,7 @@ Feature: Who covers a care receiver, and when
     Then the answer is 200
     And no coverage schedules are listed
 
-  # PRD: Definitions → Assignment (Assignments can overlap, since a family member and a paid aide are
+  # Spec: Definitions → Assignment (Assignments can overlap, since a family member and a paid aide are
   #      often present together)
   # PRD: Home (Home also names who is on duty for this receiver right now)
   Scenario: Everyone whose assignment covers this moment is on duty, overlaps and all
@@ -50,7 +50,7 @@ Feature: Who covers a care receiver, and when
     Then the answer is 200
     And the assignments are by "Alex", "Sam" and "Jordan", soonest first
 
-  # PRD: Definitions → Assignment (Admins manage the roster — creating, changing, and reassigning a
+  # Spec: Definitions → Assignment (Admins manage the roster — creating, changing, and reassigning a
   #      team's assignments)
   # PRD: Team → An assignment (the caregiver; when it runs; hand it to someone else; remove it)
   Scenario: An admin adds an assignment, hands it to someone else, and removes it
@@ -78,7 +78,7 @@ Feature: Who covers a care receiver, and when
     When "Alex" removes "Sam"'s assignment
     Then the answer is 409
 
-  # PRD: Definitions → Coverage schedule (A recurring rule that generates assignments, such as
+  # Spec: Definitions → Coverage schedule (A recurring rule that generates assignments, such as
   #      "Trevor, every Tuesday 8am–4pm")
   # PRD: Team → Care receiver (the coverage schedules behind them, in a separate labelled group)
   Scenario: A coverage schedule makes its assignments ahead
@@ -100,7 +100,7 @@ Feature: Who covers a care receiver, and when
     When "Jordan" opens the assignments ahead of "Grandma"
     Then "Sam" is assigned tomorrow from 22:00 to 06:00 the next day
 
-  # PRD: Definitions → Coverage schedule (A schedule can end on a set date, so a temporary
+  # Spec: Definitions → Coverage schedule (A schedule can end on a set date, so a temporary
   #      arrangement stops on its own)
   # PRD: Team → A coverage schedule (when it ends, if it ends)
   Scenario: A coverage schedule with an end date stops on its own
@@ -113,7 +113,7 @@ Feature: Who covers a care receiver, and when
     And "Sam" is not assigned in 4 days
     And "Sam" is not assigned in 5 days
 
-  # PRD: Definitions → Coverage schedule (A single generated assignment can be handed to another
+  # Spec: Definitions → Coverage schedule (A single generated assignment can be handed to another
   #      caregiver without touching the rule behind it … An assignment changed that way belongs to
   #      no rule afterward)
   # PRD: Team → An assignment (Save, hand to someone else, or remove → Care receiver, with the rule
@@ -142,7 +142,7 @@ Feature: Who covers a care receiver, and when
     When "Jordan" opens the coverage schedules of "Grandma"
     Then the coverage schedules listed are for "Sam"
 
-  # PRD: Definitions → Coverage schedule (Changing the rule later — a later start, a different day —
+  # Spec: Definitions → Coverage schedule (Changing the rule later — a later start, a different day —
   #      redraws the assignments still ahead of it, except any that someone already changed by
   #      hand: the Tuesday somebody agreed to cover stays theirs)
   Scenario: Changing a rule redraws what is ahead but keeps the day someone agreed to cover
@@ -155,7 +155,7 @@ Feature: Who covers a care receiver, and when
     And "Sam" is not assigned tomorrow
     And "Sam" is assigned in 2 days from 09:00 to 17:00
 
-  # PRD: Definitions → Coverage schedule (removing one stops the future without rewriting the past
+  # Spec: Definitions → Coverage schedule (removing one stops the future without rewriting the past
   #      … the ones still ahead go with the rule … An assignment changed that way belongs to no
   #      rule afterward, and stays or goes on its own)
   # PRD: Team → Remove this coverage schedule? (what goes — the rule, and every assignment it made
@@ -171,7 +171,7 @@ Feature: Who covers a care receiver, and when
     When "Sam" opens the coverage schedules of "Grandma"
     Then no coverage schedules are listed
 
-  # PRD: Definitions → Assignment (Admins manage the roster)
+  # Spec: Definitions → Assignment (Admins manage the roster)
   # PRD: Team → Care receiver (an assignment, or add one — admin; a coverage schedule, or add one —
   #      admin)
   Scenario: A caregiver who is not an admin cannot change the roster
@@ -190,7 +190,7 @@ Feature: Who covers a care receiver, and when
     When "Sam" removes "Jordan"'s coverage schedule
     Then the answer is 403
 
-  # PRD: Definitions → Care team (Their place on the roster goes with the access: the assignments
+  # Spec: Definitions → Care team (Their place on the roster goes with the access: the assignments
   #      still ahead of them are removed, one they are partway through ends the moment they go, and
   #      any coverage schedule that names them ends that day)
   # PRD: Team (The assignments still ahead of them go with them, and one they are partway through
@@ -237,7 +237,7 @@ Feature: Who covers a care receiver, and when
     When "Jordan" opens the coverage schedules of "Grandma"
     Then the answer is 200
 
-  # PRD: Definitions → Care receiver (If a receiver's time zone changes … their routines keep their
+  # Spec: Definitions → Care receiver (If a receiver's time zone changes … their routines keep their
   #      wall-clock times and shift with them)
   # PRD: Team → Edit care receiver (time zone — changing it keeps the receiver's routines at their
   #      wall-clock times and shifts them along)

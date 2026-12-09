@@ -13,7 +13,7 @@ Feature: Editing a tracker
     And "Blood pressure" has a number field "Systolic" expected between 90 and 140
     And "Blood pressure" has a number field "Pulse"
 
-  # PRD: Definitions → Field (a field is never deleted, because deleting one would take real readings with it)
+  # Spec: Definitions → Field (a field is never deleted, because deleting one would take real readings with it)
   # PRD: Trackers → Edit tracker (a switch that pauses or resumes it — never deletes it)
   # Contract: PUT /v1/trackers/{trackerId} answers 400 when fields leaves out an existing field
   Scenario: A field cannot be deleted once the tracker exists
@@ -22,7 +22,7 @@ Feature: Editing a tracker
     When "Alex" opens "Blood pressure"
     Then it collects "Systolic" and "Pulse"
 
-  # PRD: Definitions → Field (a choice field's options can be added, renamed, and retired, but never deleted)
+  # Spec: Definitions → Field (a choice field's options can be added, renamed, and retired, but never deleted)
   # Contract: PUT /v1/trackers/{trackerId} answers 400 when an existing choice option is dropped
   Scenario: A choice field's option cannot be deleted
     Given "Grandma" has a tracker "Mood"
@@ -40,7 +40,7 @@ Feature: Editing a tracker
     When "Alex" opens "Blood pressure"
     Then its "Systolic" field is still a number
 
-  # PRD: Definitions → Field (a field can be paused, which stops it being collected; a paused field
+  # Spec: Definitions → Field (a field can be paused, which stops it being collected; a paused field
   #      resumes where it left off)
   Scenario: A field is paused and resumed
     When "Alex" pauses the "Pulse" field of "Blood pressure"
@@ -51,7 +51,7 @@ Feature: Editing a tracker
     Then the answer is 200
     And its "Pulse" field is active
 
-  # PRD: Definitions → Threshold (a tracker has schedules or a gap, never both; an admin changing
+  # Spec: Definitions → Threshold (a tracker has schedules or a gap, never both; an admin changing
   #      either is told what they are about to lose)
   # Contract: PUT /v1/trackers/{trackerId} answers 409 SchedulesOrGap when a gap is turned on over schedules
   Scenario: Turning on a gap over a tracker's schedules is refused
@@ -63,7 +63,7 @@ Feature: Editing a tracker
     Then it is not watched by a gap
     And it has 1 schedule
 
-  # PRD: Definitions → Threshold (choosing one means giving up the other, and an admin changing
+  # Spec: Definitions → Threshold (choosing one means giving up the other, and an admin changing
   #      either is told what they are about to lose)
   # PRD: Trackers → Edit tracker (the rule that a tracker has schedules or a gap but never both,
   #      enforced here, telling an admin what they are about to lose)

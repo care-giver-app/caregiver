@@ -13,7 +13,8 @@ raw, get refined, and then leave.
 
 **The spec is moving.** Areas that have moved live in the docs site's Product section,
 `docs/product/<area>.mdx`, with their screens in `docs/product/<area>.screens.yaml`; their PRD
-section is only a link. Everything else is still in `docs/PRD.md`. Edit an area where it lives now,
+section is only a link. Definitions have moved to `docs/product/definitions.md`, one `###` heading
+per term. Everything else is still in `docs/PRD.md`. Edit an area where it lives now,
 never both. Moved pages follow the plain style in `AGENTS.md` (what happens, then why, in separate
 sentences; no figures of speech), not the PRD's denser voice described below. A moved area's flow
 is drawn from its YAML, so it has no mermaid block to edit.

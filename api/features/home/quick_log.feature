@@ -14,7 +14,7 @@ Feature: Logging and planning from Quick log
     And "Riverside" looks after "Grandma"
 
   # PRD: Home → Quick log (Done, after a logging run: Home, with the new entries in the day behind it)
-  # PRD: Definitions → Entry (Logged — a caregiver logged it, so it carries the time it occurred and
+  # Spec: Definitions → Entry (Logged — a caregiver logged it, so it carries the time it occurred and
   #      who logged it)
   Scenario: Care logged ad hoc lands in its day with who logged it
     Given "Grandma" has a tracker "Walk"
@@ -50,7 +50,7 @@ Feature: Logging and planning from Quick log
 
   # PRD: Home (a planned run pre-fills rather than records: a reading nobody has taken yet is left
   #      blank for whoever takes it)
-  # PRD: Definitions → Field (a field is either required or optional)
+  # Spec: Definitions → Field (a field is either required or optional)
   Scenario: A required reading is required when logging but may be left blank when planning
     Given "Grandma" has a tracker "Blood pressure"
     And "Blood pressure" has a number field "Systolic" expected between 90 and 140
@@ -63,7 +63,7 @@ Feature: Logging and planning from Quick log
       | tracker        | when            | schedule |
       | Blood pressure | 2 days from now |          |
 
-  # PRD: Definitions → Tracker (pausing: no new entries can be logged against it)
+  # Spec: Definitions → Tracker (pausing: no new entries can be logged against it)
   Scenario: A paused tracker cannot be logged
     Given "Grandma" has a tracker "Walk"
     And "Walk" was paused 1 day ago

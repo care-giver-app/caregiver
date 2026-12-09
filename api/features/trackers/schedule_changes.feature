@@ -1,6 +1,6 @@
 # PRD: Trackers → A schedule (one recurring rule on a tracker, and the values it pre-fills; admins only)
 # PRD: Trackers → Remove this schedule?
-# PRD: Definitions → Tracker schedule
+# Spec: Definitions → Tracker schedule
 Feature: Adding, changing and removing a tracker's schedules
   A schedule is written the moment its own sheet is saved, and its occurrences
   start existing as soon as it does. Removing one takes the plan rather than
@@ -24,7 +24,7 @@ Feature: Adding, changing and removing a tracker's schedules
     Then the schedules listed are "Morning dose"
     And the "Morning dose" schedule is at 08:00
 
-  # PRD: Definitions → Tracker schedule (left blank, it defaults to one derived from the schedule itself)
+  # Spec: Definitions → Tracker schedule (left blank, it defaults to one derived from the schedule itself)
   # PRD: Trackers (left unlabelled it takes a name derived from itself, so three schedules on one
   #      tracker read as a regimen rather than as three copies of the tracker's name)
   Scenario: A schedule added without a label is named for its days and time
@@ -45,7 +45,7 @@ Feature: Adding, changing and removing a tracker's schedules
     When "Sam" opens "Medication"
     Then nothing about it needs attention
 
-  # PRD: Definitions → Threshold (a tracker has schedules or a gap, never both; an admin changing
+  # Spec: Definitions → Threshold (a tracker has schedules or a gap, never both; an admin changing
   #      either is told what they are about to lose)
   # PRD: Trackers → A schedule (what a gap costs: the first schedule on a tracker watched by one says so)
   # Contract: POST /v1/trackers/{trackerId}/schedules answers 409 SchedulesOrGap over a gap unless replace_gap
@@ -72,7 +72,7 @@ Feature: Adding, changing and removing a tracker's schedules
     When "Sam" reads the schedules of "Medication"
     Then the "Morning dose" schedule is at 09:00
 
-  # PRD: Definitions → Tracker schedule (removing one takes the plan rather than the care: every
+  # Spec: Definitions → Tracker schedule (removing one takes the plan rather than the care: every
   #      occurrence still waiting goes with the rule, while every entry already logged, skipped, or
   #      unrecorded stays exactly where it was)
   # PRD: Trackers → Remove this schedule? (what stays — every entry already logged, skipped or

@@ -1,5 +1,5 @@
 # PRD: Trackers → Schedules (one tracker's schedules, read by anyone on the team)
-# PRD: Definitions → Tracker schedule
+# Spec: Definitions → Tracker schedule
 Feature: A tracker's schedules
   Every caregiver on the team can read a tracker's schedules. A schedule left
   unlabelled takes a name derived from itself, so several schedules on one
@@ -27,7 +27,7 @@ Feature: A tracker's schedules
     Then the answer is 200
     And the schedules are named "Morning dose" and one named for its days and time rather than "Medication"
 
-  # PRD: Definitions → Care team (every care receiver, tracker, and entry belongs to exactly one care team)
+  # Spec: Definitions → Care team (every care receiver, tracker, and entry belongs to exactly one care team)
   # Contract: GET /v1/trackers/{trackerId}/schedules answers 403 to a caller not on the team
   Scenario: Someone not on the care team cannot read the schedules
     When "Riley" reads the schedules of "Medication"

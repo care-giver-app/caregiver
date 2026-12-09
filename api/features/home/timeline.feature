@@ -14,7 +14,7 @@ Feature: The daily timeline
   # PRD: Home (the entries logged that day and the journal notes written about it, in time order,
   #      and among them the occurrences the day expected — the dose nobody wrote down, the one
   #      somebody skipped)
-  # PRD: Definitions → Journal note (they sit in the daily timeline in time order among the entries)
+  # Spec: Definitions → Journal note (they sit in the daily timeline in time order among the entries)
   Scenario: A day holds what was logged, skipped and unrecorded, and its notes, in time order
     Given "Grandma" has a tracker "Medication"
     And "Medication" has these entries:
@@ -71,7 +71,7 @@ Feature: The daily timeline
     When "Sam" opens the timeline of "Grandma" for tomorrow
     Then the answer is 400
 
-  # PRD: Definitions → Tracker (pausing: everything already logged stays exactly where it was, in the
+  # Spec: Definitions → Tracker (pausing: everything already logged stays exactly where it was, in the
   #      timelines it appeared in)
   # PRD: Home (the day's timeline stays, because paused trackers' entries still belong to the days
   #      they happened on)

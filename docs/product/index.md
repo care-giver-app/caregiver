@@ -26,6 +26,9 @@ The product spec is moving here from `docs/PRD.md` one area at a time
 ([ADR 0014](../decisions/0014-docs-site-replaces-prd.md)). Until an area has moved, it is still in
 the PRD.
 
+The words the product uses, such as _care team_, _entry_ and _alert_, are defined on
+[Definitions](./definitions.md).
+
 ## The problem
 
 When someone needs care, several caregivers often share it and need to coordinate. Each caregiver

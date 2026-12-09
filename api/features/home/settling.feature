@@ -1,4 +1,4 @@
-# PRD: Definitions → Entry (a caregiver can log an unrecorded entry at any point afterward and set
+# Spec: Definitions → Entry (a caregiver can log an unrecorded entry at any point afterward and set
 #      the time the care actually occurred; an unrecorded entry can equally be skipped, and skipping
 #      settles it)
 # PRD: Home → Quick log (a picked occurrence's step offers Log it or Skip, with a note either way)
@@ -38,7 +38,7 @@ Feature: Settling an occurrence
     Then it is the "Medication" entry logged by "Sam", at 1 hour ago
     And it came from the "Morning" schedule
 
-  # PRD: Definitions → Entry (Skipped — the entry carries who skipped it and when, and a note if they
+  # Spec: Definitions → Entry (Skipped — the entry carries who skipped it and when, and a note if they
   #      leave one, usually saying why. A skip is a decision, not a care failure, so it never counts
   #      as unrecorded)
   # PRD: Home (the timeline holds the occurrences the day expected — the one somebody skipped)
@@ -61,7 +61,7 @@ Feature: Settling an occurrence
       | when        | item                | by  |
       | 3 hours ago | Medication, skipped | Sam |
 
-  # PRD: Definitions → Entry (Skipped — whether or not its time has already passed)
+  # Spec: Definitions → Entry (Skipped — whether or not its time has already passed)
   Scenario: Care still to come can be skipped ahead of time
     Given "Medication" has these entries from its "Morning" schedule:
       | state     | when             |
@@ -71,7 +71,7 @@ Feature: Settling an occurrence
     When "Sam" opens Coming up for "Grandma"
     Then nothing is coming up
 
-  # PRD: Definitions → Entry (a caregiver who skipped the evening dose and then learns it was given
+  # Spec: Definitions → Entry (a caregiver who skipped the evening dose and then learns it was given
   #      after all can edit the entry and log it, moving it from skipped to logged)
   # PRD: Home → Entry detail (Edit, when the entry is skipped, and editing it logs the care after all)
   Scenario: A skipped occurrence edited is logged after all
@@ -85,7 +85,7 @@ Feature: Settling an occurrence
     And it came from the "Morning" schedule
     And the entry was last changed by "Alex"
 
-  # PRD: Definitions → Tracker (pausing: no new entries can be logged against it, and it leaves the
+  # Spec: Definitions → Tracker (pausing: no new entries can be logged against it, and it leaves the
   #      logging picker)
   Scenario: An occurrence of a paused tracker cannot be logged
     Given "Grandma" has a tracker "Zinc"

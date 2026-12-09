@@ -1,4 +1,4 @@
-# PRD: Definitions → Journal note (every caregiver writes journal notes, and any caregiver can edit
+# Spec: Definitions → Journal note (every caregiver writes journal notes, and any caregiver can edit
 #      or delete any of them; a note carries the time it is about rather than the time it was typed)
 Feature: Writing, editing and deleting a journal note
   A journal note is about a time that has already come, and sits in that
@@ -10,7 +10,7 @@ Feature: Writing, editing and deleting a journal note
     And "Sam" is already a caregiver on "Riverside"
     And "Riverside" looks after "Grandma"
 
-  # PRD: Definitions → Journal note (they sit in the daily timeline in time order among the entries
+  # Spec: Definitions → Journal note (they sit in the daily timeline in time order among the entries
   #      logged that day; a caregiver writing up Tuesday on Wednesday morning puts it where it belongs)
   Scenario: A note sits in the day it is about
     When "Sam" writes a journal note about "Grandma" as of 15:00 1 day ago: "Granddaughter visited, mood lifted"
@@ -26,7 +26,7 @@ Feature: Writing, editing and deleting a journal note
     When "Sam" writes a journal note about "Grandma" as of 2 hours from now: "Will be tired after the trip"
     Then the answer is 400
 
-  # PRD: Definitions → Journal note (a note records who wrote it and, if it has since been changed,
+  # Spec: Definitions → Journal note (a note records who wrote it and, if it has since been changed,
   #      who changed it last and when)
   # PRD: Home → Journal note (who wrote it, and the time it is about; who changed it last and when)
   Scenario: Another caregiver rewrites a note, which keeps its author and says who changed it
