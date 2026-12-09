@@ -50,7 +50,7 @@ final class ActiveReceiverModel {
         /// whether they are its admin.
         case noReceivers(team: Account.Team, canManage: Bool)
         /// On no care team at all: they left their last one on Team, which says so and
-        /// offers the ways in. The next launch takes them to Join a care team (PRD "Team").
+        /// offers the ways in. The next launch takes them to Join a care team (spec "Team").
         case noTeam
         case failed(AppError)
     }

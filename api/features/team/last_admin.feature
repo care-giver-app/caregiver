@@ -1,4 +1,4 @@
-# PRD: Team (A care team always has an admin. Nothing anyone does may leave one without: the last
+# Spec: Team (A care team always has an admin. Nothing anyone does may leave one without: the last
 #      admin cannot demote themselves, cannot leave … and each attempt is refused with the same
 #      answer — promote someone first)
 # Spec: Definitions → Care team (A team always has at least one admin)
@@ -10,13 +10,13 @@ Feature: A care team always has an admin
     Given "Alex" has created the care team "Riverside"
     And "Sam" has joined "Riverside" as a caregiver
 
-  # PRD: Team → A caregiver (demote or remove the team's only admin → refused with the reason)
+  # Spec: Team → A caregiver (demote or remove the team's only admin → refused with the reason)
   Scenario: The only admin cannot make themselves a caregiver
     When "Alex" makes "Alex" a caregiver on "Riverside"
     Then the answer is 409 saying "promote someone first"
     And "Alex" belongs to "Riverside" as an admin
 
-  # PRD: Team → Care team (Leave this care team, when you are the team's only admin → refused with
+  # Spec: Team → Care team (Leave this care team, when you are the team's only admin → refused with
   #      the reason rather than a greyed-out row)
   Scenario: The only admin cannot leave
     When "Alex" leaves "Riverside"

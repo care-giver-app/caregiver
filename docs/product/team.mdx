@@ -1,0 +1,250 @@
+---
+title: Team
+sidebar_position: 6
+description: Which care teams a caregiver is on, who they look after, who else helps, and switching receivers.
+---
+
+import Screens from '@site/src/components/Screens';
+
+# Team
+
+Team answers who is involved in the care: which care teams a caregiver belongs to, which care
+receivers each team looks after, and who else is helping.
+
+Team is about the caregiver, not a care receiver. Switching receivers reloads Home and Trackers and
+leaves Team exactly as it was, because Team is where a receiver is switched.
+
+Words like _care team_, _admin_ and _assignment_ have the meanings on
+[Definitions](./definitions.md).
+
+## How Team works
+
+### There is no active care team
+
+The app has an active care receiver but no active care team. A care receiver belongs to exactly one
+team, so choosing a receiver already chooses a team. A second thing to be "in" would be a second
+thing to get wrong. A caregiver could be reading Michele's Home while the app believed they were in
+another family, and nothing on screen could explain that.
+
+Home names the receiver and their team together in its header. The team shown is simply the one
+that receiver belongs to.
+
+### Switching happens only on Team
+
+Receivers are switched only on Team. A sheet on Home that changed the receiver and a tab that changed
+the receiver would be two ways to make one decision. Only Team can also show what a care team is:
+who else is on it, who is being cared for, and what invitations are waiting. So Team is the one that
+stays.
+
+The cost is small. Switching receivers takes a trip to another tab instead of a tap on the header.
+A caregiver who switches often is on more than one team, and that is exactly who needs the rest of
+this screen.
+
+Home's header opens the care receiver, not Team. Tapping a person's name asks about that person,
+and the tab bar is already the way to their team.
+
+### Everyone can see the roster
+
+Every caregiver can see who else is on their team and what role each person has. This is not just
+for admins. Deciding whether to hand a problem to someone means knowing who is there. A team where
+only admins could see who was on the team would have to coordinate by asking.
+
+### A team always has an admin
+
+Nothing anyone does can leave a care team without an admin. The last admin cannot demote
+themselves, cannot leave, and cannot close their account. Each attempt is refused with the same
+answer: promote someone first.
+
+A team with no admin could never again invite a caregiver, add a receiver or create a tracker, and
+nothing in the app could fix that.
+
+### Leaving keeps the record
+
+Leaving removes access, not the record. When a caregiver leaves a team, or is removed from one, every
+entry and journal note they wrote stays where it is, under their name. This is the same as when a
+caregiver closes their account.
+
+Their assignments still ahead are removed with them. An assignment they are partway through ends
+when they leave, for the same reason.
+
+## The teams you belong to
+
+The Team tab lists every care team the caregiver belongs to, each team's care receivers, and the
+ways into a new team.
+
+### Opening and switching receivers
+
+Tapping a receiver opens that receiver. Tapping a person's name asks about that person, which is
+also why Home's header opens the care receiver.
+
+Switching is a separate button on the row. **Switch** makes that receiver the active one and leaves
+the caregiver on Team, with **Active** moving to that row. A caregiver comparing their receivers is
+already on Team, and sending them away would only make them come back to switch again.
+
+At the same moment, Home's stack goes back to its top. That way the Home tab never shows one
+receiver's screens under another receiver's name.
+
+The active receiver's row shows **Active** where the button would be, instead of a Switch button that
+would do nothing. Outside Home, that label is the only place that says whose Home the caregiver is
+looking at.
+
+### Adding a receiver
+
+Adding a receiver makes them active and opens their Home. A receiver added a moment ago is the one
+the caregiver wants to set up next. Their Home has no trackers yet, so it offers the first one, and
+setup continues from there.
+
+### Creating a team
+
+Creating a care team stays on Team. A team created a moment ago has no receivers and no caregivers
+except the person who created it, so there is nothing to open yet. The new row on Team is what they
+act on next.
+
+### Invitations
+
+Invitations waiting for the caregiver's email address appear on Team, whatever teams they already
+belong to. An invite code can be pasted here too, not only when first joining.
+
+Being invited to a second team is normal for anyone who helps two families. If the app only showed
+invitations to people with no team, the second family would have to work it out themselves.
+
+### Leaving your last team
+
+A caregiver who leaves their last care team stays on Team. Team says they are on no care team and
+offers the same ways in as Join a care team: any invitation waiting for them, an invite code to
+paste, and creating a team of their own. They are already on a screen that does this, so sending them
+somewhere else would only show a second screen saying the same thing.
+
+Until then, Home says only that they are on no care team and that Team has the ways into one. Home
+has no receiver to show and nothing of its own to offer.
+
+The next time the app launches, it opens Join a care team, as it does for anyone with no team.
+
+## One care team
+
+The Care team screen shows who is on a team, who has been invited, and what the team notifies you
+about.
+
+### Inviting
+
+Creating an invitation returns to the Care team screen, not anywhere new. The invitation is now a
+row in the pending list with its code next to it, and copying that code is what the admin does next.
+
+The code can be copied for as long as the invitation is unused. An admin who sent it to the wrong
+place can send it again without anyone starting over.
+
+### Actions on a caregiver
+
+The actions on a caregiver are on that caregiver's row. Every one of them is about a particular
+person. A Manage button for the whole screen would make an admin say who twice.
+
+A caregiver tapping their own row is offered only leaving. The roster is the team's business, and
+your own membership is yours.
+
+The last caregiver on a team is offered closing it instead. Nobody is left to hand it to, and telling
+them to make someone else an admin would be advice they cannot follow.
+
+Whatever the last admin is not allowed to do is refused here, with the reason. It is not shown as a
+greyed-out row, because a control that simply does nothing teaches nothing.
+
+### Team notification settings
+
+Team notification settings is where this team's reminders and alerts are chosen.
+
+- **Settings** holds the channels (push, email, or neither), set once for the whole account.
+- **Team notification settings** holds what to be told about, set team by team.
+
+How someone wants to be reached does not change from one family to the next, but how involved they
+are does.
+
+## One care receiver
+
+The Care receiver screen holds everything about a person that is not an entry.
+
+### One screen for everything
+
+Care receiver is reached two ways: a receiver's row on Team, and Home's header, which is where a
+caregiver already is when they need it.
+
+It holds the standing knowledge about a person. It is one screen instead of three, because a
+caregiver who needs it needs all of it: what the instructions say, who to call, and who is meant to
+be there.
+
+- **The instructions** show who last changed them and when, right on the screen. A caregiver reading
+  at 2am can tell current instructions from something written a year ago.
+- **Emergency contacts** are rows with a phone number that dials. They are not a paragraph to read a
+  number out of.
+
+Every caregiver can read all of it. Only admins can change any of it.
+
+### When something is missing
+
+A receiver added five minutes ago has none of this yet. Neither does one whose team coordinates
+informally. Each part says so in one line: no instructions yet, no emergency contacts yet, nobody
+assigned. An admin is also offered a way to add one. A caregiver sees only the line.
+
+A blank space would look like a screen that failed to load. A team that keeps no roster should see
+that it keeps none, not nothing at all.
+
+### Coverage
+
+Coverage is on the Care receiver screen, not on a screen of its own. A roster is short: a few
+assignments and the one or two rules behind them. The caregiver who opens a receiver to find out who
+is meant to be there is the same one who wanted to know how to look after them. Splitting the two
+would cost a tap and gain nothing.
+
+Both kinds are created here, in two labeled groups:
+
+- a one-off **assignment**, for the Thursday someone is covering
+- a **coverage schedule**, for the Tuesday someone always has
+
+They are kept apart because a rotation and a favor are different things. Covering one Tuesday for
+someone should not rewrite the routine.
+
+Opening a single assignment offers handing it to another caregiver or removing it. Either way, the
+rule that created it stays exactly as it was.
+
+A rule can be removed too, and that asks first, because it removes every assignment it created that
+is still ahead. Dropping a single Thursday loses only that Thursday.
+
+Either way, the Tuesdays already past stay. They say who was responsible, and a decision made this
+week should not rewrite that.
+
+## Sheets and pushed screens
+
+Care team, Care receiver and Team notification settings are pushed screens.
+
+These are sheets: Add care receiver, Create a care team, Invite a caregiver, the caregiver actions,
+Edit care receiver, Edit care instructions, Emergency contacts, an assignment, a coverage schedule,
+the removal confirmation, and the leave confirmation.
+
+Two actions do not open anything:
+
+- Calling a contact hands off to the phone.
+- Accepting an invitation turns that row into a care team on the list already in front of the
+  caregiver.
+
+## Screens
+
+<Screens area="team" />
+
+## Gaps {#gaps}
+
+- **A pending invitation can be copied but not withdrawn or changed.** An admin who invited the wrong
+  address cannot cancel or change it. The two-week expiry is the only thing that ends it. This also
+  leaves used-up invitations on screen. If two invitations are sent to one person and one is
+  accepted, the other stays in their waiting list and in the team's pending list, refusing politely,
+  until it expires.
+- **Nothing shows the time nobody is covering.** Assignments exist so a team can see uncovered time
+  before it happens instead of finding out afterward. But the Care receiver screen lists the
+  assignments that exist, not the hours that have none. No screen answers "is Thursday covered?" for
+  a Thursday nobody has filled.
+- **Nothing describes how a former teammate looks on the roster.** Entries keep the name of a
+  caregiver who left, the same way they keep the name of one who closed their account. Nothing says
+  whether the team can still see who that was, or whether they show as a former caregiver on the
+  roster too.
+- **Nothing says what a time zone change does to care it moves into the past.** Changing a care
+  receiver's time zone keeps their routines at the same clock times. So a move east can put something
+  still ahead behind the clock: today's 8:00 dose, moved to 8:00 in a zone where it is already
+  11:00. Nothing says whether that care becomes unrecorded straight away and needs attention, or
+  whether it is dropped, the way a new schedule skips a time already past.

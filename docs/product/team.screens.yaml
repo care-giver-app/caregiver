@@ -1,0 +1,396 @@
+# The Team screens. The page product/team.mdx draws its diagrams from this file, and
+# scripts/check-screens.py checks it. The fields are described on product/index.md.
+
+- screen: Team
+  kind: tab
+  scope: >
+    The caregiver, not a care receiver. Switching receivers reloads Home and Trackers and leaves Team
+    exactly as it was, because Team is the screen where a receiver is switched.
+  contains:
+    - each care team the caregiver belongs to, and their role in it
+    - each team's care receivers, not counting archived ones, with the active one marked Active and
+      every other one offering Switch
+    - invitations waiting for your email, each with its team and who invited you
+    - paste an invite code
+    - create a care team
+  exits:
+    - action: a care receiver
+      to: Care receiver
+      as: push
+    - action: Switch, on a care receiver's row
+      when: that receiver is not the active one
+      to: >
+        Team, with that receiver now active and marked Active, and Home's stack back at its top
+      as: stays
+    - action: a care team
+      to: Care team
+      as: push
+    - action: Add care receiver
+      admin: true
+      to: Add care receiver
+      as: sheet
+    - action: Create a care team
+      to: Create a care team
+      as: sheet
+    - action: Accept an invitation
+      to: Team, with that care team now a row on the list
+      as: stays
+    - action: paste a valid invite code
+      to: Team, with that care team now a row on the list
+      as: stays
+    - action: paste a code
+      when: the code is invalid, expired, or already used
+      to: Team, saying only that the code is no longer valid
+      as: stays
+    - action: accept or paste a code
+      when: it is for a care team you already belong to
+      to: Team, refused because you are already a member
+      as: stays
+  empty: >
+    The caregiver belongs to no care team. Team says so, and offers any invitation waiting for them,
+    an invite code to paste, and creating a care team.
+
+- screen: Create a care team
+  kind: sheet
+  scope: A new care team. Whoever creates it becomes its first admin.
+  contains:
+    - care team name
+  exits:
+    - action: Create team
+      to: Team, with the new team a row on the list
+      as: back
+    - action: Cancel
+      to: Team
+      as: back
+
+- screen: Add care receiver
+  kind: sheet
+  scope: >
+    One care team. Admins only. It opens from Team, or from Home when the team has no care receivers
+    yet.
+  contains:
+    - name
+    - time zone
+  exits:
+    - action: Add receiver
+      to: Home, with the new receiver active
+      as: root
+    - action: Cancel
+      to: the screen that raised it
+      as: back
+
+- screen: Care team
+  kind: push
+  scope: One care team.
+  contains:
+    - its name
+    - its caregivers and the role each one has, readable by every caregiver, not only admins
+    - pending invitations, each with its invite code to copy, for admins only
+    - team notification settings
+    - the team's archived care receivers, in a group of their own
+    - leave this care team, or, for the last caregiver on it, close this care team
+  exits:
+    - action: Invite a caregiver
+      admin: true
+      to: Invite a caregiver
+      as: sheet
+    - action: copy an invite code
+      admin: true
+      to: Care team
+      as: stays
+    - action: a caregiver's row
+      admin: true
+      to: A caregiver
+      as: sheet
+    - action: your own row
+      to: Leave this care team?
+      as: sheet
+    - action: your own row
+      when: you are the last caregiver on the team
+      to: Close this care team?
+      as: sheet
+    - action: Team notification settings
+      to: Team notification settings
+      as: push
+    - action: Leave this care team
+      to: Leave this care team?
+      as: sheet
+    - action: Leave this care team
+      when: you are the team's only admin
+      to: Care team, refused with the reason instead of a greyed-out row
+      as: stays
+    - action: an archived care receiver
+      to: Care receiver
+      as: push
+    - action: Close this care team
+      when: you are the last caregiver on the team
+      to: Close this care team?
+      as: sheet
+  open:
+    - >
+      A pending invitation can be copied but not withdrawn or changed. Its two-week expiry is the
+      only thing that ends it.
+
+- screen: Invite a caregiver
+  kind: sheet
+  scope: One care team. Admins only.
+  contains:
+    - email address
+    - once created, the invite code to copy, because the app sends no email for the admin
+  exits:
+    - action: Create invitation
+      to: Care team, with the invitation now in the pending list
+      as: back
+    - action: Create invitation
+      when: the address already belongs to someone on this care team
+      to: Invite a caregiver, refused because they are already a member
+      as: stays
+    - action: Cancel
+      to: Care team
+      as: back
+
+- screen: A caregiver
+  kind: sheet
+  scope: >
+    One caregiver's membership of one care team. Admins only. The actions are on that caregiver's
+    row, not behind a button for the whole screen, so an admin never has to say who twice.
+  contains:
+    - their name and their role
+    - make admin
+    - make caregiver
+    - remove from this care team
+  exits:
+    - action: make admin, make caregiver, or remove
+      admin: true
+      to: Care team
+      as: back
+    - action: demote or remove the team's only admin
+      admin: true
+      to: A caregiver, refused with the reason
+      as: stays
+  open:
+    - >
+      What a caregiver who has left, or been removed, looks like on the roster. Whether the team can
+      still see who they were, and whether they show as a former caregiver here as they do on their
+      entries.
+
+- screen: Team notification settings
+  kind: push
+  scope: >
+    One care team, for the signed-in caregiver. Only what to be told about. Settings holds the
+    channels, once for the whole account.
+  contains:
+    - which kinds of reminder and alert this team should send you, chosen by kind for the whole team,
+      not tracker by tracker
+  exits:
+    - action: turn a reminder or an alert on or off
+      to: Team notification settings
+      as: stays
+
+- screen: Leave this care team?
+  kind: sheet
+  scope: The signed-in caregiver's membership of one care team.
+  contains:
+    - what you lose. Your access, and nothing else
+    - what stays. Every entry and journal note you wrote, where it is, under your name
+  exits:
+    - action: Cancel
+      to: Care team
+      as: back
+    - action: Leave
+      to: Team
+      as: back
+
+- screen: Close this care team?
+  kind: sheet
+  scope: One care team, closed by the last caregiver on it.
+  contains:
+    - what goes. The team, which nobody can reach any longer, and its receivers with it
+    - what stays. Everything recorded in it, kept and not erased. Only support can erase it, when
+      asked
+  exits:
+    - action: Cancel
+      to: Care team
+      as: back
+    - action: Close team
+      to: Team
+      as: back
+
+- screen: Care receiver
+  kind: push
+  scope: >
+    One care receiver. Reached two ways, from their row on Team and from Home's header. One screen
+    instead of three, because a caregiver who needs it needs all of it: what the instructions say,
+    who to call, and who is meant to be there.
+  contains:
+    - their name, time zone and care team
+    - the care instructions, one free-form document, with who last changed them and when, so a
+      caregiver reading at 2am can tell current instructions from something written a year ago
+    - emergency contacts, each a name, a relationship and a phone number, in the order the admin
+      set, as rows that dial, not a paragraph to read a number out of
+    - who is on duty
+    - the assignments ahead
+    - the coverage schedules behind them, in a separate labeled group
+    - when archived, all of it unchanged but read-only, with a way for an admin to restore them
+  exits:
+    - action: call an emergency contact
+      to: the phone
+      as: out
+    - action: Archive
+      admin: true
+      when: the receiver is not archived
+      to: Archive this care receiver?
+      as: sheet
+    - action: Restore
+      admin: true
+      when: the receiver is archived
+      to: Care receiver, no longer archived
+      as: stays
+    - action: Edit
+      admin: true
+      to: Edit care receiver
+      as: sheet
+    - action: Edit, on the care instructions
+      admin: true
+      to: Edit care instructions
+      as: sheet
+    - action: Edit, on the emergency contacts
+      admin: true
+      to: Emergency contacts
+      as: sheet
+    - action: an assignment, or add one
+      admin: true
+      to: An assignment
+      as: sheet
+    - action: a coverage schedule, or add one
+      admin: true
+      to: A coverage schedule
+      as: sheet
+  empty:
+    - >
+      No care instructions have been written. One line says so, with a way for an admin to write
+      them.
+    - No emergency contacts. One line says so, with a way for an admin to add one.
+    - >
+      No assignments and no coverage schedules, which is true of every team that coordinates
+      informally. One line says nobody is assigned, with a way for an admin to add either.
+  open:
+    - >
+      Nothing shows the time nobody is covering. The screen lists the assignments that exist, not the
+      hours that have none, so no screen answers "is Thursday covered?" for a Thursday nobody has
+      filled.
+
+- screen: Archive this care receiver?
+  kind: sheet
+  scope: One care receiver. Admins only.
+  contains:
+    - what stops. Home, the switcher and Quick log no longer show them, their schedules stop, and
+      nothing about them reminds or alerts anyone
+    - what stays. Everything recorded about them, readable from Team, and the way back, because an
+      admin can restore them
+  exits:
+    - action: Cancel
+      to: Care receiver
+      as: back
+    - action: Archive
+      to: Care receiver, now archived
+      as: back
+
+- screen: Edit care receiver
+  kind: sheet
+  scope: One care receiver. Admins only.
+  contains:
+    - name
+    - time zone. Changing it keeps the receiver's routines at the same clock times in the new zone
+  exits:
+    - action: Save
+      to: Care receiver
+      as: back
+    - action: Cancel
+      to: Care receiver
+      as: back
+  open:
+    - >
+      What happens to care still ahead that the new time zone puts in the past. Today's 8:00 dose,
+      moved to 8:00 in a zone where it is already 11:00, would show as unrecorded straight away.
+
+- screen: Edit care instructions
+  kind: sheet
+  scope: One care receiver's instructions. Admins only.
+  contains:
+    - one free-form document, written in the admin's own words, with no list, no categories and no
+      fields
+  exits:
+    - action: Save
+      to: Care receiver, recording who changed it and when
+      as: back
+    - action: Cancel
+      to: Care receiver
+      as: back
+
+- screen: Emergency contacts
+  kind: sheet
+  scope: One care receiver's contacts. Admins only.
+  contains:
+    - each contact's name, relationship and phone number
+    - the order they appear in
+    - add a contact, and remove one
+  exits:
+    - action: Save
+      to: Care receiver
+      as: back
+    - action: Cancel
+      to: Care receiver
+      as: back
+
+- screen: An assignment
+  kind: sheet
+  scope: >
+    One span of time when one named caregiver is responsible for this care receiver. Admins only. It
+    is for coordination, never a permission.
+  contains:
+    - the caregiver
+    - when it runs
+    - hand it to someone else
+    - remove it
+  exits:
+    - action: Save, hand to someone else, or remove
+      admin: true
+      to: Care receiver, with the rule that created it unchanged
+      as: back
+    - action: Cancel
+      to: Care receiver
+      as: back
+
+- screen: A coverage schedule
+  kind: sheet
+  scope: One repeating rule that creates assignments for this care receiver. Admins only.
+  contains:
+    - the caregiver
+    - the days and the hours
+    - when it ends, if it ends
+    - remove it, which asks first
+  exits:
+    - action: Save
+      to: Care receiver
+      as: back
+    - action: Cancel
+      to: Care receiver
+      as: back
+    - action: Remove
+      to: Remove this coverage schedule?
+      as: sheet
+
+- screen: Remove this coverage schedule?
+  kind: sheet
+  scope: One repeating rule on one care receiver.
+  contains:
+    - what goes. The rule, and every assignment it created that is still ahead
+    - what stays. Every assignment for a day already over, still saying who was responsible for it
+  exits:
+    - action: Cancel
+      to: A coverage schedule
+      as: back
+    - action: Remove
+      to: Care receiver
+      as: back

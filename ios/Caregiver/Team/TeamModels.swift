@@ -12,7 +12,7 @@ enum TeamPart<Value: Equatable>: Equatable {
     }
 }
 
-/// Team (PRD "Team"; Figma 450:3226): every care team the caregiver belongs to with its
+/// Team (spec "Team"; Figma 450:3226): every care team the caregiver belongs to with its
 /// care receivers, the invitations waiting for their email, an invite code to paste, and a
 /// team of their own. Scoped to the caregiver, not a care receiver, so switching receivers
 /// leaves it exactly as it was.

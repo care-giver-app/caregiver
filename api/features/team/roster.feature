@@ -1,4 +1,4 @@
-# PRD: Team → Care team (its caregivers and the role each of them holds, readable by every
+# Spec: Team → Care team (its caregivers and the role each of them holds, readable by every
 #      caregiver rather than admins alone)
 # Spec: Definitions → Admin (every caregiver can see who else is on the team and what role they hold)
 Feature: Who is on a care team
@@ -10,7 +10,7 @@ Feature: Who is on a care team
     And "Sam" has joined "Riverside" as a caregiver
     And "Jordan" has joined "Riverside" as a caregiver
 
-  # PRD: Team (Every caregiver sees who else is on their team and what role each of them holds)
+  # Spec: Team (Every caregiver sees who else is on their team and what role each of them holds)
   Scenario Outline: <who> sees everyone on the team and their role
     When "<person>" opens the care team "Riverside"
     Then the answer is 200
@@ -33,7 +33,7 @@ Feature: Who is on a care team
     Then the answer is 403
 
   # Spec: Definitions → Admin (Admins … promote other caregivers to admin and demote them again)
-  # PRD: Team → A caregiver (make admin, make caregiver → Care team)
+  # Spec: Team → A caregiver (make admin, make caregiver → Care team)
   Scenario: An admin promotes a caregiver and demotes them again
     When "Alex" makes "Sam" an admin on "Riverside"
     Then the answer is 200
@@ -48,7 +48,7 @@ Feature: Who is on a care team
     And "Sam" belongs to "Riverside" as a caregiver
 
   # Spec: Definitions → Admin (Admins invite and remove caregivers)
-  # PRD: Team → A caregiver (remove from this care team → Care team)
+  # Spec: Team → A caregiver (remove from this care team → Care team)
   Scenario: An admin removes a caregiver
     When "Alex" removes "Jordan" from "Riverside"
     Then the answer is 204

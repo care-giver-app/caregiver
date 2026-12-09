@@ -1,5 +1,5 @@
-# PRD: Team → Add care receiver (one care team; admins only: name, time zone)
-# PRD: Team → Edit care receiver
+# Spec: Team → Add care receiver (one care team; admins only: name, time zone)
+# Spec: Team → Edit care receiver
 # Spec: Definitions → Care receiver (archiving stops the future without touching the past)
 Feature: Adding, changing, archiving and restoring a care receiver
   An admin adds a care receiver with a name and a time zone, and can change
@@ -10,8 +10,8 @@ Feature: Adding, changing, archiving and restoring a care receiver
     Given "Alex" has created the care team "Riverside"
     And "Sam" has joined "Riverside" as a caregiver
 
-  # PRD: Team → Add care receiver (name, time zone; Add receiver → Home, with the new receiver active)
-  # PRD: Team → Team (each team's care receivers, archived ones aside)
+  # Spec: Team → Add care receiver (name, time zone; Add receiver → Home, with the new receiver active)
+  # Spec: Team → Team (each team's care receivers, archived ones aside)
   Scenario: A care receiver an admin adds is one of the team's receivers
     When "Alex" adds the care receiver "Grandma" to "Riverside", keeping time in "America/Chicago"
     Then the answer is 201
@@ -22,7 +22,7 @@ Feature: Adding, changing, archiving and restoring a care receiver
     Then the answer is 200
     And the care receiver is "Grandma" of "Riverside", keeping time in "America/Chicago"
 
-  # PRD: Team → Edit care receiver (name; Save → Care receiver)
+  # Spec: Team → Edit care receiver (name; Save → Care receiver)
   Scenario: An admin renames a care receiver
     Given "Riverside" looks after "Grandma"
     When "Alex" renames the care receiver "Grandma" to "Nana"
@@ -32,7 +32,7 @@ Feature: Adding, changing, archiving and restoring a care receiver
 
   # Spec: Definitions → Care receiver (A care receiver can be archived … the receiver leaves Home, the
   #      receiver switcher and Quick log … readable by the team from Team)
-  # PRD: Team → Care team (the team's archived care receivers, in a group of their own)
+  # Spec: Team → Care team (the team's archived care receivers, in a group of their own)
   Scenario: An archived care receiver moves to the team's archived receivers
     Given "Riverside" looks after "Grandma"
     And "Riverside" looks after "Grandpa"
@@ -46,7 +46,7 @@ Feature: Adding, changing, archiving and restoring a care receiver
 
   # Spec: Definitions → Care receiver (Everything recorded about them stays, readable by the team from
   #      Team but no longer changed)
-  # PRD: Team → Care receiver (when archived, all of it unchanged but read-only)
+  # Spec: Team → Care receiver (when archived, all of it unchanged but read-only)
   Scenario: An archived care receiver can be read but not changed
     Given "Riverside" looks after "Grandma"
     And "Alex" writes the care instructions for "Grandma": "Morning pills go down with food."
@@ -68,7 +68,7 @@ Feature: Adding, changing, archiving and restoring a care receiver
     And the care receiver has no emergency contacts yet
 
   # Spec: Definitions → Care receiver (an admin can restore them, returning everything as it was)
-  # PRD: Team → Care receiver (Restore → Care receiver, no longer archived)
+  # Spec: Team → Care receiver (Restore → Care receiver, no longer archived)
   Scenario: A restored care receiver is back among the team's receivers
     Given "Riverside" looks after "Grandma"
     And "Alex" archives the care receiver "Grandma"
@@ -82,7 +82,7 @@ Feature: Adding, changing, archiving and restoring a care receiver
     Then no care receivers are listed
 
   # Spec: Definitions → Care receiver (archiving … their schedules stop generating)
-  # PRD: Team → Archive this care receiver? (what stops — … their schedules stop)
+  # Spec: Team → Archive this care receiver? (what stops — … their schedules stop)
   # Spec: Definitions → Care receiver (an admin can restore them, returning everything as it was)
   Scenario: Archiving stops a receiver's schedules, and restoring starts them again
     Given "Riverside" looks after "Grandma"
@@ -98,7 +98,7 @@ Feature: Adding, changing, archiving and restoring a care receiver
 
   # Spec: Definitions → Care receiver (If a receiver's time zone changes … their routines keep their
   #      wall-clock times and shift with them)
-  # PRD: Team → Edit care receiver (time zone — changing it keeps the receiver's routines at their
+  # Spec: Team → Edit care receiver (time zone — changing it keeps the receiver's routines at their
   #      wall-clock times and shifts them along)
   Scenario: Moving a care receiver keeps their routines at the same wall-clock time
     Given "Riverside" looks after "Grandma"

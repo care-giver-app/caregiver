@@ -1,7 +1,7 @@
 # Spec: Definitions → Care instructions (a single free-form document … records who last changed it
 #      and when … Beside the document is a list of emergency contacts … in the order the admin sets,
 #      or none)
-# PRD: Team → Care receiver (the care instructions … with who last changed them and when; emergency
+# Spec: Team → Care receiver (the care instructions … with who last changed them and when; emergency
 #      contacts … in the order the admin set)
 Feature: Care instructions and emergency contacts
   A care receiver's instructions are one document that says who last changed
@@ -13,7 +13,7 @@ Feature: Care instructions and emergency contacts
     And "Sam" has joined "Riverside" as a caregiver
     And "Riverside" looks after "Grandma"
 
-  # PRD: Team → Care receiver (empty: no care instructions have been written — one line saying so;
+  # Spec: Team → Care receiver (empty: no care instructions have been written — one line saying so;
   #      no emergency contacts — one line saying so)
   Scenario: A new care receiver has no instructions and no contacts yet
     When "Sam" opens the care receiver "Grandma"
@@ -21,7 +21,7 @@ Feature: Care instructions and emergency contacts
     And the care receiver has no care instructions yet
     And the care receiver has no emergency contacts yet
 
-  # PRD: Team → Edit care instructions (Save → Care receiver, recording who changed it and when)
+  # Spec: Team → Edit care instructions (Save → Care receiver, recording who changed it and when)
   # Spec: Definitions → Care instructions (kept by the team's admins and readable by every caregiver)
   Scenario: Instructions an admin writes say who changed them and when
     When "Alex" writes the care instructions for "Grandma": "Morning pills go down with food."
@@ -52,7 +52,7 @@ Feature: Care instructions and emergency contacts
 
   # Spec: Definitions → Care instructions (each a name, a relationship, and a phone number … in the
   #      order the admin sets)
-  # PRD: Team → Emergency contacts (each contact's name, relationship, and phone number; the order
+  # Spec: Team → Emergency contacts (each contact's name, relationship, and phone number; the order
   #      they appear in; add a contact, and remove one)
   Scenario: Emergency contacts keep the order the admin sets
     When "Alex" sets the emergency contacts of "Grandma" to:
@@ -78,7 +78,7 @@ Feature: Care instructions and emergency contacts
       | Casey  | Neighbor     | 312-555-0142 |
       | Robin  | Daughter     | 312-555-0100 |
 
-  # PRD: Team → Care receiver (empty: no care instructions have been written — one line saying so)
+  # Spec: Team → Care receiver (empty: no care instructions have been written — one line saying so)
   Scenario: Clearing the instructions leaves none written
     Given "Alex" writes the care instructions for "Grandma": "Morning pills go down with food."
     When "Alex" clears the care instructions for "Grandma"

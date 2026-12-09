@@ -12,7 +12,7 @@ enum TeamRoute: Hashable {
 
 /// The Team tab: Team at the root of its own stack, with the screens it
 /// pushes. `onSwitch` makes a receiver active and stays on Team; `onAdded` makes a receiver
-/// just added active and takes them to their Home (PRD "Team").
+/// just added active and takes them to their Home (spec "Team").
 struct TeamTab: View {
     let model: TeamListModel
     let service: TeamService
@@ -51,7 +51,7 @@ struct TeamTab: View {
     }
 }
 
-/// Team (PRD "Team"; Figma 450:3226, 450:3372 pasting a code, 450:3458 no care teams):
+/// Team (spec "Team"; Figma 450:3226, 450:3372 pasting a code, 450:3458 no care teams):
 /// each care team with its receivers, the invitations waiting, and the ways into another.
 struct TeamView: View {
     let model: TeamListModel
@@ -164,7 +164,7 @@ struct TeamView: View {
     }
 
     /// The row opens Care receiver; Switch, on every row but the active one, makes that
-    /// receiver active and stays here, Active moving to their row. The active row says Active instead (PRD "Team";
+    /// receiver active and stays here, Active moving to their row. The active row says Active instead (spec "Team";
     /// Figma 450:3287). Two links either side of the button, so Switch is never swallowed by a
     /// row-wide link.
     private func receiverRow(_ receiver: TeamReceiver) -> some View {
