@@ -64,6 +64,10 @@ Home, Team, Settings and Insights are the four tabs. Trackers has no tab of its 
 from Home, because it is about one care receiver, and Home is where a care receiver is being looked
 at.
 
+**Tapping the tab you are on.** Tapping a different tab returns to where that tab was left. Tapping
+the tab that is already showing goes back to that tab's first screen. A caregiver several screens
+deep needs one quick way back to the start, and this is what other iPhone apps do.
+
 The areas hand off to each other in a few places:
 
 ```mermaid
