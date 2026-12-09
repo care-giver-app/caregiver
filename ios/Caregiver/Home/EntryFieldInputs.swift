@@ -142,6 +142,7 @@ struct QuickLogNoteInput: View {
     var label = "Note"
     @Binding var text: String
     var minHeight: CGFloat = 96
+    @FocusState private var focused: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -150,11 +151,16 @@ struct QuickLogNoteInput: View {
                 .font(.system(size: 16))
                 .foregroundStyle(Theme.Colors.textPrimary)
                 .accessibilityLabel(label)
+                .focused($focused)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 12)
                 .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .topLeading)
                 .background { RoundedRectangle(cornerRadius: 14).fill(Theme.Colors.surface) }
                 .overlay { RoundedRectangle(cornerRadius: 14).stroke(Theme.Colors.border, lineWidth: 1) }
+                // The field itself is only as tall as its text, at the top of the box.
+                // A tap anywhere else in the box would otherwise do nothing.
+                .contentShape(RoundedRectangle(cornerRadius: 14))
+                .onTapGesture { focused = true }
         }
     }
 }
