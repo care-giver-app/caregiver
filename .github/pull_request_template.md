@@ -10,9 +10,9 @@ _Concrete bullet list of what this PR adds, modifies, or removes._
 
 ## Context
 
-_Link to the PRD section, ADR, or issue this implements._
+_Link to the spec page, ADR, or issue this implements._
 
-- PRD: `docs/PRD.md` — section name
+- Spec: `docs/product/<page>` — heading
 - ADR: `docs/decisions/...` _(if applicable)_
 
 ## Verification

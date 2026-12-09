@@ -14,13 +14,13 @@ The app is being reshaped, one area at a time, to match the product spec (below)
 
 ## How we work
 
-**The product spec is the only document that describes the product.** It is moving from
-`docs/PRD.md` into the docs site's Product section, `docs/product/`, one area at a time (ADR 0014).
-An area that has moved lives only on its page there, and its PRD section is a link to it. Together
-they are the spec. When the spec and the app disagree, the app is what changes. There are no other
-specs. The ones that existed were deleted rather than maintained, because nobody kept them current
-and they still read as authoritative. Do not create new ones. `docs/PRDWorkspace.md` stages raw
-ideas until they are merged into the spec. **Use the `prd` skill** (`.claude/skills/prd/`) whenever
+**The product spec is the only document that describes the product.** It is the docs site's Product
+section, `docs/product/`: an overview, Definitions, one page per area with its
+`<area>.screens.yaml` screen catalog, and Open questions (ADR 0014). When the spec and the app
+disagree, the app is what changes. There are no other specs. The ones that existed were deleted
+rather than maintained, because nobody kept them current and they still read as authoritative. Do
+not create new ones. `docs/product/_workspace.md` stages raw ideas until they are merged into the
+spec; the site does not publish it (`docs/docusaurus.config.ts`). **Use the `prd` skill** (`.claude/skills/prd/`) whenever
 you touch any of them.
 
 **Product pages are written plainly.** Say what happens, then why, in separate sentences. No figures
@@ -33,8 +33,7 @@ Two whole-app passes come first, in this order:
 
 1. **Screen catalog** — every screen in the app: its scope, its contents, and every exit with its
    destination and whether it is a sheet or a push. It lives in each area's
-   `docs/product/<area>.screens.yaml`, or in its `## UX flows` section of `docs/PRD.md` until that
-   area moves. Reviewed one area at a time.
+   `docs/product/<area>.screens.yaml`. Reviewed one area at a time.
 2. **Data model** — the target entities: what exists, what each holds, what owns what, and what
    changes to live production data cost. Gates every endpoint change that follows.
 
@@ -51,16 +50,16 @@ out of scope until Trevor pulls it back in; it gets a named placeholder so no fl
 - **Approved means merged to `main`.** Not "Trevor said it looks good in chat" — a gate advances
   when its PR is merged and the ledger below is updated in the same commit.
 - **Never resolve an ambiguity silently.** A screen with an unanswered question gets `??? (open
-gap)` in its catalog entry and a bullet in that flow's _Gaps in this flow_. Guessing something
-  plausible and writing it in the PRD's confident voice is the failure mode this process exists to
+gap)` in its catalog entry and a bullet under that area page's _Gaps_. Guessing something
+  plausible and writing it in the spec's confident voice is the failure mode this process exists to
   stop.
-- **If implementation contradicts the PRD, stop and propose a PRD change.** Do not fix it in code
+- **If implementation contradicts the spec, stop and propose a spec change.** Do not fix it in code
   and mention it afterward. That inversion is how the app got fragile.
 - **Figma review needs no screenshots.** Give Trevor the file key, page, section, and node IDs; he
   reviews in Figma and approves in chat.
 - **Never implement past the current gate**, however obvious the next step looks.
 - **Run `python3 scripts/check-screens.py` after touching a screen catalogue.** It reads
-  `docs/product/*.screens.yaml` and the ```yaml fences left in `docs/PRD.md` as one set, and fails on
+  every `docs/product/*.screens.yaml` as one set, and fails on
   an exit naming a screen that does not exist, a screen nothing reaches, a screen with no way out,
   or a screen described twice. CI runs it.
 - **Branch off `main`, open PRs, never merge.** Trevor merges — merging to `main` deploys to prod,
@@ -72,8 +71,7 @@ gap)` in its catalog entry and a bullet in that flow's _Gaps in this flow_. Gues
   the contract and needs no edit. Run `python3 scripts/check-docs.py`.
 - **Feature files test the spec; they never define it.** Each area's Build gate adds Gherkin
   scenarios under `api/features/<area>/` for what the spec says a caregiver can see, each citing the
-  section it checks (`# Spec: Definitions → Entry` for a moved page, `# PRD: …` for an area still in
-  the PRD). When a scenario and the spec disagree, the spec wins and the scenario is fixed. Mechanics a caregiver cannot see — races, clocks, DynamoDB limits, logging — stay in Go
+  page and heading it checks (`# Spec: Definitions → Entry`). When a scenario and the spec disagree, the spec wins and the scenario is fixed. Mechanics a caregiver cannot see — races, clocks, DynamoDB limits, logging — stay in Go
   tests.
 
 ### Where we are
@@ -97,8 +95,7 @@ awaiting approval · `approved` merged to `main`.
 | Path                                      | What                                                                                              |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | `docs/product/`                           | **The product.** One page per area, each with its `<area>.screens.yaml` screen catalogue.         |
-| `docs/PRD.md`                             | The areas of the product not yet moved into `docs/product/`.                                      |
-| `docs/PRDWorkspace.md`                    | Staging area for raw ideas, cleared as they merge into the spec.                                  |
+| `docs/product/_workspace.md`              | Staging area for raw ideas, cleared as they merge into the spec. Not published.                   |
 | `docs/` (site)                            | The docs site (Docusaurus, ADR 0014), published to GitHub Pages from `main`.                      |
 | `docs/architecture/`, `docs/api/`         | How each piece works; the API reference is drawn from the contract at build time.                 |
 | `docs/support/`                           | Prod support: alarms, logs, errors, deploy and rollback.                                          |

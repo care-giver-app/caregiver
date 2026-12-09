@@ -19,12 +19,12 @@ endpoints, or how a client is built. Those change much faster than the product d
 [Architecture](../architecture/index.md) and [API](../api/index.md) sections cover them.
 
 Anything still undecided is written down. Each area ends with its gaps, so a path nobody has thought
-through is visible before it is built. Decisions still to be made are in the
-[PRD's open questions](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md#open-questions).
+through is visible before it is built. Decisions still to be made are on
+[Open questions](./open-questions.md).
 
-The product spec is moving here from `docs/PRD.md` one area at a time
-([ADR 0014](../decisions/0014-docs-site-replaces-prd.md)). Until an area has moved, it is still in
-the PRD.
+This section replaced `docs/PRD.md`, which was deleted once every area had moved here
+([ADR 0014](../decisions/0014-docs-site-replaces-prd.md)). Ideas not yet ready for the spec are
+kept in `docs/product/_workspace.md`, which is not published.
 
 The words the product uses, such as _care team_, _entry_ and _alert_, are defined on
 [Definitions](./definitions.md).

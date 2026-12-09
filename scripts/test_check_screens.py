@@ -48,10 +48,6 @@ class CheckScreensTests(unittest.TestCase):
     def area(self, name, text):
         (self.root / "docs" / "product" / f"{name}.screens.yaml").write_text(text)
 
-    def prd(self, *blocks):
-        body = "".join(f"#### Screens\n\n```yaml\n{b}```\n\n" for b in blocks)
-        (self.root / "docs" / "PRD.md").write_text(f"# Product Requirements\n\n{body}")
-
     def problems(self):
         return check_screens.check(self.root)[1]
 
@@ -60,24 +56,23 @@ class CheckScreensTests(unittest.TestCase):
         self.area("home", HOME)
         self.assertEqual(self.problems(), [])
 
-    def test_exit_from_a_yaml_file_into_the_prd_resolves(self):
-        self.area("getting-in", LANDING + "\n" + SIGN_IN)
-        self.prd(HOME)
-        self.assertEqual(self.problems(), [])
-
-    def test_works_once_the_prd_is_gone(self):
-        self.area("getting-in", LANDING + "\n" + SIGN_IN + "\n" + HOME)
-        self.assertFalse((self.root / "docs" / "PRD.md").exists())
-        self.assertEqual(self.problems(), [])
-
     def test_unknown_destination_fails(self):
         self.area("getting-in", LANDING + "\n" + SIGN_IN)
         self.assertEqual(self.problems(), ["unknown destination: 'Sign in' -> 'Home'"])
 
+    def test_exit_from_one_area_into_another_resolves(self):
+        self.area("getting-in", LANDING + "\n" + SIGN_IN)
+        self.area("home", HOME)
+        self.assertEqual(self.problems(), [])
+
+    def test_text_before_the_first_screen_is_ignored(self):
+        self.area("getting-in", "  kind: push\n" + LANDING + "\n" + SIGN_IN + "\n" + HOME)
+        self.assertEqual(self.problems(), [])
+
     def test_screen_defined_twice_fails(self):
         self.area("getting-in", LANDING + "\n" + SIGN_IN)
         self.area("home", HOME)
-        self.prd(HOME)
+        self.area("team", HOME)
         problems = self.problems()
         self.assertEqual(len(problems), 1)
         self.assertIn("defined twice: 'Home'", problems[0])
@@ -91,15 +86,10 @@ class CheckScreensTests(unittest.TestCase):
         self.area("getting-in", LANDING + "\n" + SIGN_IN.replace("to: Home", 'to: "Home"') + "\n" + HOME)
         self.assertEqual(self.problems(), [])
 
-    def test_yaml_that_is_not_a_catalogue_is_ignored(self):
-        self.area("getting-in", LANDING + "\n" + SIGN_IN + "\n" + HOME)
-        self.prd("  kind: push\nsomething: else\n")
-        self.assertEqual(self.problems(), [])
-
     def test_open_questions_counted_across_the_spec(self):
         self.area("getting-in", LANDING + "\n" + SIGN_IN + "\n" + HOME + "  open:\n    - ??? who\n")
         (self.root / "docs" / "product" / "getting-in.mdx").write_text("- ??? a gap\n")
-        self.prd(LANDING.replace("Landing", "Elsewhere").replace("to: Sign in", "to: Home"))
+        (self.root / "docs" / "product" / "_workspace.md").write_text("??? not the spec\n")
         summary, _ = check_screens.check(self.root)
         self.assertIn("2 open questions", summary)
 

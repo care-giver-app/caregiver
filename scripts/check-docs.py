@@ -14,7 +14,7 @@ BLOB = re.compile(r"https://github\.com/care-giver-app/caregiver/(?:blob|tree)/m
 ACCOUNT_ID = re.compile(r"(?<![\w.-])\d{12}(?![\w-])")
 EMAIL = re.compile(r"[\w.+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}(?![\w-]|\.\w)")
 ALLOWED_EMAIL = re.compile(r"^(support|noreply)@caretosher\.com$", re.I)
-SKIP_FILES = {"PRD.md", "PRDWorkspace.md"}
+SKIP_FILES = {"_workspace.md"}  # raw notes, never published
 SKIP_DIRS = {"node_modules", "build", ".docusaurus"}
 
 

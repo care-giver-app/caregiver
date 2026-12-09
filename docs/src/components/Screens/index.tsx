@@ -6,7 +6,7 @@ import { usePluginData } from '@docusaurus/useGlobalData';
 import { anchor, areaMap, screenDiagram, type Screen } from './diagrams';
 import styles from './styles.module.css';
 
-type Data = { areas: Record<string, Screen[]>; elsewhere: string[] };
+type Data = { areas: Record<string, Screen[]> };
 
 function Legend() {
   return (
@@ -20,16 +20,15 @@ function Legend() {
 }
 
 export default function Screens({ area }: { area: string }) {
-  const { areas, elsewhere } = usePluginData('screens') as Data;
+  const { areas } = usePluginData('screens') as Data;
   const screens = areas[area];
   if (!screens) throw new Error(`No screen catalogue at product/${area}.screens.yaml`);
   const here = new Set(screens.map((s) => s.screen));
-  // Array.concat, not spread: the site's Babel build turns spreading a Set into an empty array.
+  // Array.from, not spread: the site's Babel build turns spreading a Set into an empty array.
   const other = new Set(
     Object.entries(areas)
       .filter(([name]) => name !== area)
-      .flatMap(([, list]) => list.map((s) => s.screen))
-      .concat(elsewhere),
+      .flatMap(([, list]) => list.map((s) => s.screen)),
   );
 
   // One anchor per screen. Names that differ only by punctuation ("Sign out", "Sign out?") get a

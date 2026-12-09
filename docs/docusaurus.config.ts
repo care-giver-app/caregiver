@@ -29,8 +29,9 @@ const config: Config = {
       'classic',
       {
         docs: {
-          // The site is built straight from docs/. The product spec is moving out of PRD.md into
-          // product/ one area at a time; PRD.md and its workspace stay out of the site (ADR 0014).
+          // The site is built straight from docs/. The product spec lives in product/ (ADR 0014).
+          // Setting `exclude` replaces Docusaurus's default skip of _-prefixed files, so the
+          // unpublished workspace is listed below by name.
           path: '.',
           routeBasePath: '/',
           include: [
@@ -41,7 +42,7 @@ const config: Config = {
             'support/**/*.{md,mdx}',
             'decisions/**/*.{md,mdx}',
           ],
-          exclude: ['decisions/_template.md', '**/node_modules/**'],
+          exclude: ['decisions/_template.md', 'product/_workspace.md', '**/node_modules/**'],
           // Keep ADR numbers in their URLs (/decisions/0014-...).
           numberPrefixParser: false,
           sidebarPath: './sidebars.ts',

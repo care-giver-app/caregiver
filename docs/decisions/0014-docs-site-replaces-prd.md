@@ -51,7 +51,8 @@ diagrams, and describes the shape of each piece rather than every function.
 - The site is public, because the repository is. Prod support pages leave out account IDs and
   personal details.
 - Hand-written pages can still drift; review is the guard.
-- Until the product spec has moved, it lives in `docs/PRD.md`, outside the site.
+- The move finished on 2026-12-09, in #112–#117 and the PR that deleted `docs/PRD.md`. The
+  workspace for raw ideas moved to `docs/product/_workspace.md`, which the site does not publish.
 
 ## Related
 

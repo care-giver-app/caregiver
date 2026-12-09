@@ -14,14 +14,14 @@ Greenfield rewrite of the Caregiver tracking app. Multi-tenant, custom event typ
 | `web/`                        | Next.js + React web client                          |
 | `ios/`                        | SwiftUI iOS client                                  |
 | `infra/`                      | AWS CDK in TypeScript                               |
-| `docs/PRD.md`                 | **The product** — the only document describing it   |
+| `docs/product/`               | **The product** — the only description of it        |
 | `docs/`                       | The docs site: https://docs.caretosher.com          |
 | `docs/decisions/`             | Architecture decision records (MADR)                |
 
 ## Quickstart
 
 See the docs site's [Support](https://docs.caretosher.com/support) section for the day-to-day dev loop and operational guides.
-See [`docs/PRD.md`](docs/PRD.md) for what the product is, and `AGENTS.md` for how work moves
+See the docs site's [Product](https://docs.caretosher.com/product) section for what the product is, and `AGENTS.md` for how work moves
 through its approval gates.
 
 ### Prerequisites
