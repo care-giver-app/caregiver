@@ -8,7 +8,7 @@ Feature: Joining a care team with an invitation
     Given "Alex" has created the care team "Riverside"
 
   # Spec: Getting in → Join a care team (exit: Accept an invitation → Home)
-  # PRD: Definitions → Invitation (every invitation joins a team as a caregiver; it is single-use)
+  # Spec: Definitions → Invitation (every invitation joins a team as a caregiver; it is single-use)
   Scenario: Accepting an invitation joins the care team as a caregiver
     Given "Alex" has invited "Sam" to "Riverside"
     When "Sam" accepts their invitation to "Riverside"
@@ -33,7 +33,7 @@ Feature: Joining a care team with an invitation
       | has already been used |
       | has been revoked      |
 
-  # PRD: Definitions → Invitation (for Hide My Email, or a different address than the admin had on hand)
+  # Spec: Definitions → Invitation (for Hide My Email, or a different address than the admin had on hand)
   Scenario: An invite code sent to a different email address still works
     Given "Alex" has invited a different email address than "Sam"'s to "Riverside"
     Then "Sam" has no pending invitations

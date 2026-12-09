@@ -1,6 +1,6 @@
 # PRD: Team → Care team (its caregivers and the role each of them holds, readable by every
 #      caregiver rather than admins alone)
-# PRD: Definitions → Admin (every caregiver can see who else is on the team and what role they hold)
+# Spec: Definitions → Admin (every caregiver can see who else is on the team and what role they hold)
 Feature: Who is on a care team
   Reading the roster is not an admin privilege: every caregiver sees who else
   is on their team and what role each of them holds.
@@ -25,14 +25,14 @@ Feature: Who is on a care team
       | An admin    | Alex   |
       | A caregiver | Sam    |
 
-  # PRD: Definitions → Care team (a shared space containing one or more care receivers and the
+  # Spec: Definitions → Care team (a shared space containing one or more care receivers and the
   #      caregivers who look after them)
   # Contract: GET /v1/teams/{teamId} answers 403 to a caller not on the team
   Scenario: Someone not on the care team cannot see who is on it
     When "Riley" opens the care team "Riverside"
     Then the answer is 403
 
-  # PRD: Definitions → Admin (Admins … promote other caregivers to admin and demote them again)
+  # Spec: Definitions → Admin (Admins … promote other caregivers to admin and demote them again)
   # PRD: Team → A caregiver (make admin, make caregiver → Care team)
   Scenario: An admin promotes a caregiver and demotes them again
     When "Alex" makes "Sam" an admin on "Riverside"
@@ -47,7 +47,7 @@ Feature: Who is on a care team
     Then the answer is 200
     And "Sam" belongs to "Riverside" as a caregiver
 
-  # PRD: Definitions → Admin (Admins invite and remove caregivers)
+  # Spec: Definitions → Admin (Admins invite and remove caregivers)
   # PRD: Team → A caregiver (remove from this care team → Care team)
   Scenario: An admin removes a caregiver
     When "Alex" removes "Jordan" from "Riverside"

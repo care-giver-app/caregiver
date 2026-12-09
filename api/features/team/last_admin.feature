@@ -1,7 +1,7 @@
 # PRD: Team (A care team always has an admin. Nothing anyone does may leave one without: the last
 #      admin cannot demote themselves, cannot leave … and each attempt is refused with the same
 #      answer — promote someone first)
-# PRD: Definitions → Care team (A team always has at least one admin)
+# Spec: Definitions → Care team (A team always has at least one admin)
 Feature: A care team always has an admin
   The last admin cannot demote themselves or leave, and is told to promote
   someone first. With a second admin, either of them may step down or go.
@@ -23,7 +23,7 @@ Feature: A care team always has an admin
     Then the answer is 409 saying "promote someone first"
     And "Alex" belongs to "Riverside" as an admin
 
-  # PRD: Definitions → Care team (the last admin cannot demote themselves … until someone else has
+  # Spec: Definitions → Care team (the last admin cannot demote themselves … until someone else has
   #      been promoted)
   Scenario: Once someone else is an admin, an admin may become a caregiver
     Given "Alex" makes "Sam" an admin on "Riverside"
@@ -34,7 +34,7 @@ Feature: A care team always has an admin
     When "Sam" makes "Sam" a caregiver on "Riverside"
     Then the answer is 409 saying "promote someone first"
 
-  # PRD: Definitions → Care team (the last admin cannot … leave the team … until someone else has
+  # Spec: Definitions → Care team (the last admin cannot … leave the team … until someone else has
   #      been promoted)
   Scenario: Once someone else is an admin, an admin may leave
     Given "Alex" makes "Sam" an admin on "Riverside"

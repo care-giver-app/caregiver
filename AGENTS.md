@@ -70,10 +70,10 @@ gap)` in its catalog entry and a bullet in that flow's _Gaps in this flow_. Gues
   site (`docs/architecture/`, `docs/api/`, `docs/support/`) in the same PR. Before opening the PR,
   reread those pages against the change and fix anything now wrong. The API reference is drawn from
   the contract and needs no edit. Run `python3 scripts/check-docs.py`.
-- **Feature files test the PRD; they never define it.** Each area's Build gate adds Gherkin
-  scenarios under `api/features/<area>/` for what the PRD says a caregiver can see, each citing the
-  PRD section it checks. When a scenario and the PRD disagree, the PRD wins and the scenario is
-  fixed. Mechanics a caregiver cannot see — races, clocks, DynamoDB limits, logging — stay in Go
+- **Feature files test the spec; they never define it.** Each area's Build gate adds Gherkin
+  scenarios under `api/features/<area>/` for what the spec says a caregiver can see, each citing the
+  section it checks (`# Spec: Definitions → Entry` for a moved page, `# PRD: …` for an area still in
+  the PRD). When a scenario and the spec disagree, the spec wins and the scenario is fixed. Mechanics a caregiver cannot see — races, clocks, DynamoDB limits, logging — stay in Go
   tests.
 
 ### Where we are

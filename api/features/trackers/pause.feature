@@ -1,5 +1,5 @@
 # PRD: Trackers → Pause this tracker?
-# PRD: Definitions → Tracker (pausing stops the future without touching the past)
+# Spec: Definitions → Tracker (pausing stops the future without touching the past)
 Feature: Pausing and resuming a tracker
   Pausing a tracker stops what was still to come and keeps everything already
   recorded. Resuming puts it back the way it was. Admins pause and resume.
@@ -34,7 +34,7 @@ Feature: Pausing and resuming a tracker
     When "Sam" opens the trackers of "Grandma"
     Then the row for "Medication" does not say it needs attention
 
-  # PRD: Definitions → Tracker (a resumed tracker returns with its history intact)
+  # Spec: Definitions → Tracker (a resumed tracker returns with its history intact)
   # PRD: Trackers → Tracker detail (exit: Resume → Tracker detail, active again)
   Scenario: Resuming returns the tracker active, with its history
     Given "Alex" pauses "Medication"
@@ -48,7 +48,7 @@ Feature: Pausing and resuming a tracker
       | skipped    | 1 day ago   | Sam |
       | logged     | 2 days ago  | Sam |
 
-  # PRD: Definitions → Tracker (admins pause and resume trackers)
+  # Spec: Definitions → Tracker (admins pause and resume trackers)
   Scenario: A caregiver cannot pause a tracker
     When "Sam" pauses "Medication"
     Then the answer is 403

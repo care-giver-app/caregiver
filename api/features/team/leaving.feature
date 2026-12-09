@@ -10,7 +10,7 @@ Feature: Leaving a care team
     And "Sam" has joined "Riverside" as a caregiver
     And "Riverside" looks after "Grandma"
 
-  # PRD: Definitions → Care team (A caregiver … may leave at any time)
+  # Spec: Definitions → Care team (A caregiver … may leave at any time)
   # PRD: Team → Leave this care team? (Leave → Team)
   Scenario: A caregiver leaves and can no longer reach the team
     When "Sam" leaves "Riverside"
@@ -24,7 +24,7 @@ Feature: Leaving a care team
       | Alex | admin |
 
   # PRD: Team (every entry and journal note they wrote stays where it is, under their name)
-  # PRD: Definitions → Care team (leaving takes away the access and not the record, so every entry
+  # Spec: Definitions → Care team (leaving takes away the access and not the record, so every entry
   #      and journal note they wrote stays exactly where it was, under their name)
   Scenario: What a caregiver recorded stays under their name after they leave
     Given "Grandma" has a tracker "Medication"
@@ -40,7 +40,7 @@ Feature: Leaving a care team
     And the note reads "Slept well after lunch", written by "Sam" about 15:00 1 day ago
 
   # PRD: Team → Care team (A caregiver acting on their own row is offered leaving and nothing else)
-  # PRD: Definitions → Admin (Admins invite and remove caregivers)
+  # Spec: Definitions → Admin (Admins invite and remove caregivers)
   Scenario: A caregiver cannot remove anyone else
     Given "Jordan" has joined "Riverside" as a caregiver
     When "Sam" removes "Jordan" from "Riverside"

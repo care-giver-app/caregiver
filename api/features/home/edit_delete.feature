@@ -1,4 +1,4 @@
-# PRD: Definitions → Entry (any caregiver can edit or delete any entry, whoever logged it; deleting
+# Spec: Definitions → Entry (any caregiver can edit or delete any entry, whoever logged it; deleting
 #      an entry that fulfilled a scheduled one does not delete the plan behind it)
 # PRD: Home → Delete this entry? (an entry logged ad hoc is simply gone, while one that fulfilled a
 #      scheduled entry leaves that occurrence waiting again)
@@ -13,7 +13,7 @@ Feature: Editing and deleting an entry
     And "Sam" is already a caregiver on "Riverside"
     And "Riverside" looks after "Grandma"
 
-  # PRD: Definitions → Entry (the caregiver who notices a systolic reading is a digit short is rarely
+  # Spec: Definitions → Entry (the caregiver who notices a systolic reading is a digit short is rarely
   #      the one who typed it. An entry records who logged it and, if it has since been changed, who
   #      changed it last and when)
   # PRD: Home → Entry detail (who logged or skipped it; who changed it last and when)
@@ -28,7 +28,7 @@ Feature: Editing and deleting an entry
     And its "Systolic" reads 132
     And the entry was last changed by "Alex"
 
-  # PRD: Definitions → Entry (an entry logged ad hoc fulfilled nothing, and deleting it simply
+  # Spec: Definitions → Entry (an entry logged ad hoc fulfilled nothing, and deleting it simply
   #      removes it)
   # PRD: Home → Delete this entry? (Delete, when the entry was logged ad hoc: there is nothing left
   #      to show)
@@ -42,10 +42,10 @@ Feature: Editing and deleting an entry
     When "Sam" opens the timeline of "Grandma" for the day of 2 hours ago
     Then the timeline is empty
 
-  # PRD: Definitions → Entry (the occurrence goes back to scheduled, or to unrecorded if its time has
+  # Spec: Definitions → Entry (the occurrence goes back to scheduled, or to unrecorded if its time has
   #      passed — a caregiver who logged the evening dose against the wrong receiver should be left
   #      with an evening dose still waiting)
-  # PRD: Definitions → Tracker schedule (a recurring rule, together with the field values it
+  # Spec: Definitions → Tracker schedule (a recurring rule, together with the field values it
   #      pre-fills)
   # PRD: Home → Delete this entry? (Delete, when the entry fulfilled a scheduled entry: Entry detail,
   #      now scheduled again, or unrecorded if its time has passed)
@@ -68,7 +68,7 @@ Feature: Editing and deleting an entry
       | tracker    | kind       | when        |
       | Medication | unrecorded | 3 hours ago |
 
-  # PRD: Definitions → Entry (the same holds for a skip: deleting one returns the occurrence to
+  # Spec: Definitions → Entry (the same holds for a skip: deleting one returns the occurrence to
   #      waiting rather than erasing it)
   # PRD: Home → Entry detail (deleting the skip leaves the occurrence waiting again for whoever marked
   #      the wrong dose)
@@ -90,7 +90,7 @@ Feature: Editing and deleting an entry
       | tracker    | when             | schedule |
       | Medication | 5 hours from now | Evening  |
 
-  # PRD: Definitions → Entry (deleting a skip says only that it should not have been skipped)
+  # Spec: Definitions → Entry (deleting a skip says only that it should not have been skipped)
   Scenario: Deleting a skip of past care leaves it unrecorded again
     Given "Grandma" has a tracker "Medication"
     And "Medication" has a schedule labelled "Morning" every day at 08:00
@@ -106,9 +106,9 @@ Feature: Editing and deleting an entry
       | tracker    | state      | when        | schedule |
       | Medication | unrecorded | 3 hours ago | Morning  |
 
-  # PRD: Definitions → Tracker (pausing stops the future without touching the past: its schedules
+  # Spec: Definitions → Tracker (pausing stops the future without touching the past: its schedules
   #      stop generating, and no new entries can be logged against it)
-  # PRD: Definitions → Entry (deleting an entry that fulfilled a scheduled one undoes the log and no
+  # Spec: Definitions → Entry (deleting an entry that fulfilled a scheduled one undoes the log and no
   #      more — and a plan paused since no longer holds care still to come)
   Scenario: Deleting a log of care still to come on a paused tracker leaves nothing waiting
     Given "Grandma" has a tracker "Medication"

@@ -1,5 +1,5 @@
 # PRD: Trackers → Add tracker (a new tracker for the active care receiver; admins only)
-# PRD: Definitions → Tracker template
+# Spec: Definitions → Tracker template
 Feature: Adding a tracker
   An admin adds a tracker by starting from a template and changing anything it
   brought before the tracker is created. Creating it lands on the new tracker.
@@ -9,7 +9,7 @@ Feature: Adding a tracker
     And "Sam" is already a caregiver on "Riverside"
     And "Riverside" looks after "Grandma"
 
-  # PRD: Definitions → Tracker template (the catalogue: weight, a walk, mood, urination, a bowel
+  # Spec: Definitions → Tracker template (the catalogue: weight, a walk, mood, urination, a bowel
   #      movement, a shower, medication, a doctor's appointment)
   # Contract: GET /v1/tracker-templates is ordered as Add tracker shows them
   Scenario: The template catalogue
@@ -20,7 +20,7 @@ Feature: Adding a tracker
     And the "Medication" template collects nothing
 
   # PRD: Trackers → Add tracker (exit: Create → Tracker detail, on the tracker just made)
-  # PRD: Definitions → Tracker template (Weight arrives already knowing it is a number in pounds
+  # Spec: Definitions → Tracker template (Weight arrives already knowing it is a number in pounds
   #      with a range around it)
   Scenario: An admin creates a tracker from a template and lands on it
     When "Alex" adds a tracker to "Grandma" from the "Weight" template
@@ -34,14 +34,14 @@ Feature: Adding a tracker
     Then the trackers listed are "Weight"
 
   # PRD: Trackers (a field the template brought can be dropped before the tracker is created)
-  # PRD: Definitions → Tracker template (everything it brought can be changed before the tracker is created)
+  # Spec: Definitions → Tracker template (everything it brought can be changed before the tracker is created)
   Scenario: A field the template brought is dropped before creating
     When "Alex" adds a tracker to "Grandma" from the "Doctor Appointment" template without its "Specialty" field
     Then the answer is 201
     And it collects "Doctor", "Location", "Reason", "Outcome" and "Follow-up"
 
-  # PRD: Definitions → Tracker template (a shower arrives with no fields at all and a gap of a few days)
-  # PRD: Definitions → Threshold (a gap starts watching immediately rather than waiting for a first entry)
+  # Spec: Definitions → Tracker template (a shower arrives with no fields at all and a gap of a few days)
+  # Spec: Definitions → Threshold (a gap starts watching immediately rather than waiting for a first entry)
   Scenario: A tracker made from a gap template is watched from the moment it exists
     When "Alex" adds a tracker to "Grandma" from the "Shower" template
     Then the answer is 201
@@ -49,7 +49,7 @@ Feature: Adding a tracker
     And it collects nothing
     And nothing about it needs attention
 
-  # PRD: Definitions → Admin (admins manage the team's trackers)
+  # Spec: Definitions → Admin (admins manage the team's trackers)
   # PRD: Trackers → Trackers (Add new, in the header — admins only)
   Scenario: A caregiver cannot add a tracker
     When "Sam" adds a tracker to "Grandma" from the "Weight" template

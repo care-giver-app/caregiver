@@ -55,7 +55,7 @@ Feature: What Quick log's picker leads with
       | tracker    | state      | when        | schedule |
       | Medication | unrecorded | 2 hours ago | Morning  |
 
-  # PRD: Definitions → Tracker (pausing: it leaves both Home and the logging picker)
+  # Spec: Definitions → Tracker (pausing: it leaves both Home and the logging picker)
   Scenario: A paused tracker's unrecorded care is not waiting
     Given "Grandma" has a tracker "Zinc"
     And "Zinc" was due 3 hours ago and nobody has logged it

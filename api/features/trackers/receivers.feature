@@ -1,4 +1,4 @@
-# PRD: Definitions → Care receiver (each care receiver has a time zone, and every wall-clock rule
+# Spec: Definitions → Care receiver (each care receiver has a time zone, and every wall-clock rule
 #      about them is expressed in it)
 Feature: A care team's care receivers
   The app picks the active care receiver from the care team's receivers. Each
@@ -11,7 +11,7 @@ Feature: A care team's care receivers
     And "Riverside" looks after "Grandma"
     And "Riverside" looks after "Grandpa"
 
-  # PRD: Definitions → Care receiver (each care receiver has a time zone)
+  # Spec: Definitions → Care receiver (each care receiver has a time zone)
   # Contract: GET /v1/teams/{teamId}/receivers lists the team's receivers, oldest first
   Scenario: Every care receiver is listed, oldest first, with their time zone
     When "Sam" opens the care receivers of "Riverside"
@@ -19,7 +19,7 @@ Feature: A care team's care receivers
     And the care receivers listed are "Grandma" and "Grandpa"
     And every care receiver listed keeps time in "America/Chicago"
 
-  # PRD: Definitions → Care receiver (archiving: the receiver leaves Home, the receiver switcher
+  # Spec: Definitions → Care receiver (archiving: the receiver leaves Home, the receiver switcher
   #      and Quick log)
   Scenario: An archived care receiver is not offered
     Given the care receiver "Grandpa" has been archived
@@ -27,7 +27,7 @@ Feature: A care team's care receivers
     Then the answer is 200
     And the care receivers listed are "Grandma"
 
-  # PRD: Definitions → Care team (every care receiver, tracker, and entry belongs to exactly one care team)
+  # Spec: Definitions → Care team (every care receiver, tracker, and entry belongs to exactly one care team)
   # Contract: GET /v1/teams/{teamId}/receivers answers 403 to a caller not on the team
   Scenario Outline: <who> listing the care receivers
     When "<person>" opens the care receivers of "Riverside"

@@ -61,7 +61,7 @@ Feature: The Trackers list
     And the row for "Zinc" does not say it needs attention
 
   # PRD: Trackers (admins add trackers; every caregiver reads the list)
-  # PRD: Definitions → Care team (every care receiver, tracker, and entry belongs to exactly one care team)
+  # Spec: Definitions → Care team (every care receiver, tracker, and entry belongs to exactly one care team)
   # Contract: GET /v1/receivers/{receiverId}/trackers answers 403 to a caller not on the team
   Scenario Outline: <who> reading the list
     Given "Grandma" has a tracker "Shower"

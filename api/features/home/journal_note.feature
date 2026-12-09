@@ -9,7 +9,7 @@ Feature: Reading a journal note
     And "Sam" is already a caregiver on "Riverside"
     And "Riverside" looks after "Grandma"
 
-  # PRD: Definitions → Journal note (free-form prose with a time and an author; a note carries the
+  # Spec: Definitions → Journal note (free-form prose with a time and an author; a note carries the
   #      time it is about rather than the time it was typed)
   Scenario: A note says who wrote it and the time it is about
     Given "Alex" wrote a journal note about "Grandma" at 15:00 1 day ago: "Granddaughter visited, mood lifted"
@@ -26,7 +26,7 @@ Feature: Reading a journal note
     And the note reads "Evenings seem foggy", written by "Alex" about 15:00 1 day ago
     And the note was last changed by "Sam" 3 hours ago
 
-  # PRD: Definitions → Care team (a shared space containing one or more care receivers and the
+  # Spec: Definitions → Care team (a shared space containing one or more care receivers and the
   #      caregivers who look after them)
   # Contract: GET /v1/journal-notes/{noteId} answers 403 to a caller not on the team
   Scenario: Someone not on the care team cannot read a note

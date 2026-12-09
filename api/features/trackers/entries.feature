@@ -57,7 +57,7 @@ Feature: A tracker's entries
       | logged | noon 4 days ago | Sam |
       | logged | noon 5 days ago | Sam |
 
-  # PRD: Definitions → Care team (every care receiver, tracker, and entry belongs to exactly one care team)
+  # Spec: Definitions → Care team (every care receiver, tracker, and entry belongs to exactly one care team)
   # Contract: GET /v1/trackers/{trackerId}/entries answers 403 to a caller not on the team
   Scenario: Someone not on the care team cannot read the entries
     Given "Grandma" has a tracker "Walk"

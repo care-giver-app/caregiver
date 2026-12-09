@@ -3,7 +3,7 @@ Feature: Creating a care team
   A caregiver who belongs to no care team can create one instead of waiting
   for an invitation. The caregiver who creates a care team is its first admin.
 
-  # PRD: Definitions → Admin (the caregiver who creates a care team is its first admin)
+  # Spec: Definitions → Admin (the caregiver who creates a care team is its first admin)
   # Spec: Getting in → Create your first care team (exit: Team, with the new team on the list)
   Scenario: Creating a care team makes the caregiver its admin
     When "Alex" creates a care team named "  Riverside  "

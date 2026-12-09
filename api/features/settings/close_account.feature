@@ -1,6 +1,6 @@
 # PRD: Settings (Closing an account — the account goes, and the care stays)
 # PRD: Settings → Close your account, Close this account?
-# PRD: Definitions → Caregiver (a closed account's name becomes "a former caregiver")
+# Spec: Definitions → Caregiver (a closed account's name becomes "a former caregiver")
 Feature: Closing an account
   With the password, the account goes and everything it recorded stays,
   attributed to a former caregiver. Each care team is left the way leaving
@@ -68,7 +68,7 @@ Feature: Closing an account
     And "Alex" belongs to "Hillside" as an admin
 
   # PRD: Settings (An account cannot be closed while it is a care team's only admin)
-  # PRD: Definitions → Care team (the last admin cannot … leave the team … until someone else has been
+  # Spec: Definitions → Care team (the last admin cannot … leave the team … until someone else has been
   #      promoted)
   Scenario: Once someone else is an admin, an admin may close their account
     Given "Alex" makes "Jordan" an admin on "Riverside"

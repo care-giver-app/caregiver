@@ -76,7 +76,7 @@ Feature: Entry detail
     Then the answer is 200
     And it marks nothing as out of range
 
-  # PRD: Definitions → Entry (an entry records who logged it and, if it has since been changed, who
+  # Spec: Definitions → Entry (an entry records who logged it and, if it has since been changed, who
   #      changed it last and when)
   Scenario: A changed entry says who changed it last
     Given "Grandma" has a tracker "Walk"
@@ -87,7 +87,7 @@ Feature: Entry detail
     And it is the "Walk" entry logged by "Sam" 1 day ago
     And the entry was last changed by "Alex" 2 hours ago
 
-  # PRD: Definitions → Care team (every care receiver, tracker, and entry belongs to exactly one care team)
+  # Spec: Definitions → Care team (every care receiver, tracker, and entry belongs to exactly one care team)
   # Contract: GET /v1/entries/{entryId} answers 403 to a caller not on the team
   Scenario: Someone not on the care team cannot read an entry
     Given "Grandma" has a tracker "Walk"
