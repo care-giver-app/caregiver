@@ -1,6 +1,6 @@
 # Spec: Definitions → Assignment
 # Spec: Definitions → Coverage schedule
-# PRD: Team → Care receiver (who is on duty; the assignments ahead; the coverage schedules behind
+# Spec: Team → Care receiver (who is on duty; the assignments ahead; the coverage schedules behind
 #      them, in a separate labelled group), An assignment, A coverage schedule,
 #      Remove this coverage schedule?
 Feature: Who covers a care receiver, and when
@@ -40,7 +40,7 @@ Feature: Who covers a care receiver, and when
     Then the answer is 200
     And on duty are "Sam" and "Jordan"
 
-  # PRD: Team → Care receiver (the assignments ahead)
+  # Spec: Team → Care receiver (the assignments ahead)
   # Contract: GET /v1/receivers/{receiverId}/assignments lists them soonest first
   Scenario: The assignments ahead are listed soonest first
     Given "Alex" assigns "Jordan" to "Grandma" from 3 days from now for 8 hours
@@ -52,7 +52,7 @@ Feature: Who covers a care receiver, and when
 
   # Spec: Definitions → Assignment (Admins manage the roster — creating, changing, and reassigning a
   #      team's assignments)
-  # PRD: Team → An assignment (the caregiver; when it runs; hand it to someone else; remove it)
+  # Spec: Team → An assignment (the caregiver; when it runs; hand it to someone else; remove it)
   Scenario: An admin adds an assignment, hands it to someone else, and removes it
     When "Alex" assigns "Sam" to "Grandma" tomorrow from 08:00 to 16:00
     Then the answer is 201
@@ -68,7 +68,7 @@ Feature: Who covers a care receiver, and when
     When "Sam" opens the assignments ahead of "Grandma"
     Then nobody is listed
 
-  # PRD: Team → Care receiver (The Tuesdays already past stay either way: they say who was
+  # Spec: Team → Care receiver (The Tuesdays already past stay either way: they say who was
   #      responsible, and this week's decision does not get to rewrite that)
   # Contract: changeAssignment and removeAssignment answer 409 AssignmentEnded
   Scenario: An assignment that has ended cannot be handed off or removed
@@ -80,7 +80,7 @@ Feature: Who covers a care receiver, and when
 
   # Spec: Definitions → Coverage schedule (A recurring rule that generates assignments, such as
   #      "Trevor, every Tuesday 8am–4pm")
-  # PRD: Team → Care receiver (the coverage schedules behind them, in a separate labelled group)
+  # Spec: Team → Care receiver (the coverage schedules behind them, in a separate labelled group)
   Scenario: A coverage schedule makes its assignments ahead
     When "Alex" schedules "Sam" to cover "Grandma" every day from 08:00 to 16:00
     Then the answer is 201
@@ -92,7 +92,7 @@ Feature: Who covers a care receiver, and when
     Then the answer is 200
     And the coverage schedules listed are for "Sam"
 
-  # PRD: Team → A coverage schedule (the days and the hours)
+  # Spec: Team → A coverage schedule (the days and the hours)
   # Contract: CoverageSchedule.end_time (earlier than start_time means it runs past midnight)
   Scenario: A night shift runs past midnight
     When "Alex" schedules "Sam" to cover "Grandma" every day from 22:00 to 06:00
@@ -102,7 +102,7 @@ Feature: Who covers a care receiver, and when
 
   # Spec: Definitions → Coverage schedule (A schedule can end on a set date, so a temporary
   #      arrangement stops on its own)
-  # PRD: Team → A coverage schedule (when it ends, if it ends)
+  # Spec: Team → A coverage schedule (when it ends, if it ends)
   Scenario: A coverage schedule with an end date stops on its own
     When "Alex" schedules "Sam" to cover "Grandma" every day from 08:00 to 16:00 until in 3 days
     Then the answer is 201
@@ -116,7 +116,7 @@ Feature: Who covers a care receiver, and when
   # Spec: Definitions → Coverage schedule (A single generated assignment can be handed to another
   #      caregiver without touching the rule behind it … An assignment changed that way belongs to
   #      no rule afterward)
-  # PRD: Team → An assignment (Save, hand to someone else, or remove → Care receiver, with the rule
+  # Spec: Team → An assignment (Save, hand to someone else, or remove → Care receiver, with the rule
   #      that generated it untouched)
   Scenario: Handing one generated assignment to someone else leaves the rule alone
     Given "Alex" schedules "Sam" to cover "Grandma" every day from 08:00 to 16:00
@@ -130,8 +130,8 @@ Feature: Who covers a care receiver, and when
     When "Sam" opens the coverage schedules of "Grandma"
     Then the coverage schedules listed are for "Sam"
 
-  # PRD: Team → Care receiver (dropping a single Thursday loses nothing but that Thursday)
-  # PRD: Team → An assignment (remove → Care receiver, with the rule that generated it untouched)
+  # Spec: Team → Care receiver (dropping a single Thursday loses nothing but that Thursday)
+  # Spec: Team → An assignment (remove → Care receiver, with the rule that generated it untouched)
   Scenario: Removing one generated assignment drops only that one
     Given "Alex" schedules "Sam" to cover "Grandma" every day from 08:00 to 16:00
     When "Alex" removes "Sam"'s assignment tomorrow on "Grandma"
@@ -158,7 +158,7 @@ Feature: Who covers a care receiver, and when
   # Spec: Definitions → Coverage schedule (removing one stops the future without rewriting the past
   #      … the ones still ahead go with the rule … An assignment changed that way belongs to no
   #      rule afterward, and stays or goes on its own)
-  # PRD: Team → Remove this coverage schedule? (what goes — the rule, and every assignment it made
+  # Spec: Team → Remove this coverage schedule? (what goes — the rule, and every assignment it made
   #      that is still ahead)
   Scenario: Removing a rule takes what it made ahead and leaves the day someone agreed to cover
     Given "Alex" schedules "Sam" to cover "Grandma" every day from 08:00 to 16:00
@@ -172,7 +172,7 @@ Feature: Who covers a care receiver, and when
     Then no coverage schedules are listed
 
   # Spec: Definitions → Assignment (Admins manage the roster)
-  # PRD: Team → Care receiver (an assignment, or add one — admin; a coverage schedule, or add one —
+  # Spec: Team → Care receiver (an assignment, or add one — admin; a coverage schedule, or add one —
   #      admin)
   Scenario: A caregiver who is not an admin cannot change the roster
     Given "Alex" assigns "Jordan" to "Grandma" tomorrow from 08:00 to 16:00
@@ -193,7 +193,7 @@ Feature: Who covers a care receiver, and when
   # Spec: Definitions → Care team (Their place on the roster goes with the access: the assignments
   #      still ahead of them are removed, one they are partway through ends the moment they go, and
   #      any coverage schedule that names them ends that day)
-  # PRD: Team (The assignments still ahead of them go with them, and one they are partway through
+  # Spec: Team (The assignments still ahead of them go with them, and one they are partway through
   #      ends when they do, for the same reason)
   Scenario Outline: <who> takes their place on the roster with them
     Given "Alex" schedules "Sam" to cover "Grandma" every day from 08:00 to 16:00
@@ -211,7 +211,7 @@ Feature: Who covers a care receiver, and when
       | A caregiver who leaves                 | Sam  |
       | A caregiver an admin removes from team | Alex |
 
-  # PRD: Team → Care receiver (when archived, all of it unchanged but read-only)
+  # Spec: Team → Care receiver (when archived, all of it unchanged but read-only)
   # Contract: every roster write answers 409 for an archived care receiver
   Scenario: An archived care receiver's roster can be read but not changed
     Given "Alex" assigns "Sam" to "Grandma" tomorrow from 08:00 to 16:00
@@ -239,7 +239,7 @@ Feature: Who covers a care receiver, and when
 
   # Spec: Definitions → Care receiver (If a receiver's time zone changes … their routines keep their
   #      wall-clock times and shift with them)
-  # PRD: Team → Edit care receiver (time zone — changing it keeps the receiver's routines at their
+  # Spec: Team → Edit care receiver (time zone — changing it keeps the receiver's routines at their
   #      wall-clock times and shifts them along)
   Scenario: Moving a care receiver keeps their assignments at the same wall-clock time
     Given "Alex" assigns "Sam" to "Grandma" in 2 days from 08:00 to 16:00

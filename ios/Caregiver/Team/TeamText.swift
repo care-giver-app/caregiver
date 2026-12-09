@@ -1,7 +1,7 @@
 import Foundation
 
 /// The words the Team area shows, kept apart from the views so the models and tests use
-/// the same ones (PRD "Team"; Figma "Team" page 450:3224).
+/// the same ones (spec "Team"; Figma "Team" page 450:3224).
 enum TeamText {
     // MARK: Team
 

@@ -42,7 +42,7 @@ struct HomeView: View {
                 noReceivers(team: team, canManage: canManage)
             case .noTeam:
                 // Left their last care team on Team, which offers the ways in; the next
-                // launch takes them to Join a care team (PRD "Team"). What Home says
+                // launch takes them to Join a care team (spec "Team"). What Home says
                 // meanwhile is not in the PRD, so it says only that.
                 Placeholder(title: "Home", line: HomeText.noTeamLine)
             case .active(let active):

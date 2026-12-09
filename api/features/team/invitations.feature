@@ -1,6 +1,6 @@
 # Spec: Definitions → Invitation (An admin creates an invitation for a particular email address …
 #      every invitation also carries an invite code the admin copies and sends)
-# PRD: Team → Invite a caregiver
+# Spec: Team → Invite a caregiver
 Feature: Inviting a caregiver
   An admin invites an address and lands back on the team, where the invitation
   is a row in the pending list with its code beside it to copy.
@@ -8,9 +8,9 @@ Feature: Inviting a caregiver
   Background:
     Given "Alex" has created the care team "Riverside"
 
-  # PRD: Team (Creating an invitation ends on the team … the invitation is now a row in the pending
+  # Spec: Team (Creating an invitation ends on the team … the invitation is now a row in the pending
   #      list with its code beside it)
-  # PRD: Team → Care team (pending invitations, each with its invite code to copy — admins only)
+  # Spec: Team → Care team (pending invitations, each with its invite code to copy — admins only)
   Scenario: An invitation an admin creates is pending with its code
     When "Alex" invites "Sam" to "Riverside"
     Then the answer is 201
@@ -40,7 +40,7 @@ Feature: Inviting a caregiver
     And "Casey" belongs to "Riverside" as a caregiver
 
   # Spec: Definitions → Invitation (An admin cannot create one for somebody already on the team)
-  # PRD: Team → Invite a caregiver (Create invitation, when the address already belongs to someone on
+  # Spec: Team → Invite a caregiver (Create invitation, when the address already belongs to someone on
   #      this care team → refused because they are already a member)
   Scenario: Inviting someone already on the team is refused
     Given "Sam" has joined "Riverside" as a caregiver
@@ -49,8 +49,8 @@ Feature: Inviting a caregiver
     When "Alex" opens the pending invitations of "Riverside"
     Then no invitations are pending
 
-  # PRD: Team → Care team (pending invitations … — admins only)
-  # PRD: Team → Invite a caregiver (one care team; admins only)
+  # Spec: Team → Care team (pending invitations … — admins only)
+  # Spec: Team → Invite a caregiver (one care team; admins only)
   Scenario: A caregiver can neither invite nor see the pending invitations
     Given "Sam" has joined "Riverside" as a caregiver
     When "Sam" invites "Casey" to "Riverside"
