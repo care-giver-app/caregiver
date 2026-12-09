@@ -674,7 +674,7 @@ final class QuickLogModel {
     }
 
     /// Long enough to see that everything saved.
-    static let closeDelay: Duration = .seconds(2)
+    static let closeDelay: Duration = .seconds(1)
 
     /// Set once the run has ended on its result.
     var outcome: Outcome? {
