@@ -17,10 +17,20 @@ enum StrideTab: String, CaseIterable, Identifiable {
         case .settings: "gearshape"
         }
     }
+
+    /// What a tap on a tab does (spec "Tapping the tab you are on"): another tab is
+    /// selected, where it was left; the tab already showing goes back to its first screen.
+    enum Tap: Equatable { case select, backToFirstScreen }
+
+    func tapped(showing: StrideTab) -> Tap {
+        self == showing ? .backToFirstScreen : .select
+    }
 }
 
 struct StrideTabBar: View {
     @Binding var selection: StrideTab
+    /// The tab already showing was tapped: its stack goes back to its first screen.
+    var onBackToFirstScreen: (StrideTab) -> Void = { _ in }
     let onQuickLog: () -> Void
 
     /// Rendered height of the bar, so pushed views can clear it explicitly — it sits
@@ -73,7 +83,10 @@ struct StrideTabBar: View {
     private func tabButton(_ tab: StrideTab) -> some View {
         let isActive = selection == tab
         return Button {
-            selection = tab
+            switch tab.tapped(showing: selection) {
+            case .select: selection = tab
+            case .backToFirstScreen: onBackToFirstScreen(tab)
+            }
         } label: {
             VStack(spacing: Theme.Spacing.xs) {
                 Image(systemName: tab.systemImage)

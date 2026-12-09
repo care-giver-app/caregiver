@@ -50,6 +50,12 @@ struct QuickLogSheet: View {
         .interactiveDismissDisabled(model.isSaving)
         .task { if model.part == .loading { await model.load() } }
         .onChange(of: model.wantsAddTracker) { _, wants in if wants { onAddTracker() } }
+        // Every item saved: closes as Done would. Done first, or the sheet going, cancels it.
+        .task(id: model.closesItself) {
+            guard model.closesItself else { return }
+            try? await Task.sleep(for: QuickLogModel.closeDelay)
+            if !Task.isCancelled { dismiss() }
+        }
         .onDisappear { onEnd(model.outcome) }
     }
 

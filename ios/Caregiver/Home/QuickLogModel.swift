@@ -666,6 +666,16 @@ final class QuickLogModel {
     /// so how the run ended is read once nothing more can land.
     var isSaving: Bool { part == .submitting || !retrying.isEmpty }
 
+    /// Every line of the result saved, and nothing is being sent again: there is nothing
+    /// left to act on, so the sheet closes itself after `closeDelay` (spec "The result").
+    /// A failed or refused line keeps it open, to be sent again or read.
+    var closesItself: Bool {
+        part == .result && !results.isEmpty && retrying.isEmpty && results.allSatisfy(\.saved)
+    }
+
+    /// Long enough to see that everything saved.
+    static let closeDelay: Duration = .seconds(2)
+
     /// Set once the run has ended on its result.
     var outcome: Outcome? {
         guard part == .result else { return nil }
