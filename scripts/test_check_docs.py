@@ -59,9 +59,8 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual(len(findings), 1)
         self.assertIn("someone@gmail.com", findings[0])
 
-    def test_prd_files_skipped(self):
-        self.page("someone@gmail.com 123456789012\n", name="PRD.md")
-        self.page("someone@gmail.com\n", name="PRDWorkspace.md")
+    def test_workspace_and_node_modules_skipped(self):
+        self.page("someone@gmail.com 123456789012\n", name="product/_workspace.md")
         self.page("someone@gmail.com\n", name="node_modules/x/README.md")
         self.assertEqual(check_docs.check(self.root), [])
 

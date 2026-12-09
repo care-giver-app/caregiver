@@ -25,9 +25,8 @@ way. It describes the shape of the code and points into it; it does not document
 
 ## The product spec
 
-The product spec is moving into the [Product](./product/index.md) section one area at a time
-([ADR 0014](./decisions/0014-docs-site-replaces-prd.md)). Areas that have not moved yet are still in
-[`docs/PRD.md`](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md).
+What the app should do is described in the [Product](./product/index.md) section. It replaced the
+old `docs/PRD.md` ([ADR 0014](./decisions/0014-docs-site-replaces-prd.md)).
 
 ## Keeping it current
 

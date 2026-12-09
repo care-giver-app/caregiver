@@ -1,146 +1,171 @@
 ---
 name: prd
-description: Use when working on the product spec — docs/PRD.md, docs/PRDWorkspace.md, or docs/product/ (an area's .mdx page or its .screens.yaml) — refining a workspace idea, merging one into the PRD, writing or changing a definition or UX flow, or recording a gap or open question.
+description: Use when working on the product spec in docs/product/ — an area page (.mdx), its screen catalog (.screens.yaml), Definitions, Open questions, or the workspace (_workspace.md) — refining a workspace idea, merging one into the spec, writing or changing a definition or a screen, or recording a gap or open question.
 ---
 
-# PRD work
+# Product spec work
 
 ## Overview
 
-Two documents, one loop. The spec is the authority on what the product is — when it and the built
-app disagree, the app is what changes. `docs/PRDWorkspace.md` is the staging area where ideas land
-raw, get refined, and then leave.
+The product spec is the docs site's Product section, `docs/product/`. It is the authority on what the
+product is: when it and the built app disagree, the app is what changes.
 
-**The spec is moving.** Areas that have moved live in the docs site's Product section,
-`docs/product/<area>.mdx`, with their screens in `docs/product/<area>.screens.yaml`; their PRD
-section is only a link. Definitions have moved to `docs/product/definitions.md`, one `###` heading
-per term. Everything else is still in `docs/PRD.md`. Edit an area where it lives now,
-never both. Moved pages follow the plain style in `AGENTS.md` (what happens, then why, in separate
-sentences; no figures of speech), not the PRD's denser voice described below. A moved area's flow
-is drawn from its YAML, so it has no mermaid block to edit.
+| File                  | What it holds                                                          |
+| --------------------- | ---------------------------------------------------------------------- |
+| `index.md`            | How to read the spec, the problem, the goals, the areas, screen fields |
+| `definitions.md`      | The vocabulary, one `###` heading per term                             |
+| `<area>.mdx`          | One area: prose by topic, then `<Screens area="…" />`, then **Gaps**   |
+| `<area>.screens.yaml` | That area's screen catalog; the page draws its diagrams from it        |
+| `open-questions.md`   | Decisions with real trade-offs, numbered                               |
+| `_workspace.md`       | Raw ideas, not published. Cleared as ideas merge                       |
 
-**An idea moves in one direction: workspace → refined → checked against the PRD → merged → deleted
-from the workspace.** The workspace file states that last step about itself, and it is the step most
-easily forgotten.
+**An idea moves in one direction: workspace → refined → checked against the spec → merged → deleted
+from the workspace.** The workspace file says so itself, and it is the step most easily forgotten.
+
+## How it is written
+
+Every page follows the plain style in `AGENTS.md`. Trevor rejected the old PRD's dense voice because
+it read as machine-written.
+
+- Say what happens first, then why, in separate sentences.
+- No figures of speech or one-liners. State the reason literally.
+- Name who acts: the app, the screen, a caregiver, an admin.
+- One idea per sentence. Short paragraphs. A heading per topic, and a bold lead-in ("**Pausing.**")
+  for each rule inside a term or topic.
+- Lists are fine where items are parallel (states, causes, what stops and what stays).
+- Every rule keeps its reason. A rule with no "because" is unfinished.
+
+For example: "The screen says the account is locked but does not say when it unlocks. The unlock
+time depends on earlier attempts, so the app could show a wrong time. Showing no time is better than
+showing a wrong one."
 
 ## The loop
 
-1. **Read both documents first.** Not the workspace note alone — the idea's neighbors in the PRD
-   decide half of what it should say.
-2. **Pressure-test the idea against the PRD** (below). Report the findings before drafting anything.
-3. **Ask the refining questions** — one per message, highest-leverage first.
-4. **Draft in the PRD's voice and present it in chat.** Write no file until Trevor approves the
+1. **Read first.** The workspace note, and the pages it touches. The idea's neighbors decide half of
+   what it should say.
+2. **Pressure-test the idea against the spec** (below). Report the findings before drafting anything.
+3. **Ask the refining questions**, one per message, highest-leverage first.
+4. **Draft in the plain style and present it in chat.** Write no file until Trevor approves the
    draft.
 5. **Merge**, then clear the merged idea out of the workspace.
 
 ## Pressure-test the idea
 
-A workspace note is one person thinking out loud. The job is to find what it collides with. Grep the
-PRD for the idea's nouns, read the definitions on either side of where it would land, and report:
+A workspace note is one person thinking out loud. The job is to find what it collides with. Grep
+`docs/product/` for the idea's nouns, read the definitions on either side of where it would land, and
+report:
 
-- **Contradiction** — does this conflict with something already settled? A new rule about who may do
+- **Contradiction.** Does it conflict with something already settled? A new rule about who may do
   what is the usual offender.
-- **Forced cross-references** — which existing text must change if this lands? _Admin_'s list of
-  what admins manage, _Care receiver_, and the flow diagrams are the ones that keep coming up.
-- **Vocabulary drift** — does it introduce a second word for something the PRD already names? The
+- **Forced cross-references.** Which existing text must change if this lands? _Admin_'s list of what
+  admins manage, _Care receiver_, and the screen catalogs are the ones that keep coming up.
+- **Vocabulary drift.** Does it add a second word for something the spec already names? The
   vocabulary is deliberate (_entry_, not _event_; _care team_, not _group_). A new term needs a
   reason.
-- **Altitude** — does it reach into screens' internals, endpoints, files, or data shapes? Those
-  never enter the PRD.
-- **Unstated consequences** — who writes it and who reads it, what becomes of it when its care
-  receiver or team goes away, and whether it appears in timelines, insights, or notifications.
-- **Reachability** — if a caregiver is meant to see it, which flow gets them there? If none does,
-  that is a gap bullet, not silence.
+- **Altitude.** Does it reach into screens' internals, endpoints, files or data shapes? Those never
+  enter the spec.
+- **Unstated consequences.** Who writes it and who reads it, what happens to it when its care
+  receiver or team goes away, and whether it appears in timelines, insights or notifications.
+- **Reachability.** If a caregiver is meant to see it, which screen's exit gets them there? If none
+  does, that is a gap, not silence.
 
 Say plainly which findings block the merge and which should be recorded and merged anyway. Trevor
 decides. Never resolve a contradiction by quietly picking a side.
 
 ## Refining questions
 
-One per message. The ladder that works, in order:
+One per message. For a definition:
 
-1. **Shape** — what _is_ this thing? A document, a list, a structured record?
-2. **The part that cannot be prose** — what must a caregiver act on (call, tap, be reminded by) that
-   has to be real fields rather than sentences?
-3. **The rule that makes it trustworthy** — how does a caregiver know it is current, correct, or
+1. **Shape.** What _is_ this thing? A document, a list, a structured record?
+2. **The part that cannot be prose.** What must a caregiver act on (call, tap, be reminded by) that
+   has to be real fields instead of sentences?
+3. **The rule that makes it trustworthy.** How does a caregiver know it is current, correct, or
    theirs to act on?
 
-For a flow rather than a definition, the same ladder reads:
+For a screen:
 
-1. **Scope** — what is this screen about, and what reloads when that changes?
-2. **What is on it** — which goals earn a place, and what carries the screen's stated purpose. Name
-   what the goals silently drop; a note that says "forget what we have" is not a decision to drop
-   the things it forgot to mention.
-3. **What clears it** — when does something leave the screen? A screen that only accumulates stops
+1. **Scope.** What is this screen about, and what reloads when that changes?
+2. **What is on it.** Which goals earn a place. Name what the goals silently drop; a note that says
+   "forget what we have" is not a decision to drop the things it forgot to mention.
+3. **What clears it.** When does something leave the screen? A screen that only accumulates stops
    being read.
 
-Offer concrete options with previews rather than open-ended prompts. YAGNI hard: the simplest shape
+Offer concrete options with previews instead of open-ended prompts. YAGNI hard: the simplest shape
 that survives the questions wins.
 
 ## What a definition is
 
-Prose, never bullets. In order:
+A `###` heading in `definitions.md`, under the right group. In order:
 
-1. **The term in bold, an em dash, and what it is** — one sentence a caregiver would recognize.
-2. **A concrete example or two** from the real domain — pills with food, the walker past the
-   kitchen.
-3. **The rule that bites** — the constraint someone would otherwise get wrong.
-4. **The "because" clause.** Every definition in this PRD says _why_ it works the way it does. One
-   without a because is unfinished.
-5. **Ownership and edges** — who may change it, and what it deliberately is not.
+1. **What it is**, in one sentence a caregiver would recognize: "A tracker is …".
+2. **A concrete example or two** from the real domain: pills with food, the walker past the kitchen.
+3. **The rules**, each with a bold lead-in and its reason.
+4. **Ownership and edges.** Who may change it, and what it is deliberately not.
 
-Multiple paragraphs are normal; see _Invitation_, _Assignment_, _Entry_. Wrap prose by hand at 100
-columns.
+The groups run people and teams → coordinating care → about a care receiver → tracking care →
+notifications → insights.
 
-## What a flow section is
+## What an area page is
 
-Same voice, different parts. In order:
+In order:
 
-1. **One sentence naming the question the screen answers**, and what it is scoped to.
-2. **Prose for the reasoning**, before any diagram — why the screen is built this way. The
-   "because" clause lives here.
-3. **A mermaid `flowchart`** — one box per screen listing its contents, one labelled arrow per
-   action that leaves it, and `classDef handoff` for boxes that belong to another section.
-4. **A line separating sheets from pushed screens**, and a line for what stays put rather than
-   navigating.
-5. **`#### Gaps in this flow`** — each a bold lead sentence, then the explanation.
+1. **One or two sentences** naming the question the area answers, and what it is about.
+2. **Prose by topic**, each under a heading, with the reasons. This is where "why" lives.
+3. **`## Screens`** with `<Screens area="<area>" />`. The diagrams are drawn from the YAML; there is
+   no mermaid to edit.
+4. **`## Gaps {#gaps}`**: each gap a bold lead sentence, then the explanation.
 
-Every arrow needs a destination that exists somewhere in the PRD. When a rewrite creates a box
-nothing describes yet, shade it as a handoff and say plainly that the rewrite created that
-obligation. Flow sections are edited in place; they are never appended to.
+Pages are edited in place; never append a new section to the end.
+
+## What a screen catalog entry is
+
+The fields are described on `index.md` (_How screens are described_). The rules that bite:
+
+- Every screen is described once, in one area. Names are unique across the app; other areas' exits
+  point at them by name.
+- Every exit has exactly one destination. A choice between two is two exits with different `when`s.
+- Put conditions in `when`, not in `action`. Keep `action` short, because the area map uses it.
+- `to` starts with the screen's name; anything after a comma is detail.
+- An unanswered question is `???` in the entry plus an `open:` line, and a bullet under the page's
+  Gaps.
+- In a list item, avoid `: ` (it makes YAML read a mapping). Use `>` for an item that needs a colon.
+- Run `python3 scripts/check-screens.py` after any change. It fails on an unknown destination, an
+  unreachable screen, a dead end, or a screen described twice.
 
 ## Merging
 
-- **Placement** — put it where it reads in sequence, not at the end. The definitions run people →
-  coordination → receiver reference → tracking → notification → insight.
+- **Placement.** Put it where it reads in sequence, not at the end.
 - **Update every cross-reference** the pressure-test turned up, in the same pass.
-- **Give unresolved things a home.** A hole in one flow becomes a bullet under that flow's _Gaps in
-  this flow_ — bold lead sentence, then the explanation. A decision with real trade-offs becomes a
-  numbered _Open question_ stating what is likely and what is still open.
-- **Rewrite the gaps the change resolves.** A merge that answers an existing gap must narrow,
-  reword, or delete that bullet in the same pass. A gap left standing beside the text that answers
-  it is worse than no gap at all.
+- **Give unresolved things a home.** A hole in one area becomes a bullet under that page's Gaps. A
+  decision with real trade-offs becomes a numbered entry on `open-questions.md`, saying what is
+  likely and what is still open.
+- **Rewrite the gaps the change resolves.** A merge that answers a gap narrows, rewords or deletes
+  that bullet in the same pass. A gap left standing next to the text that answers it is worse than
+  no gap.
+- **Update citations.** Feature files cite `# Spec: <page> → <heading>`. A renamed heading means
+  updating the citations that point at it.
 - **Clear the workspace** of the merged idea, leaving the file and its headings intact.
-- **Run** `pnpm exec prettier --write` on both files.
-- **Never commit** unless asked. These files may be untracked; that is fine.
+- **Run** `pnpm exec prettier --write docs/product`, `python3 scripts/check-screens.py` and
+  `python3 scripts/check-docs.py`.
+- **Never commit** unless asked.
 
 ## Quick reference
 
-| Situation                          | Where it goes                                |
-| ---------------------------------- | -------------------------------------------- |
-| A new concept the product needs    | A definition, placed in sequence             |
-| A path nobody has thought through  | _Gaps in this flow_, under the affected flow |
-| A decision with real trade-offs    | A numbered _Open question_                   |
-| Screen internals, endpoints, files | Nowhere — below the PRD's altitude           |
-| An idea that survived the merge    | Deleted from the workspace                   |
-| A screen's contents and exits      | Its flow section, rewritten in place         |
+| Situation                          | Where it goes                                    |
+| ---------------------------------- | ------------------------------------------------ |
+| A new concept the product needs    | A definition, placed in its group                |
+| A path nobody has thought through  | A bullet under that area page's Gaps             |
+| A decision with real trade-offs    | A numbered entry on `open-questions.md`          |
+| Screen internals, endpoints, files | Nowhere: below the spec's altitude               |
+| An idea that survived the merge    | Deleted from `_workspace.md`                     |
+| A screen's contents and exits      | Its entry in `<area>.screens.yaml`, edited there |
 
 ## Common mistakes
 
-- Drafting before pressure-testing, so the cross-reference surfaces after the merge instead of
-  before it.
-- Writing bullets where the document writes prose.
-- Dropping the "because" clause, leaving a rule with no reasoning behind it.
-- Merging and leaving the idea sitting in the workspace.
+- Drafting before pressure-testing, so a cross-reference surfaces after the merge.
+- Writing in the old dense voice: figures of speech, one-liners, reasons implied instead of stated.
+- Dropping the reason, leaving a rule with no "because".
+- Merging and leaving the idea in the workspace.
 - Leaving a gap bullet standing after the merge answered it.
+- Changing a screen's name without updating every exit that points at it.
 - Resolving an ambiguity silently instead of naming it and asking.

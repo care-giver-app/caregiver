@@ -3,9 +3,8 @@
 
 Every exit must name a screen that exists, every screen must be reachable, no
 screen may be a dead end, and no screen may be defined twice. Screens live in
-docs/product/*.screens.yaml, one file per area. Areas not yet moved out of
-docs/PRD.md are still read from its ```yaml fences, and both are checked as one
-set, so an exit from one area into another is checked wherever each one lives.
+docs/product/*.screens.yaml, one file per area, and are checked as one set, so an
+exit from one area into another is checked too.
 """
 import re
 import sys
@@ -71,20 +70,16 @@ def value(raw):
 
 
 def prose(root):
-    """Every file the spec lives in, for counting ??? marks: the PRD, product pages and catalogues."""
+    """Every file the spec lives in, for counting ??? marks: the product pages and catalogues."""
     product = root / "docs" / "product"
-    files = [root / "docs" / "PRD.md", *sorted(product.glob("*.md*")), *sorted(product.glob("*.screens.yaml"))]
-    return "".join(f.read_text() for f in files if f.exists())
+    files = [*sorted(product.glob("*.md*")), *sorted(product.glob("*.screens.yaml"))]
+    return "".join(f.read_text() for f in files if not f.name.startswith("_"))
 
 
 def sources(root):
     """Each catalogue as (where it lives, its YAML text)."""
     for path in sorted((root / "docs" / "product").glob("*.screens.yaml")):
         yield path.relative_to(root), path.read_text()
-    prd = root / "docs" / "PRD.md"
-    if prd.exists():
-        for block in re.findall(r"```yaml\n(.*?)```", prd.read_text(), re.S):
-            yield prd.relative_to(root), block
 
 
 def resolve(dest, names):
