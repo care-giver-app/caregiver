@@ -51,14 +51,14 @@ receiver's life.
 
 The app has five areas, plus Insights, which is deferred.
 
-| Area       | What it covers                                                    | Where it is described                                                             |
-| ---------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Getting in | Landing, sign in, sign up, and joining or creating a team.        | [Getting in](./getting-in.mdx)                                                    |
-| Home       | A tab. One care receiver, right now.                              | [Home](./home.mdx)                                                                |
-| Trackers   | Pushed from Home. A care receiver's trackers and their entries.   | [Trackers](./trackers.mdx)                                                        |
-| Team       | A tab. Care teams, care receivers and caregivers.                 | [Team](./team.mdx)                                                                |
-| Settings   | A tab. The caregiver's account and this device.                   | [PRD](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md#settings) |
-| Insights   | A tab. Deferred: only a placeholder, so no screen points nowhere. | [PRD](https://github.com/care-giver-app/caregiver/blob/main/docs/PRD.md#insights) |
+| Area       | What it covers                                                    | Where it is described          |
+| ---------- | ----------------------------------------------------------------- | ------------------------------ |
+| Getting in | Landing, sign in, sign up, and joining or creating a team.        | [Getting in](./getting-in.mdx) |
+| Home       | A tab. One care receiver, right now.                              | [Home](./home.mdx)             |
+| Trackers   | Pushed from Home. A care receiver's trackers and their entries.   | [Trackers](./trackers.mdx)     |
+| Team       | A tab. Care teams, care receivers and caregivers.                 | [Team](./team.mdx)             |
+| Settings   | A tab. The caregiver's account and this device.                   | [Settings](./settings.mdx)     |
+| Insights   | A tab. Deferred: only a placeholder, so no screen points nowhere. | [Insights](./insights.mdx)     |
 
 Home, Team, Settings and Insights are the four tabs. Trackers has no tab of its own. It is pushed
 from Home, because it is about one care receiver, and Home is where a care receiver is being looked

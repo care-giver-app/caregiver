@@ -1,5 +1,5 @@
-# PRD: Settings (Closing an account — the account goes, and the care stays)
-# PRD: Settings → Close your account, Close this account?
+# Spec: Settings (Closing an account — the account goes, and the care stays)
+# Spec: Settings → Close your account, Close this account?
 # Spec: Definitions → Caregiver (a closed account's name becomes "a former caregiver")
 Feature: Closing an account
   With the password, the account goes and everything it recorded stays,
@@ -12,8 +12,8 @@ Feature: Closing an account
     And "Jordan" has joined "Riverside" as a caregiver
     And "Riverside" looks after "Grandma"
 
-  # PRD: Settings → Close this account? (Close account → Landing)
-  # PRD: Settings (Every entry and journal note the caregiver wrote remains where it is, attributed to
+  # Spec: Settings → Close this account? (Close account → Landing)
+  # Spec: Settings (Every entry and journal note the caregiver wrote remains where it is, attributed to
   #      a former caregiver)
   Scenario: The account goes and what it recorded stays, attributed to a former caregiver
     Given "Grandma" has a tracker "Medication"
@@ -32,7 +32,7 @@ Feature: Closing an account
       | Alex   | admin     |
       | Jordan | caregiver |
 
-  # PRD: Settings (Closing an account leaves every care team the way leaving does. The assignments
+  # Spec: Settings (Closing an account leaves every care team the way leaving does. The assignments
   #      still ahead of the caregiver go, and a coverage schedule naming them ends that day)
   Scenario: Closing leaves the roster the way leaving does
     Given "Alex" schedules "Sam" to cover "Grandma" every day from 08:00 to 16:00
@@ -45,18 +45,18 @@ Feature: Closing an account
     When "Jordan" opens the coverage schedules of "Grandma"
     Then "Sam"'s coverage schedule ends today
 
-  # PRD: Settings → Close your account (Close my account, with a password that is not right → saying
+  # Spec: Settings → Close your account (Close my account, with a password that is not right → saying
   #      the password is not right)
   Scenario: A wrong password closes nothing
     When "Sam" closes their account with a wrong password
     Then the answer is 403 saying "the password is not right"
     And "Sam" belongs to "Riverside" as a caregiver
 
-  # PRD: Settings (An account cannot be closed while it is a care team's only admin. The screen names
+  # Spec: Settings (An account cannot be closed while it is a care team's only admin. The screen names
   #      the team and asks for someone else to be promoted first)
-  # PRD: Settings → Close your account (when you are a care team's only admin → refused with the team
+  # Spec: Settings → Close your account (when you are a care team's only admin → refused with the team
   #      named, asking to promote someone first, or to close the team first when you are alone on it)
-  # PRD: Settings (A caregiver who is alone on a team has nobody to promote, so for that team the
+  # Spec: Settings (A caregiver who is alone on a team has nobody to promote, so for that team the
   #      screen asks them to close it first instead)
   Scenario: The only admin is refused, with every such team named
     Given "Alex" has created the care team "Hillside"
@@ -67,7 +67,7 @@ Feature: Closing an account
     And "Alex" belongs to "Riverside" as an admin
     And "Alex" belongs to "Hillside" as an admin
 
-  # PRD: Settings (An account cannot be closed while it is a care team's only admin)
+  # Spec: Settings (An account cannot be closed while it is a care team's only admin)
   # Spec: Definitions → Care team (the last admin cannot … leave the team … until someone else has been
   #      promoted)
   Scenario: Once someone else is an admin, an admin may close their account

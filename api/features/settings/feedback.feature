@@ -1,12 +1,12 @@
-# PRD: Settings (About this app holds … Send feedback; It goes with their account … A switch sends it
+# Spec: Settings (About this app holds … Send feedback; It goes with their account … A switch sends it
 #      anonymously instead, and anonymous means what it says)
-# PRD: Settings → Send feedback
+# Spec: Settings → Send feedback
 Feature: Sending feedback
   A report goes with the caregiver's account so a reply can come by email,
   unless it is sent anonymously, when nothing that identifies them goes with
   it. The version and device go either way.
 
-  # PRD: Settings → Send feedback (Send → saying it was sent, and that any reply will come by email)
+  # Spec: Settings → Send feedback (Send → saying it was sent, and that any reply will come by email)
   @inprocess
   Scenario: Feedback goes with the caregiver's name and address
     Given "Sam" signs in
@@ -16,7 +16,7 @@ Feature: Sending feedback
     And it goes with "Sam"'s name and address
     And it goes with the app's version and the device
 
-  # PRD: Settings → Send feedback (send anonymously … nothing that identifies the caregiver goes with
+  # Spec: Settings → Send feedback (send anonymously … nothing that identifies the caregiver goes with
   #      it — not their account, their name, or their address; the app's version and the device, which
   #      go either way)
   @inprocess
@@ -28,7 +28,7 @@ Feature: Sending feedback
     And nothing that identifies "Sam" goes with it
     And it goes with the app's version and the device
 
-  # PRD: Settings → Send feedback (the message)
+  # Spec: Settings → Send feedback (the message)
   Scenario: Feedback with no message is not sent
     Given "Sam" signs in
     When "Sam" sends feedback with no message

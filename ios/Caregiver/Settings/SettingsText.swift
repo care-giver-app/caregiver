@@ -1,7 +1,7 @@
 import Foundation
 
 /// The words the Settings area shows, kept apart from the views so the models and tests use
-/// the same ones (PRD "Settings"; Figma "Settings" page 481:3224).
+/// the same ones (spec "Settings"; Figma "Settings" page 481:3224).
 enum SettingsText {
     static let cancel = "Cancel"
     static let save = "Save"

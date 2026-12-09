@@ -1,0 +1,14 @@
+# The Insights screens. Insights is deferred, so this is a placeholder that keeps the tab bar's exit
+# pointing at a screen that exists. scripts/check-screens.py checks it.
+
+- screen: Insights
+  kind: tab
+  scope: ???
+  contains:
+    - ???
+  exits:
+    - action: ???
+      to: ???
+      as: ???
+  open:
+    - The whole area is deferred.
